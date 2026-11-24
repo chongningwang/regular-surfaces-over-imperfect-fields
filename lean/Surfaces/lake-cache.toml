@@ -1,0 +1,8 @@
+# TauCeti's public, anonymous build cache, as written by TauCeti's own
+# scripts/lake-cache-services.sh. Used only by the `lake cache get` line in README.md.
+cache.defaultService = "tauceti-public"
+[[cache.service]]
+name = "tauceti-public"
+kind = "s3"
+artifactEndpoint = "https://cache.taucetiproject.org/artifacts"
+revisionEndpoint = "https://cache.taucetiproject.org/revisions"

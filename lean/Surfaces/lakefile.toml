@@ -1,0 +1,16 @@
+name = "surfaces"
+defaultTargets = ["Surfaces"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+
+# Tracks TauCeti master; lake-manifest.json records the exact commit of each build.
+[[require]]
+name = "TauCeti"
+git = "https://github.com/TauCetiProject/TauCeti"
+rev = "main"
+
+[[lean_lib]]
+name = "Surfaces"
