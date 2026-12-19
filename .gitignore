@@ -44,5 +44,8 @@
 
 # Manuscript PDFs are included in the repository.
 
+# Keep presentation sources, demos and slides local
+/presentations/
+
 # Local conversation archives
 /conversation-archives/
