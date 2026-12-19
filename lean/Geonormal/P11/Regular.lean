@@ -297,8 +297,8 @@ theorem quad_unique (i : Fin 3) (hi : i ≠ 0) (r₀ r₁ : P₃)
 theorem Hpol_natDegree (i : Fin 3) (hi : i ≠ 0) : (Hpol i).natDegree = 2 := by
   fin_cases i
   · exact absurd rfl hi
-  · exact Polynomial.natDegree_X_pow_sub_C
-  · exact Polynomial.natDegree_X_pow_sub_C
+  · exact Polynomial.natDegree_X_pow_sub_C (gPoly 1)
+  · exact Polynomial.natDegree_X_pow_sub_C (gPoly 2)
 
 theorem rem_zero (i : Fin 3) (r : Polynomial P₃) (hr : r.natDegree < (Hpol i).natDegree)
     (hev : Polynomial.eval₂ (coeffEval i).toRingHom (yV i) r = 0) : r = 0 := by

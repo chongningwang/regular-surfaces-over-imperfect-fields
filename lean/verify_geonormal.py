@@ -10,13 +10,13 @@ import subprocess
 ROOT = Path(__file__).resolve().parent
 REPORT = ROOT / "verification" / "geonormal"
 ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
-# Pin each final statement and the project definitions it reaches, as printed by
-# GeonormalAudit.lean. Update a value only when that statement is meant to change.
+# Lean 4.37.0-rc1 fingerprints from GeonormalAudit.lean. Check the signatures,
+# input interfaces and reachable project constants before repinning.
 FINGERPRINTS = {
-    "Example": "80 constants, 17510596471059313213",
-    "Final": "87 constants, 3506630080531362575",
-    "P11Example": "95 constants, 1979517444288427197",
-    "P11Final": "101 constants, 8835163795215819243",
+    "Example": "80 constants, 13959688001545604118",
+    "Final": "87 constants, 8846123465598055535",
+    "P11Example": "95 constants, 8061345106609397194",
+    "P11Final": "101 constants, 6040298239945612441",
 }
 CLASSICAL_INTERFACE_DECLARATIONS = {
     "SurfaceLib.Canonical.GeneralClassicalAdjunction.normalizedDuality",

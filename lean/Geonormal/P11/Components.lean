@@ -193,7 +193,7 @@ theorem decomp_unique (f : Fin 11 → L) (h : ∑ i, ι (f i) * γK ^ (i : ℕ) 
     rw [Polynomial.degree_X_pow_sub_C (by norm_num)]
     exact Polynomial.degree_sum_fin_lt f
   have hp0 : p = 0 := Polynomial.eq_zero_of_dvd_of_degree_lt hdvd hdeg
-  have := congrArg (fun r ↦ Polynomial.coeff r (i : ℕ)) hp0
+  have := congrArg (fun r : Polynomial L ↦ r.coeff (i : ℕ)) hp0
   simpa [p, Polynomial.finsetSum_coeff, Polynomial.coeff_C_mul_X_pow, Fin.val_inj] using this
 
 /-! ## `k' = k[γ]` -/

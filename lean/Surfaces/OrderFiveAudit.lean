@@ -35,8 +35,8 @@ example (th : UniformInputs.{0})
 #print axioms Surfaces.Eff.picard_necessary
 #print axioms Surfaces.Eff.picard_least
 
--- The sources in the parent directory are also checked by their original versioned audits.
--- Check the entire imported portion again here on the new toolchain.
+-- The parent project audits the examples independently. Check their imported
+-- declarations again here together with the order-five comparison.
 open Lean Elab Command in
 run_elab do
   let env ← getEnv
@@ -50,7 +50,7 @@ run_elab do
   for mod in env.header.moduleNames do
     if (`OrderFive).isPrefixOf mod && !sources.contains mod then
       throwError "No source for {mod}"
-    if #[`OrderFive, `Eff, `Red61, `SurfaceLib, `SurfaceCompat].any (·.isPrefixOf mod) then
+    if #[`OrderFive, `Eff, `Red61, `SurfaceLib].any (·.isPrefixOf mod) then
       programs := programs.insert mod
   let mut count : Nat := 0
   for (name, _) in env.constants.toList do

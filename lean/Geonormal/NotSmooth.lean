@@ -223,7 +223,7 @@ theorem ε_cube : ε ^ 3 = 0 := by
 theorem ε_sq_ne : ε ^ 2 ≠ 0 := by
   rw [ε, ← map_pow, Ne, Ideal.Quotient.eq_zero_iff_mem, Ideal.mem_span_singleton]
   rintro ⟨q, hq⟩
-  have h2 := congrArg (Polynomial.coeff · 2) hq
+  have h2 := congrArg (fun r : Polynomial Bpt ↦ r.coeff 2) hq
   simp only [Polynomial.coeff_X_pow_self, Polynomial.coeff_X_pow_mul'] at h2
   norm_num at h2
 

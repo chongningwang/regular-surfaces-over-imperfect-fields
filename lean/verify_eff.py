@@ -9,23 +9,24 @@ import subprocess
 ROOT = Path(__file__).resolve().parent
 REPORT = ROOT / "verification" / "eff"
 ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
-# Pin the implemented geometric statement and its reachable project definitions.
-STATEMENT_FINGERPRINT = "97 constants, 12985887948955488478"
-CANONICAL_STATEMENT_FINGERPRINT = "113 constants, 7212504326843204941"
-FREENESS_STATEMENT_FINGERPRINT = "60 constants, 5363109288789624739"
-TORSOR_STATEMENT_FINGERPRINT = "109 constants, 11022967480670452798"
+# Lean 4.37.0-rc1 fingerprints from EffAudit.lean. Check the signatures,
+# input interfaces and reachable project constants before repinning.
+STATEMENT_FINGERPRINT = "97 constants, 11531322839603727545"
+CANONICAL_STATEMENT_FINGERPRINT = "113 constants, 13060807735106183849"
+FREENESS_STATEMENT_FINGERPRINT = "60 constants, 1315952896826104762"
+TORSOR_STATEMENT_FINGERPRINT = "109 constants, 5761724727754141193"
 # The order-five example: each statement, in the label used by EffAudit.lean.
 EXAMPLE_FINGERPRINTS = {
-    "Regularity": "78 constants, 16958915980947374023",
-    "Order": "114 constants, 2893106200410142397",
-    "CanonicalOrder": "121 constants, 12701923466999679015",
-    "Nonnormal": "82 constants, 15494484949319092419",
-    "Projective": "83 constants, 8179171503934481086",
-    "Albanese": "86 constants, 10845012968927165029",
-    "Example": "118 constants, 14108045990805017578",
-    "Final": "126 constants, 11348882832583105274",
-    "SExample": "77 constants, 7565224949137939455",
-    "Theorem61": "116 constants, 9019804128975175813",
+    "Regularity": "78 constants, 15446242664950674195",
+    "Order": "114 constants, 10040603722683288032",
+    "CanonicalOrder": "121 constants, 6489746372595743708",
+    "Nonnormal": "82 constants, 1253720825246795454",
+    "Projective": "83 constants, 7929592175798713587",
+    "Albanese": "86 constants, 3826958763968647263",
+    "Example": "118 constants, 580998393066818278",
+    "Final": "126 constants, 8820557271872510737",
+    "SExample": "77 constants, 14866914104331562267",
+    "Theorem61": "116 constants, 6395093780298937504",
 }
 CLASSICAL_INTERFACE_DECLARATIONS = {
     "SurfaceLib.Abelian.ClassicalRationalRigidity.constant",

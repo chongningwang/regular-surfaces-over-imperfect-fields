@@ -7,9 +7,9 @@ import subprocess
 ROOT = Path(__file__).resolve().parent
 REPORT = ROOT / "verification"
 ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
-# Fingerprint of the main statement printed by Audit.lean. Update it only when the
-# statement of exists_theorem61_omega_rationalBase or a definition it uses is meant to change.
-STATEMENT_FINGERPRINT = "43 constants, 2140213904624907966"
+# Lean 4.37.0-rc1 changed expression hashes, including the hash of a Nat literal.
+# Check the theorem and its dependencies before repinning after a toolchain change.
+STATEMENT_FINGERPRINT = "43 constants, 1945401962314500583"
 
 
 def run_logged(args, filename):

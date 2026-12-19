@@ -1,4 +1,4 @@
-import SurfaceCompat
+import Mathlib.AlgebraicGeometry.OrderOfVanishing.DVR
 import Mathlib.RingTheory.RegularLocalRing.Defs
 import Red61.Canonical.InvariantCoordinates
 import Red61.RingTheory.PolynomialModels

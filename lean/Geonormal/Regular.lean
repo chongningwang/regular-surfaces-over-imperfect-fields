@@ -96,7 +96,7 @@ theorem gChart3_eval (i : Fin 5) : aeval (coordE i) (gChart3 i) = gE * monoE (yS
   have ht := tE_ne_zero
   have hx := xE_ne_zero
   fin_cases i <;>
-    simp [gChart3, coordE, monoE, first, second, yScale, zpow_neg] <;> field_simp <;> ring
+    simp [gChart3, coordE, monoE, first, second, yScale, zpow_neg] <;> field_simp
 
 theorem coeffEval_eq (i : Fin 5) (q : MvPolynomial (Fin 3) F₁₉) :
     coeffEval i q = algebraMap E F (aeval (coordE i) q) := rfl
@@ -123,8 +123,8 @@ theorem decomp_unique (α β : E) (h : algebraMap E F α + algebraMap E F β * y
     · exact lt_of_le_of_lt (Polynomial.degree_C_mul_X_le β) (by norm_num)
   have h0 := Polynomial.eq_zero_of_dvd_of_degree_lt hmk hdeg
   constructor
-  · simpa using congrArg (Polynomial.coeff · 0) h0
-  · simpa using congrArg (Polynomial.coeff · 1) h0
+  · simpa using congrArg (fun r : Polynomial E ↦ r.coeff 0) h0
+  · simpa using congrArg (fun r : Polynomial E ↦ r.coeff 1) h0
 
 theorem ker_chartEval (i : Fin 5) : RingHom.ker (chartEval i) = Ideal.span {hPoly i} := by
   apply le_antisymm

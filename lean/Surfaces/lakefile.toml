@@ -12,32 +12,13 @@ name = "TauCeti"
 git = "https://github.com/TauCetiProject/TauCeti"
 rev = "5b5d5152e4ad63b4ce6da9c1ba84c74226026aa4"
 
+# Reuse the example libraries and their build artifacts from the parent project.
+[[require]]
+name = "red61"
+path = ".."
+
 [[lean_lib]]
 name = "Surfaces"
-
-# Reuse the proof of the order-five example from the parent project.
-# Its imports use the Mathlib names for this toolchain through SurfaceCompat.
-[[lean_lib]]
-name = "SurfaceCompat"
-allowNonModules = true
-
-[[lean_lib]]
-name = "Red61"
-allowNonModules = true
-srcDir = ".."
-leanOptions = { relaxedAutoImplicit = true, weak.linter.mathlibStandardSet = false }
-
-[[lean_lib]]
-name = "SurfaceLib"
-allowNonModules = true
-srcDir = ".."
-leanOptions = { relaxedAutoImplicit = true, weak.linter.mathlibStandardSet = false }
-
-[[lean_lib]]
-name = "Eff"
-allowNonModules = true
-srcDir = ".."
-leanOptions = { relaxedAutoImplicit = true, weak.linter.mathlibStandardSet = false }
 
 [[lean_lib]]
 name = "OrderFive"
