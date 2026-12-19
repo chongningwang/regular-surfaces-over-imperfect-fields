@@ -1,0 +1,529 @@
+%!TEX program = xelatex
+% Compile twice with xelatex. English, standalone version of the Rochester theme.
+% The notes are embedded in the source. Use \setbeameroption{show notes} for rehearsal.
+\documentclass[aspectratio=169,11pt]{beamer}
+\usetheme{Rochester}
+\usepackage{fontspec,tikz,booktabs}
+\setsansfont{Lato}
+\setmonofont[Scale=.87]{DejaVu Sans Mono}
+\definecolor{ink}{HTML}{102D40}
+\definecolor{sea}{HTML}{006C68}
+\definecolor{rust}{HTML}{AC482B}
+\definecolor{mist}{HTML}{EDF5F4}
+\definecolor{lime}{HTML}{A5E7CC}
+\setbeamercolor{normal text}{fg=ink,bg=white}
+\setbeamercolor{structure}{fg=sea}
+\setbeamercolor{alerted text}{fg=rust}
+\setbeamercolor{frametitle}{fg=ink,bg=white}
+\setbeamercolor{block title}{fg=white,bg=sea}
+\setbeamercolor{block body}{fg=ink,bg=mist}
+\setbeamertemplate{headline}{}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=9mm,text margin right=9mm}
+\setbeamertemplate{frametitle}{\vskip5mm{\small\bfseries\color{sea}\insertsectionhead\par}\vskip1.6mm{\LARGE\bfseries\insertframetitle\par}}
+\setbeamertemplate{footline}{\hspace{9mm}\color{sea}\rule{14.2cm}{.45pt}\par\vskip1.5mm
+\hspace{9mm}\color{ink}\scriptsize Chongning Wang\quad / \quad Regular surfaces over imperfect fields\hfill\insertframenumber\quad / \quad\inserttotalframenumber\hspace{9mm}\vskip2.5mm}
+\setlength{\parskip}{.35em}\setlength{\tabcolsep}{4.6pt}
+\setbeamertemplate{itemize item}{\color{sea}\small$\blacktriangleright$}
+\title{How to formalize a research paper in Lean}
+\author{Chongning Wang}
+\institute{Hubei Minzu University}
+\date{19 December 2026}
+\ifdefined\WithNotes
+\setbeameroption{show notes}
+\setbeamertemplate{note page}{\vskip6mm{\small\bfseries\color{sea}Speaker notes \quad / \quad \insertframenumber}\par\medskip{\Large\bfseries\color{ink}\insertframetitle}\par\bigskip\color{ink}\insertnote}
+\fi
+\begin{document}
+{
+\setbeamercolor{background canvas}{bg=ink}
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay,shift={(current page.south west)},shift={(.48,0)},scale=.8,shift={(3,1.125)}]
+\draw[sea,line width=1pt] (12,4.5) circle (3.1) (12,4.5) circle (2.2) (12,4.5) circle (1.3);
+\foreach \a in {0,60,...,300}{
+\draw[lime!55!ink] (12,4.5) -- ++(\a:3.1);
+\fill[lime] (12,4.5) ++(\a:3.1) circle (2pt);}
+\node[ink,fill=lime,circle,inner sep=6pt] at (12,4.5) {$X$};
+\node[white,fill=ink] at (12,6.7) {$X_{k^{1/p}}$};
+\node[white,fill=ink] at (12,1.4) {$X_{\bar k}$};
+\end{tikzpicture}
+\color{lime}\textbf{ALGEBRAIC GEOMETRY \quad / \quad LEAN 4}\par\vspace{6mm}
+{\fontsize{24}{29}\selectfont\bfseries\color{white}How to formalize a\\research paper in Lean\par}
+\vspace{2mm}
+{\large Red, Eff and four examples of regular surfaces\par}
+\vspace{10mm}
+{\color{white}\insertauthor\quad$\cdot$\quad\insertinstitute\par}
+\small Project snapshot \quad \insertdate
+\note{Allow about 25 minutes, plus discussion. The audience needs basic algebraic geometry and no prior experience with Lean. Red and Eff are the repository names of two papers.}
+\end{frame}
+}
+\section{01 / What does a checked theorem mean?}
+\begin{frame}{Can we say that Lean proved the theorem?}
+\begin{columns}[T,onlytextwidth]
+\column{.46\textwidth}
+\textbf{The paper asks for}
+\[
+   H(X)\Longrightarrow C(X).
+\]
+$H$ lists the surface hypotheses. $C$ could be geometric integrality or a bound on the canonical class.
+\column{.48\textwidth}
+\textbf{A conditional Lean proof gives}
+\[
+  \alert{I_1\land\cdots\land I_r}\Longrightarrow
+  \bigl(H(X)\Longrightarrow C(X)\bigr).
+\]
+Each $I_i$ is a mathematical input. Lean checks every deduction made from those inputs.
+\end{columns}
+\vspace{4mm}
+\begin{block}{A useful question for the author}
+If a referee granted every $I_i$, which new arguments of the paper would still have to be proved?
+\end{block}
+\note{A theorem can be completely checked as an implication and still require mathematical work. The review must also compare H and C with their intended meanings.}
+\end{frame}
+
+\begin{frame}{The field extension changes the question}
+Let $X$ be a regular projective surface over a field $k$ of characteristic $p>0$, with $H^0(X,\mathcal O_X)=k$.
+\[
+X
+\quad\longmapsto\quad X_{\bar k}=X\times_k\bar k
+\]
+\begin{center}
+\begin{tikzpicture}[every node/.style={font=\small}]
+\foreach \x/\name/\p in {0/Integral/5,4.7/Normal/11,9.4/Smooth/19}{
+\node[fill=mist,minimum width=3.6cm,minimum height=9mm,text=sea] at (\x,0) {\bfseries\name};
+\node at (\x,-.84) {Failure at $p=\p$};}
+\draw[->,thick,sea] (2.84,0)--(1.86,0);
+\draw[->,thick,sea] (7.54,0)--(6.56,0);
+\end{tikzpicture}
+\end{center}
+\small Exact constants give geometric connectedness. A connected normal surface over $\bar k$ is integral.
+
+\textbf{Red} studies geometric integrality. \textbf{Eff} studies torsion in the Picard group. 
+\note{Regularity concerns the local rings of X. Smoothness over k tests geometric regularity. Each failure is witnessed by a different explicit surface. The p=5 example fails even reducedness.}
+\end{frame}
+
+\begin{frame}{What has been formalized?}
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}p{2.85cm}p{5.28cm}p{5.3cm}@{}}
+\toprule
+\textbf{Target}&\textbf{What Lean checks}&\textbf{What remains external}\\\midrule
+Red 1.2 & Regular case with $-K_X$ nef, $p\ge7$ & Four groups of hypotheses\\
+Red, small rank & Integrality if $[k:k^p]\le p$ & No extra geometric input\\
+Eff 1.1 and 1.5 & Canonical and line bundle bounds & Different geometric inputs by case\\
+Eff 1.3 & Structure for a given Albanese map & Albanese theory and classification in addition to the main inputs\\
+Four examples & Explicit surfaces and differential lines & Adjunction for the canonical sheaf\\
+\bottomrule
+\end{tabular}
+\par\medskip
+\textcolor{sea}{Scope.} The log canonical case and the full Geonormal paper remain outside this summary.
+\note{A checked construction can be used independently of its canonical interpretation. The numbers refer to the manuscript versions in this repository.}
+\end{frame}
+
+\section{02 / From a statement to a proof}
+\begin{frame}{Start with a dictionary for one theorem}
+\textbf{Eff 1.5.} Assume $-K_X$ is nef, $\dim\operatorname{Alb}_{X/k}=0$ and $X$ is geometrically non-normal. For every $L\equiv0$,
+\[
+  p\ge7\ \Longrightarrow\ L\sim0,\qquad
+  p\in\{2,3,5\}\ \Longrightarrow\ pL\sim0.
+\]
+\small
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}p{4.25cm}p{9.45cm}@{}}
+\toprule
+\textbf{Paper notation}&\textbf{Choice in the Lean statement}\\\midrule
+$K_X$ & A line representing top cohomology duality via a trace\\
+$-K_X$ nef & Test $\deg_C\omega_X\le0$ on every integral closed curve $C$\\
+$\dim\operatorname{Alb}=0$ & The structure map has the Albanese universal property\\
+$pL\sim0$ & The class of $L$ has $p$th power equal to the identity\\
+\bottomrule
+\end{tabular}
+\note{Check all quantifiers before attempting a proof. In particular, for a given Albanese map the equivalence with dimension zero is proved. Existence of Albanese maps in general is a separate question.}
+\end{frame}
+
+\begin{frame}[fragile]{Read the Lean target before reading the proof}
+\small From \texttt{Surfaces/Eff/Statements.lean}, with $k$ and $X$ in context.
+\begin{block}{The definition in context}\footnotesize
+\begin{verbatim}
+def NefBound (p : ℕ) [CharP k p] : Prop :=
+  0 < p → RegularSurface k X → ∀ ω : InvertibleSheaf X,
+    IsCanonical k X ω → TestDegrees k X ω (· ≤ 0) →
+    TrivialAlbanese k X → ¬ GeomNormal k X →
+    ∀ L : LineBundleClass X, NumTrivial k X L →
+      (7 ≤ p → L = 1) ∧ (p = 2 ∨ p = 3 ∨ p = 5 → L ^ p = 1)
+\end{verbatim}
+\end{block}
+\textbf{Two checks.} The last quantifier covers every numerically trivial class. The exponent gives a divisibility bound, so $L=1$ is allowed.
+
+External inputs enter the proof of \texttt{NefBound}.
+\note{Read the arrows as implications. The code excerpt omits only the expose attribute and changes line breaks. Ask whether the statement could accidentally prove a conclusion just for the canonical line.}
+\end{frame}
+
+\begin{frame}{Build one complete argument first}
+\begin{center}
+\begin{tikzpicture}[every node/.style={font=\small,align=center}]
+\foreach \x/\a/\b in {0/Write the target/Quantifiers,3.57/Trace one case/Dependencies,7.14/Prove a lemma/Lean check,10.71/Audit the result/Assumptions}{
+\node[fill=mist,minimum height=1.42cm,minimum width=3.06cm] at (\x,0) {\textbf{\a}\\[1mm]\b};}
+\foreach \x in {1.57,5.14,8.71}{\draw[->,thick,sea](\x,0)--++(.44,0);}
+\end{tikzpicture}
+\end{center}
+\textbf{Mathematician.} Choose the statement, justify each translation and identify which implications contain the new mathematics.
+
+\textbf{Lean developer or AI assistant.} Search the pinned libraries, propose smaller lemmas and use compiler errors to locate missing hypotheses.
+
+\textbf{Joint review.} Compare the checked theorem with the manuscript. Reopen any assumption that already supplies the difficult step.
+\note{Keep a table with one paper reference, Lean declaration and proof status per dependency. An AI assistant can draft a candidate proof quickly. A person still needs to recognize a change in the mathematical claim.}
+\end{frame}
+
+\section{03 / Red / geometric integrality}
+\begin{frame}{A complete special case identifies the obstruction}
+\textbf{Red 1.2.} For $-K_X$ nef and $p\ge7$, the surface $X$ is geometrically integral. The general formal proof is conditional.
+
+\begin{block}{A theorem with no extra geometric inputs}
+If $[k:k^p]\le p$, Lean proves geometric integrality for every $p>1$ under the regular surface hypotheses alone.
+\end{block}
+\small
+For a finite extension $K/k$ with $K^p\subseteq k$, the key estimate is
+\[
+  K\otimes_k k(X)\ \text{nonreduced}\quad\Longrightarrow\quad [K:k]\ge p^2.
+\]
+Exact constants exclude an obstruction of degree $p$. The extension degree is a power of $p$. When $[k:k^p]\le p$, adjoining all $p$th roots cannot reach $p^2$.
+\note{The declarations are obstruction\_degree and integral\_small\_rank in Red/Models/Bounds/SmallRank. This gives a genuine mathematical milestone and shows why two independent parameters occur in the characteristic-five example.}
+\end{frame}
+
+\begin{frame}{How much geometry is hidden in four inputs?}
+\small
+\begin{columns}[T,onlytextwidth]
+\column{.51\textwidth}
+\textcolor{sea}{\large\bfseries $K_X\equiv0$}\par
+Over the separable closure, supply
+\begin{enumerate}
+\item finite generation of the image of the intersection pairing,
+\item a canonical line with trace,
+\item seven geometric inputs for the resolution and ruling argument.
+\end{enumerate}
+\column{.44\textwidth}
+\textcolor{sea}{\large\bfseries $K_X\not\equiv0$}\par
+Supply a birational model with normality after Frobenius base change or a $\mathbb P^1$-bundle with a section and nonnegative canonical square.
+
+\alert{Producing this model remains a substantive part of the geometry.}
+\end{columns}
+\medskip
+\begin{block}{An example of a deduction Lean makes}
+On the bundle $g\colon B\to C$ with section $S$, Lean deduces that $\mathcal O_B(K_B+2S)$ comes from $C$ and constructs a vertical representative.
+\end{block}
+\note{The consolidated public theorem bundles all four fields. The branch proofs tell us which fields enter each argument. Count the claims inside structures before estimating the remaining work.}
+\end{frame}
+
+\begin{frame}{Turn a paragraph about blow-ups into an invariant}
+In a reducible fiber, count exceptional curves of the first kind with their multiplicities and constant-field degrees.
+\[
+  W=\sum_{E\text{ a }(-1)\text{-curve in the fiber}}
+       m_E\,[k_E:k_b].
+\]
+\begin{columns}[T,onlytextwidth]
+\column{.48\textwidth}
+\textcolor{sea}{\textbf{After the first blow-up}}\\
+$W\ge2$. Each later exceptional curve contributes at least the weight removed from the count.
+\column{.46\textwidth}
+\textcolor{rust}{\textbf{In the remaining $1/p$ case}}\\
+The intersection restrictions force one curve of weight one. Thus $W=1$, a contradiction.
+\end{columns}
+\medskip
+\small Here $k_b$ is the residue field of the base point and $k_E$ the constant field of $E$. The weights matter over imperfect fields.
+\note{Red Lemma 2.19 and Lemma 4.11. See Red/ReducibleFiber.lean and Red/Numerics/FiberBound.lean. This is one branch of the proof. The input that constructs the geometry and the numerical contradiction have different statuses.}
+\end{frame}
+
+\section{04 / Eff / canonical and Picard bounds}
+\begin{frame}{Theorem 1.1 splits into three different proofs}
+Assume $K_X\equiv0$. Write $K$ for its class in $\operatorname{Pic}(X)$.
+\small
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}p{.55cm}p{5.85cm}p{7cm}@{}}
+\toprule
+&\textbf{Geometry}&\textbf{Conclusion under the stated inputs}\\\midrule
+A & Geometrically normal & $12K=0$\\
+B & Geometrically non-normal with nontrivial Albanese map & Either $p=2$ and $12K=0$, or $p=3$ and $6K=0$\\
+C & Geometrically non-normal with trivial Albanese map & $K=0$ for $p\ge7$ and $pK=0$ for $p=2,3,5$\\
+\bottomrule
+\end{tabular}
+\begin{block}{Where does 60 come from?}
+$\operatorname{lcm}(12,6,2,3,5)=60$. Outside characteristic five, $12$ suffices. Case A imports the smooth exponent $12$ over an algebraically closed field.
+\end{block}
+\note{The uniform corollary also treats characteristic zero and larger constant fields. The positive characteristic case split shown here uses exact constants. The project proves the reduction to the smooth special case.}
+\end{frame}
+
+\begin{frame}{Theorem 1.3 asks for a fibration and a quotient}
+Assume $k$ is separably closed and $K_X\equiv0$. Given an Albanese map $a\colon X\to A$, the conditional proof makes $a$ a fibration.
+\begin{columns}[T,onlytextwidth]
+\column{.44\textwidth}
+\textbf{If $\dim A=2$}
+\[
+ X\xrightarrow[\ \ a\ \ ]{\ \sim\ } A
+\]
+Lean proves that the given map is an isomorphism.
+\column{.51\textwidth}
+\textbf{If $\dim A=1$}
+\[
+ X\simeq(A\times_k C)/G
+\]
+$C$ is a fiber and $G\subset A$ a finite subgroup scheme. The proof supplies a finite flat torsor and a diagonal action.
+\end{columns}
+\medskip
+\small\alert{External inputs.} The main geometric assumptions, additional Albanese theory and irregular surface classification. The latter already provides an abelian alternative or two fibrations on a smooth geometric surface.
+\note{The theorem is albanese\_structure. A quotient at the level of scheme-valued points requires more data than a bijection on geometric points. Classification carries real mathematical content here.}
+\end{frame}
+
+\begin{frame}{Theorem 1.5 uses fewer inputs at $p=5$}
+\small
+For the nef theorem, separate the power bound $L^p=1$ from the stronger conclusion $L=1$ in large characteristic.
+\begin{block}{A test from \texttt{EffAudit.lean}}
+\ttfamily\small
+example [CharP k 5] (geom : SurfaceGeometryIn.\{u\} 5)\\
+\quad (test : RootNormality k 5) (abel : CurveAbel k) :\\
+\quad NefBound k X 5 :=\\
+\quad Strict.nef geom test (fun h ↦ by omega) abel\\
+\qquad (fun h ↦ by omega) (fun h ↦ by omega)
+\end{block}
+\textbf{What survives?} Surface geometry, the normality test after adjoining $p$th roots and the Abel map over $k$.
+
+\textbf{What disappears?} Arithmetic rules out $5\ge7$ and $5\in\{2,3\}$. The corresponding calls for curve duality, canonical base change and elimination become vacuous.
+\note{The variables, namespace and prime instance are supplied by the surrounding audit. SurfaceGeometryIn includes resolution, canonical existence, Weil restriction, Stein factorization for curves and finite generation of a pairing image. Fewer inputs do not strengthen the paper's statement.}
+\end{frame}
+
+\begin{frame}{Which step should we insist on proving?}
+\textbf{Case C, $p\ge7$.} Suppose $L$ is nontrivial, $L^p=1$ and $L$ becomes trivial on the geometric normalization. Its order is exactly $p$.
+\begin{center}
+\begin{tikzpicture}[every node/.style={align=center,font=\small}]
+\node[fill=mist,minimum width=3.25cm,minimum height=1.5cm] at (0,0) {Order-$p$ line\\and a trivialization};
+\node[fill=sea,text=white,minimum width=3.85cm,minimum height=1.5cm] at (4.6,0) {Construct a twisted\\cover over $k(t)$};
+\node[fill=mist,minimum width=4.2cm,minimum height=1.5cm] at (9.7,0) {Regular cover, yet\\geometrically nonreduced};
+\draw[sea,thick,->] (1.65,0)--(2.62,0);
+\draw[sea,thick,->] (6.58,0)--(7.55,0);
+\end{tikzpicture}
+\end{center}
+\small
+The cover inherits the canonical class by pullback. Geometric integrality then gives a contradiction.
+
+\textbf{Status.} Lean proves \texttt{Twist.twisted\_cover} in arbitrary dimension from the construction data. The surface application uses further geometric inputs.
+\note{This is an example of a new ingredient worth formalizing directly. The Eff proof derives the integrality step under geometric inputs. It does not simply take the whole conclusion of Red 1.2 as a hypothesis.}
+\end{frame}
+
+\begin{frame}{The audit can improve the paper}
+\small
+In Eff, Lemma 6.2 constructs a relative canonical torsor $\pi\colon T\to Z$ for a conic fibration $g\colon Z\to B$ with nonsmooth generic fiber.
+\[
+\underbrace{K_Z^2+4(p_a(B)-1)}_{\text{numerical condition}}
+=\underbrace{K_Z\cdot K_{Z/B}}_{\text{intersection on the fibration}}
+=\underbrace{\chi(\mathcal O_T)}_{\text{what the proof uses}}.
+\]
+\textbf{Why does positivity suffice?} For a numerically trivial line bundle $M$, prove $H^2(T,\pi^*M)=0$ and invariance of the Euler characteristic. Then
+\[
+ h^0(T,\pi^*M)\ge\chi(T,\pi^*M)=\chi(\mathcal O_T)>0.
+\]
+A nonzero section of a numerically trivial line on the integral projective cover has no zeros.
+
+\textcolor{sea}{Editorial consequence.} State the identity and the trivialization separately. This is a manuscript revision suggested by the audit.
+\note{This is the paper argument, not a claim that the exact revised lemma has its own Lean declaration. A connective such as “in particular” can hide a substantive vanishing argument.}
+\end{frame}
+
+\section{05 / Examples / from equations to canonical sheaves}
+\begin{frame}{Four constructions and one recurring comparison}
+\small
+\textbf{Checked directly.} All four surfaces are regular, integral and projective with the stated constants. Let $D$ denote the normalized differential line.
+\renewcommand{\arraystretch}{1.29}
+\begin{tabular}{@{}p{2.36cm}p{2.45cm}p{5.85cm}p{2.42cm}@{}}
+\toprule
+\textbf{Example}&\textbf{Field}&\textbf{Checked property}&\textbf{Line $D$}\\\midrule
+Red 6.1 & $\mathbb F_5(s_1,s_2)$ & Geometrically nonreduced & Trivial\\
+Eff, order five & $\mathbb F_5(s_1,s_2)$ & Geometrically non-normal & Order five\\
+Geonormal & $\mathbb F_{11}(c)$ & Geometrically non-normal & Trivial\\
+Geonormal & $\mathbb F_{19}(c)$ & Fails smoothness over $k$ & Trivial\\
+\bottomrule
+\end{tabular}
+\begin{block}{Where the classical input enters}
+Normalized adjunction identifies $D$ with the canonical line. This yields the corresponding canonical orders $1,5,1,1$ conditionally.
+\end{block}
+\note{For characteristic 19 the Lean result establishes nonsmoothness. It does not identify an A18 singularity or prove the elliptic fibration. The example libraries have separate verification records.}
+\end{frame}
+
+\begin{frame}{Why exact order takes more work than a bound}
+For the Eff quotient $Y$ in characteristic five, the construction proves
+\[
+ \underbrace{D^{\otimes n}\simeq\mathcal O_Y
+       \quad\Longleftrightarrow\quad 5\mid n}_{\text{checked in the explicit example}}.
+\]
+\begin{enumerate}
+\item Compute the normalized determinant of differentials on the charts and control its tensor powers.
+\item Use normalized adjunction to identify $D$ with $\omega_Y$.
+\item Transfer the order and conclude that $5$ is necessary in any uniform canonical exponent.
+\end{enumerate}
+\small
+\textbf{One fewer assumption.} The TauCeti comparison proves rational rigidity for the Albanese argument. Only adjunction remains for \texttt{order\_five}.
+\note{The biconditional excludes smaller orders. The example by itself does not prove optimality of 60. The separate Picard exponent 30 concerns a different statement with trivial Albanese.}
+\end{frame}
+
+\section{06 / Deciding what may remain conditional}
+\begin{frame}{A citation is the start of an assumption audit}
+\small
+\renewcommand{\arraystretch}{1.19}
+\begin{tabular}{@{}p{3.1cm}p{4.58cm}p{5.72cm}@{}}
+\toprule
+\textbf{Decision}&\textbf{Example}&\textbf{Review question}\\\midrule
+\textcolor{sea}{Defer with a citation} & Surface resolution, canonical existence, root normality test & Does the cited theorem cover these fields, dimensions and finiteness assumptions?\\
+\textcolor{rust}{Check the fit} & Weil divisor restriction, unpointed Abel map & Does the classical result provide the exact data demanded by Lean?\\
+\textcolor{rust}{Flag overlap} & Smooth exponent $12$, irregular classification & How much of this branch is already a special case of the imported result?\\
+\textcolor{sea}{Prove directly} & Twisted cover, weighted fiber count, exact order & Is this where the paper contributes its new argument?\\
+\bottomrule
+\end{tabular}
+\medskip
+\textbf{Reject a circular input.} Assuming the desired torsion bound for the very surfaces under study would leave the key question unanswered.
+\note{For Weil restriction, equality of divisor classes does not match coefficients for one common rational section. For the Abel map, a rational base point is unavailable in general. These are mathematical obligations until resolved.}
+\end{frame}
+
+\begin{frame}[fragile]{Run two audits before announcing a proof}
+\begin{columns}[T,onlytextwidth]
+\column{.475\textwidth}
+\textbf{1 \quad Check the proof term}
+\begin{verbatim}
+#check Strict.nef
+#print axioms Strict.nef
+\end{verbatim}
+\small The reported axioms were \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+
+Even a proof of $P\to P$ passes this test.
+\column{.47\textwidth}
+\textbf{2 \quad Inspect the hypotheses}
+
+\small Expand each input structure. Check its field extensions and quantifiers. Try deriving the target from fewer inputs.
+
+Ask a second reader to match each remaining hypothesis to a precise theorem or an open task.
+\end{columns}
+\medskip
+\begin{block}{A test worth keeping}
+\small The audit restates the conclusion of Eff 1.5 explicitly and applies the proof to a given Albanese map of dimension zero. This guards against changes in the definition.
+\end{block}
+\note{Run these commands in the namespace and import context of EffAudit.lean. The kernel checks terms against their types. A separate mathematical review is essential even when every axiom list looks ordinary.}
+\end{frame}
+
+\section{07 / Time, people and verification}
+\begin{frame}{What does a project of this size take?}
+\small
+Selected directories in the working tree on 19 December 2026.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.62cm,every node/.style={font=\small}]
+\foreach \y/\label/\n/\len/\col in {4/Red theory/254/5.98/sea,3/Eff theory/421/8.35/sea,2/Red61/42/4.28/ink,1/Eff example/28/1.23/ink,0/Geonormal examples/26/1.83/ink}{
+\node[anchor=east] at (-.13,\y){\label};
+\fill[\col] (0,\y-.245) rectangle (\len,\y+.245);
+\node[anchor=west] at (8.75,\y) {\n\ files};}
+\foreach \y/\v/\s in {4/29.9/5.98,3/41.7/8.35,2/21.4/4.28,1/6.2/1.23,0/9.1/1.83}
+\node[anchor=east,text=white,font=\bfseries\footnotesize] at (\s,\y){\v k};
+\end{tikzpicture}
+\end{center}
+Thousands of lines, including comments and blanks. Shared libraries and audit scripts are excluded.
+
+\textbf{Plan for} mathematical review, Lean implementation and library maintenance.
+\note{Count files recursively under lean/Surfaces/Surfaces/Red and Eff and lean/Red61, Eff and Geonormal. Exact newline counts are 29902, 41743, 21424, 6170 and 9132. A single person can fill several roles. Lines do not measure proof difficulty.}
+\end{frame}
+
+\begin{frame}{How long did this work take?}
+\small
+\textbf{Recorded milestones in 2026}\par\smallskip
+\begin{tikzpicture}[x=1cm,y=.9cm,every node/.style={font=\small}]
+\draw[sea,thick] (.23,0)--(.23,-3.33);
+\foreach \y/\d/\event in {0/7 Nov/Initial commit already contains the Red61 construction.,-0.83/8 Nov/The Eff quotient and order-five example enter the history.,-1.66/9 Nov/The examples in characteristics 11 and 19 are recorded.,-2.49/24 Nov/The separate Surfaces project is added on TauCeti.,-3.32/19 Dec/Local audits cover Red and Eff as well as the order-five comparison.}{
+\fill[sea] (.23,\y) circle (2.8pt);
+\node[anchor=west,text=sea,font=\bfseries\small] at (.51,\y){\d};
+\node[anchor=west] at (2.13,\y){\event};}
+\end{tikzpicture}
+\begin{block}{What the dates support}
+Six weeks separate these records. Work began earlier. Human hours, AI runtime and the remaining effort are unknown.
+\end{block}
+\note{The first four milestones use git log in the local repository. The last uses the working tree including uncommitted work. Many commits share timestamps. Do not infer that either example took a single day.}
+\end{frame}
+
+\begin{frame}{How to estimate the next paper}
+\small
+\textbf{Suggested pilot.} Reserve ten working days for one theorem branch. Assume one Lean-capable researcher, an available subject expert and an existing library build.
+\renewcommand{\arraystretch}{1.34}
+\begin{tabular}{@{}p{2.1cm}p{5.35cm}p{5.69cm}@{}}
+\toprule
+\textbf{Budget}&\textbf{Task}&\textbf{Evidence at the end}\\\midrule
+Days 1--2 & Select a target and compare definitions & A statement the author approves\\
+Days 3--4 & Map citations and search libraries & A list of missing results by case\\
+Days 5--8 & Prove one representative hard step & A compiling proof with named inputs\\
+Days 9--10 & Audit, simplify and rebuild & A reviewed theorem and time log\\
+\bottomrule
+\end{tabular}
+\medskip
+For the next estimate, count similar lemmas and multiply by the observed review and proof time. Budget new library development separately. Reassess after the first difficult comparison.
+\note{This is a time box for discovering costs. Do not promise that the hard step will be complete. If blocked, record the smallest missing theorem and estimate that work separately. Track human review, interactive proof attempts and unattended build time separately.}
+\end{frame}
+
+\begin{frame}{How long does checking take once the library exists?}
+\small
+One local run on 19 December 2026 with the existing compiled dependencies. Each command loaded and checked an audit file.
+\renewcommand{\arraystretch}{1.29}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\textbf{Audit}&\textbf{Modules covered}&\textbf{Declarations inspected}&\textbf{Elapsed}\\\midrule
+\texttt{RedAudit.lean}&254&3,714&9 s\\
+\texttt{EffAudit.lean}&422&4,037&4 s\\
+\texttt{OrderFiveAudit.lean}&79&6,283&4 s\\
+\bottomrule
+\end{tabular}
+
+\textcolor{sea}{\textbf{All three passed.}} These timings exclude compiling the imported modules from scratch. The order-five audit includes example and comparison code.
+
+\textbf{Why 422?} The Eff audit includes the top-level import file alongside the 421 files in its directory. Declaration counts include generated declarations.
+\note{Times are approximate whole wall-clock seconds, in the order shown. The libraries were already built. The three rows have different scopes. The separate Geonormal and Red61 example statuses come from the project's saved verification records.}
+\end{frame}
+
+\begin{frame}{What to publish with a formalized theorem}
+\begin{enumerate}
+\item \textbf{A precise claim.} Give the paper number, Lean declaration and the correspondence between their hypotheses.
+\item \textbf{A dependency list.} Separate imported classical theorems, comparisons that need proof and deductions checked in Lean.
+\item \textbf{A reproducible check.} Pin the tools and libraries. Include the audit commands and any branch tests.
+\end{enumerate}
+\begin{block}{A sentence a reader can verify}
+Lean checks Eff 1.5 under explicit geometric inputs. In characteristic five the proof uses surface geometry, the root normality criterion and an Abel map for curves over the ground field.
+\end{block}
+\note{Close the main talk here. A useful next target is the comparison of canonical divisors on a resolution, since multiple proofs would benefit. The two following slides are for discussion and reproduction.}
+\end{frame}
+
+\section{Reference / Papers and reproducibility}
+\begin{frame}{Where to find the mathematical claims}
+\small
+\textcolor{sea}{\bfseries Red \quad Chongning Wang and Lei Zhang}\\
+\href{https://arxiv.org/abs/2604.05293}{Geometric singularities of regular surfaces with nef anti-canonical divisors over imperfect fields}. Theorems 1.2 and 6.1.\\
+\texttt{lean/Surfaces/ASSUMPTIONS.md} and \texttt{PROOF.md}
+
+\textcolor{sea}{\bfseries Eff \quad Jingshan Chen, Chongning Wang and Lei Zhang}\\
+\href{https://arxiv.org/abs/2610.09542}{Effective nonvanishing for K-trivial regular surfaces over imperfect fields}. Theorems 1.1, 1.3 and 1.5 and the order-five example.\\
+\texttt{lean/Surfaces/EFF\_STATUS.md} and \texttt{EFF\_ASSUMPTIONS.md}
+
+\textcolor{sea}{\bfseries Geonormal \quad Chongning Wang}\\
+Geometric singularities of K-trivial regular surfaces. Work in progress.\\
+\texttt{lean/Geonormal/README.md} describes the two verified constructions.
+\note{The article titles link to the versions listed in the project README. Use the repository manuscripts for the numbering in this talk.}
+\end{frame}
+
+\begin{frame}[fragile]{How to reproduce the Surfaces checks}
+\small
+\begin{block}{From the repository root}\footnotesize
+\begin{verbatim}
+cd lean/Surfaces
+lake build
+lake build OrderFive OrderFive.Optimal
+for f in RedAudit.lean EffAudit.lean OrderFiveAudit.lean
+do
+  lake env lean -DautoImplicit=false -DwarningAsError=true "$f"
+done
+\end{verbatim}
+\end{block}
+\small
+Surfaces uses Lean 4.37.0-rc1. The example project uses 4.35.0. Its saved reports are in \texttt{lean/verification/}.
+
+\textcolor{sea}{\textbf{Which comparison would you formalize first?}}
+\note{For independent reproduction, preserve the full working tree including the newer Surfaces files. The snapshot includes work beyond commit c6029b0. Thank you.}
+\end{frame}
+\end{document}
