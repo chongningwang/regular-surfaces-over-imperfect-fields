@@ -22,9 +22,9 @@ Write $L$ for an arbitrary numerically trivial line bundle.
 
 | Target | Conclusion |
 | --- | --- |
-| [A. Geometrically normal](../../papers/eff/main.tex#L1312) | $12K_X\sim0$. |
-| [B. Geometrically non-normal, nontrivial Albanese](../../papers/eff/main.tex#L1354) | Either $p=2$ and $12K_X\sim0$, or $p=3$ and $6K_X\sim0$. |
-| [C. Geometrically non-normal, trivial Albanese](../../papers/eff/main.tex#L1941) | Prove $pL\sim0$ for every $L$ and [strengthen to $L\sim0$](../../papers/eff/main.tex#L2495) for $p\ge7$. Specialize to $\omega_X$. |
+| [A. Geometrically normal](../../papers/eff/main.tex#L1326) | $12K_X\sim0$. |
+| [B. Geometrically non-normal, nontrivial Albanese](../../papers/eff/main.tex#L1368) | Either $p=2$ and $12K_X\sim0$, or $p=3$ and $6K_X\sim0$. |
+| [C. Geometrically non-normal, trivial Albanese](../../papers/eff/main.tex#L1958) | Prove $pL\sim0$ for every $L$ and [strengthen to $L\sim0$](../../papers/eff/main.tex#L2443) for $p\ge7$. Specialize to $\omega_X$. |
 | [Uniform bound](../../papers/eff/main.tex#L151) | Drop the exact-constants hypothesis and include characteristic zero. Prove $60K_X\sim0$ and, if $p\ne5$, $12K_X\sim0$. |
 | [Albanese structure](../../papers/eff/main.tex#L170) | For $k$ separably closed and $p>0$, prove the Albanese map is a fibration. In Albanese dimension two it is an isomorphism. In dimension one exhibit the diagonal quotient by a finite subgroup scheme. |
 | [Nef extension](../../papers/eff/main.tex#L184) | In (C) weaken $K_X\equiv0$ to $-K_X$ nef. Retain both bounds on $L$. |
@@ -44,7 +44,7 @@ properties of a given representative.
 | Kind of input | Treatment |
 | --- | --- |
 | Classical background | Where missing, allow resolution of surfaces, smooth surface classification, standard duality and base change, adjunction, Stein factorization, the projection formula, Noether's formula and standard Picard and abelian variety theorems. Preserve each theorem's field and regularity restrictions. |
-| Specialized literature | Track [MMP and conic fibers](../../papers/eff/main.tex#L698), [positivity](../../papers/eff/main.tex#L664), [Albanese existence](../../papers/eff/main.tex#L733), [inseparable canonical comparison](../../papers/eff/main.tex#L899), [del Pezzo bounds](../../papers/eff/main.tex#L1199), abundance and extension of group actions separately. A proof using these as parameters is an intermediate reduction. Prove them or reduce them to classical inputs before claiming dependence on classical results alone. |
+| Specialized literature | Track [MMP and conic fibers](../../papers/eff/main.tex#L700), [positivity](../../papers/eff/main.tex#L666), [Albanese existence](../../papers/eff/main.tex#L735), [inseparable canonical comparison](../../papers/eff/main.tex#L901), [del Pezzo bounds](../../papers/eff/main.tex#L1213), abundance and extension of group actions separately. A proof using these as parameters is an intermediate reduction. Prove them or reduce them to classical inputs before claiming dependence on classical results alone. |
 | Red, Theorem 1.2 | Isolate the exact branch needed in large characteristic. The existing proof has an open geometric input discussed in milestone 5. |
 | Arguments of eff | Prove the rational-or-crepant dichotomy, normal-bundle bound, torsor and foliation arguments, twisted-cover theorem, canonical-character calculation and examples. Exclude their conclusions from the classical inputs. |
 
@@ -86,14 +86,14 @@ which results can be checked independently.
    calculations for $12,60,30$.
 3. In `Descent.lean` use `LineBundleClass.pullback_injective` from TauCeti's
    `LineBundle.FieldExtension`. Prove injectivity for proper birational maps
-   to normal targets. Distinguish the [norm and Frobenius arguments](../../papers/eff/main.tex#L537).
+   to normal targets. Distinguish the [norm and Frobenius arguments](../../papers/eff/main.tex#L539).
    The degree-$d$ norm kills a pullback kernel by $d$. A height-one factorization
    of Frobenius kills it by $p$ even when the degree is larger.
 4. In `Albanese.lean` adapt the [unpointed universal property](../SurfaceLib/Abelian/Rigidity.lean)
    for para-abelian targets. TauCeti's pointed `AbelianVariety.IsAlbanese`
    requires a rational point. Prove the criterion for triviality, distinguish
    dimension of the image from dimension of the target, and prove the
-   [dimension comparisons](../../papers/eff/main.tex#L744) with their field hypotheses.
+   [dimension comparisons](../../papers/eff/main.tex#L746) with their field hypotheses.
 
 **First checkpoint.** Typecheck the public propositions. Prove
 `torsion_numTrivial`, `uniform_of_cases` over exact constants in positive
@@ -109,12 +109,12 @@ orders $4,3,2,5$. These tests should have no resolution or Red hypotheses.
   $k_X\to k$ identifies the dual with a one-dimensional $k_X$-space even
   for inseparable extensions. Avoid assuming a nonzero field trace.
 * Justify the reductions to separably closed and $F$-finite fields in
-  [B](../../papers/eff/main.tex#L1371) and [C](../../papers/eff/main.tex#L1947).
+  [B](../../papers/eff/main.tex#L1385) and [C](../../papers/eff/main.tex#L1964).
   Descend the relevant data to a finitely generated model. Check regularity,
   constants, geometric non-normality, Albanese dimension, numerical tests
   and canonical comparison individually. Keep $F$-finiteness out of the
   public theorem.
-* Build the [normalized reduction, resolution and contractions](../../papers/eff/main.tex#L916)
+* Build the [normalized reduction, resolution and contractions](../../papers/eff/main.tex#L918)
   with actual morphisms. Reuse [normalization](Surfaces/Red/Frobenius/Normalization.lean),
   [canonical comparison](Surfaces/Red/Canonical/Normalized.lean),
   [intersection theory](Surfaces/Red/Intersection) and [contractions](Surfaces/Red/Models/Contractions).
@@ -127,9 +127,9 @@ orders $4,3,2,5$. These tests should have no resolution or Red hypotheses.
 
 ### 2. Case A and characteristic zero
 
-Prove [rational or crepant](../../papers/eff/main.tex#L1283). In the noncrepant
+Prove [rational or crepant](../../papers/eff/main.tex#L1297). In the noncrepant
 case the effective discrepancy forces a Mori fiber space. Use the
-[height argument](../../papers/eff/main.tex#L946) for rationality of the
+[height argument](../../papers/eff/main.tex#L948) for rationality of the
 exceptional curves. A positive-genus base would make them vertical and contradict
 the canonical degree on a general fiber. Retain rationality of the exceptional
 curves for the line-bundle order bound.
@@ -142,17 +142,17 @@ on neither (B), (C) nor Red's integrality theorem.
 
 ### 3. Case B and the Albanese morphism
 
-1. Prove the [maximal Albanese dimension criterion](../../papers/eff/main.tex#L776).
+1. Prove the [maximal Albanese dimension criterion](../../papers/eff/main.tex#L778).
    In (B) deduce a curve image. Factor through the ruling on the normalized
    change and prove $(p-1)\deg(\mathfrak C|_F)=2$. This forces $p=2,3$.
    Export the exclusion of $p\ge5$ independently of the quotient argument.
-2. Prove [square zero and semi-ampleness](../../papers/eff/main.tex#L1426),
-   [regularity and absence of vertical boundary](../../papers/eff/main.tex#L1539),
-   then the [normal-bundle lemma](../../papers/eff/main.tex#L1562) using the
+2. Prove [square zero and semi-ampleness](../../papers/eff/main.tex#L1440),
+   [regularity and absence of vertical boundary](../../papers/eff/main.tex#L1553),
+   then the [normal-bundle lemma](../../papers/eff/main.tex#L1576) using the
    exterior-power filtration. For $\mathfrak C=mC_1$ in the section case,
    the order of the normal bundle divides $m$ or $m+1$.
 3. Descend the pulled-back canonical class to the ruling base. Check these
-   exponents before combining [the two characteristics](../../papers/eff/main.tex#L1723).
+   exponents before combining [the two characteristics](../../papers/eff/main.tex#L1737).
 
    | Configuration | Exponent of $\phi^*K_X$ | Exponent on $X$ |
    | --- | ---: | ---: |
@@ -161,9 +161,9 @@ on neither (B), (C) nor Red's integrality theorem.
    | $p=2$, double section | 6 | 12 |
    | $p=2$, bisection, by the degree-two norm | 2 | 4 |
 
-4. For the structure theorem use the [normal pencil](../../papers/eff/main.tex#L1328)
-   or the [second fibration in B](../../papers/eff/main.tex#L1779). Prove the
-   [action and product after pullback by multiplication by $n$](../../papers/eff/main.tex#L791).
+4. For the structure theorem use the [normal pencil](../../papers/eff/main.tex#L1342)
+   or the [second fibration in B](../../papers/eff/main.tex#L1793). Prove the
+   [action and product after pullback by multiplication by $n$](../../papers/eff/main.tex#L793).
    Use Stein factorization to prove surjectivity and $a_*\mathcal O_X=\mathcal O_E$
    for the projective Albanese map $a$. Exhibit the
    diagonal $E[n]$-torsor $E\times C\to X$ with $C$ the fiber over the
@@ -172,11 +172,11 @@ on neither (B), (C) nor Red's integrality theorem.
 
 ### 4. Case C and the nef extension
 
-* Prove [foliation evaluation and lifting](../../papers/eff/main.tex#L1028),
-  the [local torsor calculations](../../papers/eff/main.tex#L1139), the
-  [del Pezzo refinements](../../papers/eff/main.tex#L1211), and the
-  [canonical and conic torsor lemmas](../../papers/eff/main.tex#L1807).
-* In [the numerically trivial case](../../papers/eff/main.tex#L1941) descend
+* Prove [foliation evaluation and lifting](../../papers/eff/main.tex#L1030),
+  the [local torsor calculations](../../papers/eff/main.tex#L1153), the
+  [del Pezzo refinements](../../papers/eff/main.tex#L1225), and the
+  [canonical and conic torsor lemmas](../../papers/eff/main.tex#L1821).
+* In [the numerically trivial case](../../papers/eff/main.tex#L1958) descend
   $L$ through the contractions. For a del Pezzo endpoint rule out a
   nontrivial descended class for $p\ge5$ by the general bound. For $p=3$
   use the movable part to produce a nonreduced anticanonical representative
@@ -193,7 +193,7 @@ on neither (B), (C) nor Red's integrality theorem.
   For $p\ge3$ export the stronger conclusion $\phi^*L=1$ on the first
   normalized change and transport it to the geometric normalization.
   The statement $L^p=1$ alone is insufficient for milestone 5.
-* For [$-K_X$ nef and $K_X\not\equiv0$](../../papers/eff/main.tex#L2139)
+* For [$-K_X$ nef and $K_X\not\equiv0$](../../papers/eff/main.tex#L2243)
   run the MMP directly on $X$. Prove the stronger bound $L=1$ for $p\ge5$
   and $L^p=1$ for $p=2,3$.
 
@@ -202,7 +202,7 @@ characteristics $2,3,5$ without any large-characteristic integrality assumption.
 
 ### 5. The twisted cover and the use of Red
 
-Prove the [twisted-cover theorem](../../papers/eff/main.tex#L2388) for regular
+Prove the [twisted-cover theorem](../../papers/eff/main.tex#L2336) for regular
 projective varieties in arbitrary dimension using dimension-indexed duality.
 Start with the affine algebra $z^p=tu^{-1}$ and eliminate $t=uz^p$ before
 localization. Glue the graded algebra. Prove finite flatness, regularity,
@@ -212,7 +212,7 @@ Trivialize the pulled-back line by the unit $z$. Under the extra normalization
 hypothesis exhibit a nonzero nilpotent in $F[w]/((w-a)^p)$ at the geometric
 generic point. This construction needs no Red theorem.
 
-For [large characteristic](../../papers/eff/main.tex#L2495) isolate the
+For [large characteristic](../../papers/eff/main.tex#L2443) isolate the
 $K\equiv0$ branch of Red, Theorem 1.2, uniformly over fields and surfaces.
 Apply it first to $X/k$. Case B excludes positive Albanese dimension.
 Case C yields both $L^p=1$ and triviality on the geometric normalization.
@@ -235,7 +235,7 @@ provide the same bound on $k(t)$.
 
 * Assemble (A), (B), (C), characteristic zero and the change of constants.
   Only the small-characteristic case $p=5$ introduces the factor five.
-* For [numerically trivial line bundles](../../papers/eff/main.tex#L2969)
+* For [numerically trivial line bundles](../../papers/eff/main.tex#L2917)
   in the normal case with trivial Albanese, prove positivity of $\chi$ on
   the resolution and transfer it to $X$. Use Riemann–Roch and duality to show
   every such class is $1$ or $K$, so the subgroup has at most two elements.
@@ -246,10 +246,10 @@ provide the same bound on $k(t)$.
   presentation with properness plus ampleness, tensor powers with class
   powers, and the two Albanese definitions. Deduce numerical triviality
   from torsion. Verify the [introductory existence theorem](../../papers/eff/main.tex#L160).
-* Prove [character descent and the diagonal examples](../../papers/eff/main.tex#L2538)
+* Prove [character descent and the diagonal examples](../../papers/eff/main.tex#L2486)
   using scheme-valued points. Orders $4,3$ in characteristic two and $2,3$
   in characteristic three force $12$ and $6$, respectively. Together with
-  order five they force $60$. The [cuspidal products](../../papers/eff/main.tex#L2929)
+  order five they force $60$. The [cuspidal products](../../papers/eff/main.tex#L2877)
   give orders $2,3$ with trivial Albanese. Together with order five they
   force $30$. For each optimal exponent prove that it divides every valid
   uniform exponent, without asserting one surface realizes that exponent.

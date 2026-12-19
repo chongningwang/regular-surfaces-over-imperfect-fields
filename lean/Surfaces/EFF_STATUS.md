@@ -124,11 +124,11 @@ Each link identifies the theorem used or its place in the manuscript.
 | `Elimination K` | [Stacks, Lemma 54.4.3](https://stacks.math.columbia.edu/tag/0BFS) on a regular surface, with the point or projective-line description of the geometric fibers of a point blowup. Applied to the inverse rational map of a modification after a dominant map in `height_exceptional`. |
 | `CanonicalExists K` | Dualizing line on a regular projective surface. Used by `normal_resolution`. See the [duality comparison references](../SurfaceLib/Canonical/README.md). |
 | `CanonicalBaseChange k K` | Formation of the dualizing line for a regular projective surface under field extension, [Stacks, relative dualizing complex](https://stacks.math.columbia.edu/tag/0E4P) and Gorenstein duality. Used by `normal_resolution` and `casePerfect`. |
-| `CanonicalRestriction K` | On a modification of a normal projective surface with invertible dualizing sheaf, the canonical lines agree on the isomorphism locus. The ratio gives a signed exceptional divisor, as in the [canonical comparison](../../papers/eff/main.tex#L1288). Used by `normal_resolution`. |
-| `RuledClassification K` | Smooth projective surfaces with negative canonical intersection against an ample divisor are rational or admit a ruling over a curve without rational curves. The latter has infinitely many genus-zero fibers of square zero. Used by `rational_or_crepant`, compare the [MMP step](../../papers/eff/main.tex#L1290). |
-| `SmoothClassification K` | The exponent twelve for a smooth projective surface over $K$ with numerically trivial canonical line. Used by `caseA` and `casePerfect`, [Bombieri–Mumford II and III, as cited in eff](../../papers/eff/main.tex#L1321). |
-| `RationalEuler K` | The structure sheaf has Euler characteristic one on a smooth rational projective surface. Used by `rational_trivial` and `normal_picard`, [eff, proof of the orders corollary](../../papers/eff/main.tex#L2979). |
-| `NoetherFormula K` | Noether's formula for smooth projective surfaces with trivial Albanese, with the nonnegative second Betti number left existential. Used by `noether_positive`, [eff, same proof](../../papers/eff/main.tex#L2980). |
+| `CanonicalRestriction K` | On a modification of a normal projective surface with invertible dualizing sheaf, the canonical lines agree on the isomorphism locus. The ratio gives a signed exceptional divisor, as in the [canonical comparison](../../papers/eff/main.tex#L1302). Used by `normal_resolution`. |
+| `RuledClassification K` | Smooth projective surfaces with negative canonical intersection against an ample divisor are rational or admit a ruling over a curve without rational curves. The latter has infinitely many genus-zero fibers of square zero. Used by `rational_or_crepant`, compare the [MMP step](../../papers/eff/main.tex#L1304). |
+| `SmoothClassification K` | The exponent twelve for a smooth projective surface over $K$ with numerically trivial canonical line. Used by `caseA` and `casePerfect`, [Bombieri–Mumford II and III, as cited in eff](../../papers/eff/main.tex#L1335). |
+| `RationalEuler K` | The structure sheaf has Euler characteristic one on a smooth rational projective surface. Used by `rational_trivial` and `normal_picard`, [eff, proof of the orders corollary](../../papers/eff/main.tex#L2927). |
+| `NoetherFormula K` | Noether's formula for smooth projective surfaces with trivial Albanese, with the nonnegative second Betti number left existential. Used by `noether_positive`, [eff, same proof](../../papers/eff/main.tex#L2928). |
 | `AlbaneseChange k K` | The trivial-Albanese specialization for proper geometrically integral schemes with exact constants. Used by `normal_picard`, [Achter–Casalaina-Martin–Vial, preprint Theorem 2.2](https://arxiv.org/pdf/2210.05017#page=12). |
 
 The first five arguments form [`ResolutionInputs`](Surfaces/Eff/NormalResolution.lean).
@@ -541,7 +541,7 @@ structure the field is also separably closed.
 
 ## Canonical character descent
 
-The [character lemma](../../papers/eff/main.tex#L2538) uses a
+The [character lemma](../../papers/eff/main.tex#L2486) uses a
 [`FiniteTorsor`](Surfaces/Eff/FiniteTorsor.lean) and exact constants upstairs.
 [`FrameWeight`](Surfaces/Eff/FrameWeight.lean) compares the restrictions of a
 frame along the two maps from the action groupoid. The ratio comes from

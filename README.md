@@ -37,7 +37,7 @@ imperfect field $k$ of the indicated characteristic.
 | Example | Characteristic | Property | Construction | Lean |
 | --- | --- | --- | --- | --- |
 | 1 | $p=5$ | $X$ is geometrically non-reduced. | [red](papers/red/main.tex#L1089) | [Yes](lean/Red61/README.md#completing-theorem-61), assuming one classical theorem |
-| 2 | $p=5$ | $\mathrm{ord}(K_X)=5$. | [eff](papers/eff/main.tex#L2743) | [Yes](lean/Surfaces/OrderFive.lean), assuming normalized adjunction |
+| 2 | $p=5$ | $\mathrm{ord}(K_X)=5$. | [eff](papers/eff/main.tex#L2691) | [Yes](lean/Surfaces/OrderFive.lean), assuming normalized adjunction |
 | 3 | $p=11$ | $X$ is geometrically non-normal. | [geonormal](papers/geonormal/counterexample.tex) | [Yes](lean/Geonormal/README.md#proposition-propp11-at-p--11), assuming one classical theorem |
 | 4 | $p=19$ | $X$ is not smooth over $k$. | [geonormal](papers/geonormal/sharpness.tex) | [Yes](lean/Geonormal/README.md), assuming one classical theorem |
 

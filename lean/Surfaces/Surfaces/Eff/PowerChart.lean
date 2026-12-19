@@ -41,7 +41,7 @@ theorem finite_pow_X : (aeval (R := k) (X ^ n : k[X])).toRingHom.Finite := by
     (Module.Finite.of_basis (RootAlgebra.basis n X (NeZero.pos n)))
   have e : (aeval (R := k) (X ^ n : k[X])).toRingHom =
       g.toRingHom.comp (algebraMap k[X] R) :=
-    RingHom.ext fun x ↦ (RootAlgebra.lift_base (n := n) (h := X) _ _ 
+    RingHom.ext fun x ↦ (RootAlgebra.lift_base (n := n) (h := X) _ _
       (by rw [aeval_X]) x).symm
   rw [e]
   exact (RingHom.Finite.of_surjective _ surj).comp base
