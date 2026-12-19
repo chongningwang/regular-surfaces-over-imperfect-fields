@@ -9,9 +9,9 @@ geometric non-normality. The twisted-cover construction can proceed independentl
 of the surface classification arguments.
 
 Use `Surfaces.Eff` in this Lake project for its intersection theory, duality and
-Frobenius constructions. The [existing Eff library](../Eff/README.md) uses
-Lean 4.35.0. This project uses 4.37.0-rc1 and TauCeti. Keep the existing
-example and audit working separately until the example is ported. Module and
+Frobenius constructions. This project and the [existing Eff library](../Eff/README.md)
+share Lean 4.37.0-rc1 and the same mathlib revision. The order-five comparison
+imports the example through the local Lake dependency `red61`. Module and
 theorem names below are proposals unless linked to existing code.
 
 ## Public statements

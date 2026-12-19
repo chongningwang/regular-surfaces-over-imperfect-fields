@@ -475,7 +475,7 @@ One local run on 19 December 2026 with the existing compiled dependencies. Each 
 \textcolor{sea}{\textbf{All three passed.}} These timings exclude compiling the imported modules from scratch. The order-five audit includes example and comparison code.
 
 \textbf{Why 422?} The Eff audit includes the top-level import file alongside the 421 files in its directory. Declaration counts include generated declarations.
-\note{Times are approximate whole wall-clock seconds, in the order shown. The libraries were already built. The three rows have different scopes. The separate Geonormal and Red61 example statuses come from the project's saved verification records.}
+\note{Times are approximate whole wall-clock seconds, in the order shown. The libraries were already built. The order-five run included a compatibility module. After both projects moved to Lean 4.37, the same 6,283 declarations span 78 modules. The separate Geonormal and Red61 example statuses come from the project's saved verification records.}
 \end{frame}
 
 \begin{frame}{What to publish with a formalized theorem}
@@ -521,9 +521,9 @@ done
 \end{verbatim}
 \end{block}
 \small
-Surfaces uses Lean 4.37.0-rc1. The example project uses 4.35.0. Its saved reports are in \texttt{lean/verification/}.
+Both projects use Lean 4.37. The example audits are in \texttt{lean/verification/}.
 
 \textcolor{sea}{\textbf{Which comparison would you formalize first?}}
-\note{For independent reproduction, preserve the full working tree including the newer Surfaces files. The snapshot includes work beyond commit c6029b0. Thank you.}
+\note{Both projects pin Lean 4.37.0-rc1 and the same mathlib revision. Keep the parent project alongside Surfaces so Lake can find the example libraries. Thank you.}
 \end{frame}
 \end{document}

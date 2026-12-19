@@ -166,13 +166,12 @@ its only external input is the general adjunction comparison.
 ## Reproduction and next checks
 
 In the audited build, 4,037 declarations in 422 Eff modules and 6,283
-declarations in 79 example and comparison modules passed the two checks.
-The counts include generated declarations and are a snapshot, not a count
-of mathematical results.
+declarations in 78 example and comparison modules passed the two checks.
+These counts include generated declarations.
 
 From this directory run the [build and audit commands](README.md#building-and-checking).
-The strict checks live in the same audit as the library. The separate
-order-five audit is needed because that library uses the older sources.
+The Eff audit checks the strict theorems. The separate order-five audit
+also checks the example libraries imported from the parent project.
 The [Red assumption register](ASSUMPTIONS.md) pertains to another theorem.
 In particular [caseC_large](Surfaces/Eff/CaseCLarge.lean) uses the local
 [large_integral](Surfaces/Eff/LargeCharacteristic.lean) proof twice through

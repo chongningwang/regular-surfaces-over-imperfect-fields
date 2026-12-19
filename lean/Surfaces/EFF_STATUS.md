@@ -651,8 +651,8 @@ the nontrivial Albanese and the dualizing character calculation for each model.
 ## The order-five example
 
 [OrderFive](OrderFive.lean) imports the [original example](../Eff/README.md)
-through local Lake targets. The two toolchains share the proof sources
-and use version-specific imports for order of vanishing. The example
+through the local Lake dependency `red61`. Both projects use the same
+Lean and mathlib revisions and share the compiled example libraries. The example
 lives in universe zero. The input [`ClassicalAdjunction`](../SurfaceLib/Canonical/ClassicalAdjunction.lean)
 has the scope and references in the [canonical library](../SurfaceLib/Canonical/README.md).
 [Constancy on affine space](Surfaces/Eff/AffineRigidity.lean) proves the

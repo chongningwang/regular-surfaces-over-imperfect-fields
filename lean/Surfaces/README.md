@@ -1,8 +1,9 @@
 # Surfaces
 
 This Lean project uses [TauCeti](https://github.com/TauCetiProject/TauCeti) to formalize
-[Red, Theorem 1.2](../../papers/red/main.tex#L99) for regular surfaces. It has its own
-Lean toolchain and Lake manifest, separate from the [other formalizations](../).
+[Red, Theorem 1.2](../../papers/red/main.tex#L99) for regular surfaces. It shares
+Lean 4.37.0-rc1 and the same mathlib revision with the [example project](../).
+Its Lake manifest also pins TauCeti.
 
 The [effective nonvanishing library](Surfaces/Eff.lean) proves the three
 canonical bounds of [eff](../../papers/eff/main.tex#L133), the uniform
@@ -134,10 +135,10 @@ lake env lean -DautoImplicit=false -DwarningAsError=true RedValidation.lean
 lake env lean -DautoImplicit=false -DwarningAsError=true EffAudit.lean
 ```
 
-The example imports sources from the adjacent Lean project through local
-Lake targets. It is a separate target because these sources predate the
-Lean module system. Older proof scripts may print deprecation warnings
-under this toolchain.
+The order-five example imports the parent project's libraries through the
+local Lake dependency `red61`. Lake builds those libraries in the parent
+project and reuses the resulting files. Run the following commands for the
+example and its audit.
 
 ```bash
 lake build OrderFive OrderFive.Optimal

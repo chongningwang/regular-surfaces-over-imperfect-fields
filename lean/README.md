@@ -47,18 +47,21 @@ Lean source files, excluding mathlib and the build output in `.lake/`:
 
 | Library | Files | Lines |
 | --- | ---: | ---: |
-| `Red61` | 42 | 21,420 |
-| `Eff` | 28 | 6,168 |
-| `SurfaceLib` | 14 | 2,011 |
+| `Red61` | 42 | 21,424 |
+| `Eff` | 28 | 6,170 |
+| `SurfaceLib` | 14 | 2,008 |
 | `Geonormal` | 26 | 9,132 |
 | Top-level files (`Red61.lean`, `Eff.lean`, `SurfaceLib.lean`, `Geonormal.lean`, `Audit.lean`, `EffAudit.lean`, `GeonormalAudit.lean`) | 7 | 568 |
-| **Total** | **117** | **39,299** |
+| **Total** | **117** | **39,302** |
 
 ## Building and verifying
 
-The project uses Lean **4.35.0** and mathlib commit
-`56a005855ea17e0b0958f73ec801ae140b0a1679`, pinned in the project files. The default
-build contains `Red61`, `SurfaceLib`, `Eff` and `Geonormal`. From this directory:
+Both this project and [Surfaces](Surfaces/README.md) use Lean **4.37.0-rc1**
+and mathlib commit `31ce06eaadf4a200c0e1407c5f10953cf606b8f8`.
+Surfaces imports the example libraries through a local Lake dependency.
+Building the examples here requires only mathlib and its dependencies.
+The default build contains `Red61`, `SurfaceLib`, `Eff` and `Geonormal`.
+Run the following commands from this directory.
 
 ```bash
 lake exe cache get           # download prebuilt mathlib; without it mathlib compiles from source
