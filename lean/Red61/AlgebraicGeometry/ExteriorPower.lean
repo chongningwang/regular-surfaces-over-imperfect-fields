@@ -333,6 +333,7 @@ theorem moduleExteriorGermMap_wedge (U : Y.Opens) (hx : x ∈ U) (v : Fin n → 
   semilinearExteriorMap_wedge (Y.presheaf.germ U x hx).hom n
     (moduleSectionToStalkSemilinear Y M x U hx) v
 
+set_option maxHeartbeats 400000 in
 /-- Exterior germs commute with neighborhood restriction. -/
 theorem moduleExteriorGermMap_restrict {U W : Y.Opens} (i : W ⟶ U) (hx : x ∈ W)
     (ω : (moduleExteriorPresheaf Y.presheaf M n).obj (op U)) :

@@ -6,3 +6,9 @@ Authors: Chongning Wang
 module
 
 public import TauCeti.AlgebraicGeometry.Chow.SurfaceIntersection.Basic
+public import Surfaces.Red.Main
+public import Surfaces.Red.CharacteristicFive
+public import Surfaces.Red.Kummer.Descent.EffectiveUnits
+public import Surfaces.Red.Kummer.Etale.AffineProper
+public import Surfaces.Red.Kummer.Pencils.PlanePencil
+public import Surfaces.Eff

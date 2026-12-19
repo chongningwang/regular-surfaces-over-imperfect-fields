@@ -1,5 +1,6 @@
 import Mathlib.Algebra.Module.FinitePresentation
 import Mathlib.LinearAlgebra.Basis.Basic
+import Mathlib.LinearAlgebra.Determinant
 import Mathlib.LinearAlgebra.Dimension.Torsion.Finite
 import Mathlib.LinearAlgebra.ExteriorPower.Basic
 import Mathlib.LinearAlgebra.ExteriorPower.Basis

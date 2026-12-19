@@ -1,5 +1,5 @@
 import Mathlib.AlgebraicGeometry.FunctionField
-import Mathlib.AlgebraicGeometry.OrderOfVanishing
+import SurfaceCompat
 import Mathlib.Topology.LocallyConstant.Basic
 import Mathlib.Topology.Sheaves.LocallySurjective
 import Red61.AlgebraicGeometry.Atlas

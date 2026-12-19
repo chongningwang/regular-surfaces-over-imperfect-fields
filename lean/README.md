@@ -4,11 +4,21 @@ This directory is a Lean 4 project, built on mathlib, for the papers in
 [`papers/`](../papers). Each library has its own README:
 
 - [`Red61`](Red61/README.md): Theorem 6.1 of the red paper.
+- [`Surfaces.Eff`](Surfaces/EFF_STATUS.md) covers the effective nonvanishing
+  theorems, Albanese structure, [Picard optimality](Surfaces/OrderFive/Optimal.lean)
+  and the [order-five comparison](Surfaces/OrderFive.lean)
+  in the separate [TauCeti project](Surfaces/README.md).
 - [`Eff`](Eff/README.md): Example `ex:case-C-p5` of the eff paper, and the parts of
   Theorem 6.1 that `Red61` leaves out.
 - [`SurfaceLib`](SurfaceLib/README.md): general mathematics developed for `Eff`, for reuse.
 - [`Geonormal`](Geonormal/README.md): Example `ex:p19` of the geonormal paper, at `p = 19`, and
   Proposition `prop:p11`, at `p = 11`.
+
+The [Surfaces project](Surfaces/README.md) for Red, Theorem 1.2 has its own
+toolchain, dependencies and [build instructions](Surfaces/README.md#building-and-checking).
+It gives a [conditional proof](Surfaces/PROOF.md) for arbitrary fields of characteristic
+$p\ge 7$ and an unconditional proof for $[k:k^p]\le p$. The tables and build commands
+below cover the four libraries of the parent project.
 
 ## Results
 

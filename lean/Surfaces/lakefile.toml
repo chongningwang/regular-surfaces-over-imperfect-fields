@@ -6,11 +6,39 @@ autoImplicit = false
 relaxedAutoImplicit = false
 weak.linter.mathlibStandardSet = true
 
-# Tracks TauCeti master; lake-manifest.json records the exact commit of each build.
+# Keep the direct dependency in sync with the audited revision in lake-manifest.json.
 [[require]]
 name = "TauCeti"
 git = "https://github.com/TauCetiProject/TauCeti"
-rev = "main"
+rev = "5b5d5152e4ad63b4ce6da9c1ba84c74226026aa4"
 
 [[lean_lib]]
 name = "Surfaces"
+
+# Reuse the proof of the order-five example from the parent project.
+# Its imports use the Mathlib names for this toolchain through SurfaceCompat.
+[[lean_lib]]
+name = "SurfaceCompat"
+allowNonModules = true
+
+[[lean_lib]]
+name = "Red61"
+allowNonModules = true
+srcDir = ".."
+leanOptions = { relaxedAutoImplicit = true, weak.linter.mathlibStandardSet = false }
+
+[[lean_lib]]
+name = "SurfaceLib"
+allowNonModules = true
+srcDir = ".."
+leanOptions = { relaxedAutoImplicit = true, weak.linter.mathlibStandardSet = false }
+
+[[lean_lib]]
+name = "Eff"
+allowNonModules = true
+srcDir = ".."
+leanOptions = { relaxedAutoImplicit = true, weak.linter.mathlibStandardSet = false }
+
+[[lean_lib]]
+name = "OrderFive"
+allowNonModules = true

@@ -388,7 +388,7 @@ theorem B_mem_field : B ∈ IntermediateField.adjoin k openBImage := by
     Polynomial.X - Polynomial.C γ₀
   have hp : p ≠ 0 := by
     intro h0
-    have := congrArg (fun q ↦ Polynomial.coeff q 1) h0
+    have := congrArg (fun q : Polynomial E ↦ q.coeff 1) h0
     simp [p, Polynomial.coeff_X, Polynomial.coeff_C_mul, Polynomial.coeff_X_pow] at this
   have hd : p.natDegree ≤ 3 := by
     simp only [p]

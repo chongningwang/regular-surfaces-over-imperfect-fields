@@ -8,7 +8,7 @@
    "rev": "5b5d5152e4ad63b4ce6da9c1ba84c74226026aa4",
    "name": "TauCeti",
    "manifestFile": "lake-manifest.json",
-   "inputRev": "main",
+   "inputRev": "5b5d5152e4ad63b4ce6da9c1ba84c74226026aa4",
    "inherited": false,
    "configFile": "lakefile.toml"},
   {"url": "https://github.com/leanprover-community/mathlib4",

@@ -1,7 +1,13 @@
-# Eff: the final characteristic-five example
+# Eff: the characteristic-five example
 
 This library formalizes Example `ex:case-C-p5` of the [eff
 manuscript](../../papers/eff/main.tex).
+
+The [Surfaces comparison](../Surfaces/OrderFive.lean) also builds this construction
+against TauCeti. It proves the rational rigidity input below and states
+`Surfaces.Eff.order_five` with only `ClassicalAdjunction` as a parameter.
+See the [comparison proofs](../Surfaces/EFF_STATUS.md#the-order-five-example)
+and [build commands](../Surfaces/README.md#building-and-checking).
 
 `Eff.y_example` uses no classical input. It proves that `Y`, over `ell = F₅(s₁,s₂)`, is
 projective, integral, regular and two-dimensional, has global constants `ell`, is not

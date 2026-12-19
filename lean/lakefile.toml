@@ -21,3 +21,6 @@ name = "Eff"
 
 [[lean_lib]]
 name = "Geonormal"
+
+[[lean_lib]]
+name = "SurfaceCompat"

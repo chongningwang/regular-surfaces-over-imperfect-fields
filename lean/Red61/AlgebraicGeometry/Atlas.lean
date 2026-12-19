@@ -6,7 +6,7 @@ import Mathlib.AlgebraicGeometry.Morphisms.Proper
 import Mathlib.AlgebraicGeometry.Morphisms.Separated
 import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 import Mathlib.AlgebraicGeometry.OpenImmersion
-import Mathlib.AlgebraicGeometry.OrderOfVanishing
+import SurfaceCompat
 import Mathlib.AlgebraicGeometry.Properties
 import Mathlib.AlgebraicGeometry.Restrict
 import Mathlib.RingTheory.Ideal.Height

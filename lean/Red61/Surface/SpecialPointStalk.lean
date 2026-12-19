@@ -1,4 +1,4 @@
-import Mathlib.AlgebraicGeometry.OrderOfVanishing
+import SurfaceCompat
 import Red61.Surface.Properties
 
 /-! # Scalars and valuations at the special point

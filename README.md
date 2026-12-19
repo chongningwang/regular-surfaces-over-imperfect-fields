@@ -27,7 +27,7 @@ $$
 $$
 
 Thus its order in $\mathrm{Pic}(X)$ divides $60$; see the
-[uniform bound in eff](papers/eff/main.tex#L145).
+[uniform bound in eff](papers/eff/main.tex#L151).
 
 ### Examples
 
@@ -37,7 +37,7 @@ imperfect field $k$ of the indicated characteristic.
 | Example | Characteristic | Property | Construction | Lean |
 | --- | --- | --- | --- | --- |
 | 1 | $p=5$ | $X$ is geometrically non-reduced. | [red](papers/red/main.tex#L1089) | [Yes](lean/Red61/README.md#completing-theorem-61), assuming one classical theorem |
-| 2 | $p=5$ | $\mathrm{ord}(K_X)=5$. | [eff](papers/eff/main.tex#L2704) | [Yes](lean/Eff/README.md), assuming two classical theorems |
+| 2 | $p=5$ | $\mathrm{ord}(K_X)=5$. | [eff](papers/eff/main.tex#L2743) | [Yes](lean/Surfaces/OrderFive.lean), assuming normalized adjunction |
 | 3 | $p=11$ | $X$ is geometrically non-normal. | [geonormal](papers/geonormal/counterexample.tex) | [Yes](lean/Geonormal/README.md#proposition-propp11-at-p--11), assuming one classical theorem |
 | 4 | $p=19$ | $X$ is not smooth over $k$. | [geonormal](papers/geonormal/sharpness.tex) | [Yes](lean/Geonormal/README.md), assuming one classical theorem |
 
@@ -51,7 +51,7 @@ uniform canonical bound.
 | Directory | Paper | Authors | Read | Supporting material |
 | --- | --- | --- | --- | --- |
 | [red](papers/red/main.tex) | Geometric singularities of regular surfaces with nef anti-canonical divisors over imperfect fields | Chongning Wang and Lei Zhang | [arXiv:2604.05293](https://arxiv.org/abs/2604.05293), [PDF](papers/red/main.pdf) | [Lean construction associated with Theorem 6.1](lean/Red61/README.md) |
-| [eff](papers/eff/main.tex) | Effective nonvanishing of K-trivial regular surfaces over imperfect fields | Jingshan Chen, Chongning Wang, and Lei Zhang | [arXiv:2610.09542](https://arxiv.org/abs/2610.09542), [PDF](papers/eff/main.pdf) | Manuscript and bibliography |
+| [eff](papers/eff/main.tex) | Effective nonvanishing for K-trivial regular surfaces over imperfect fields | Jingshan Chen, Chongning Wang, and Lei Zhang | [arXiv:2610.09542](https://arxiv.org/abs/2610.09542), [PDF](papers/eff/main.pdf) | Manuscript and bibliography |
 | [geonormal](papers/geonormal/main.tex) | Geometric singularities of K-trivial regular surfaces | Chongning Wang | [PDF](papers/geonormal/main.pdf) | [Verification appendix](papers/geonormal/verification-scripts.tex), [smoothness computations](papers/geonormal/smooth/README.md), and [characteristic 11 computations](papers/geonormal/p11/README.md) |
 
 The first two papers, **red** and **eff**, are already available on arXiv.
@@ -62,6 +62,12 @@ provide formal verification of all three papers.
 
 ## Lean proof
 
+The [Surfaces project](lean/Surfaces/README.md) proves the regular case of
+[Red, Theorem 1.2](papers/red/main.tex#L99) under
+[four explicit assumptions](lean/Surfaces/ASSUMPTIONS.md#consolidated-inputs).
+The [proof guide](lean/Surfaces/PROOF.md) identifies where each one enters.
+For $[k:k^p]\le p$ the result is unconditional.
+
 The established Lean development treats **Example 1**, the geometrically
 non-reduced surface in characteristic $5$, associated with Theorem 6.1 of the
 [red paper](papers/red/main.tex). Its base field is $k=\mathbb F_5(s_1,s_2)$.
@@ -71,12 +77,22 @@ The main formal statement is
 `Eff.theorem_6_1` [complete it](lean/Red61/README.md#completing-theorem-61): projectivity takes
 no classical input, and the canonical sheaf uses one explicit general classical theorem.
 
-The [Eff formalization](lean/Eff/README.md) treats the final characteristic-five
+The [effective nonvanishing library](lean/Surfaces/EFF_STATUS.md) covers
+the three cases of the main theorem, the uniform canonical bound, Albanese
+structure, and the nef and Picard bounds, conditional on the listed geometric
+inputs. It also proves the twisted-cover construction in all dimensions.
+[Products of cuspidal cubics](lean/Surfaces/Surfaces/Eff/CuspExample.lean)
+and the order-five example show that the [uniform Picard exponent of
+30 is optimal](lean/Surfaces/OrderFive/Optimal.lean).
+
+The [original Eff formalization](lean/Eff/README.md) treats the characteristic-five
 example in the second paper. Without classical input, `Eff.y_example` proves that
 the surface is regular, projective and geometrically non-normal over
 $\mathbb F_5(s_1,s_2)$, with the prescribed global constants, and that its differential
 line has exact order five. `Eff.case_C_p5` transfers the order to the canonical sheaf
 and identifies the Albanese morphism, using two explicit general classical theorems.
+The [TauCeti comparison](lean/Surfaces/OrderFive.lean) proves rational rigidity and
+gives the order-five result with only normalized adjunction as a parameter.
 
 The [Geonormal formalization](lean/Geonormal/README.md) treats **Example 4** at $p=19$.
 Without classical input, `Geonormal.p19_example` proves that the surface is regular,

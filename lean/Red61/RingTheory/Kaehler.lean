@@ -1,7 +1,7 @@
 import Mathlib.Algebra.Category.ModuleCat.Differentials.Basic
 import Mathlib.Algebra.Module.FinitePresentation
 import Mathlib.AlgebraicGeometry.AlgebraicCycle.Basic
-import Mathlib.AlgebraicGeometry.OrderOfVanishing
+import SurfaceCompat
 import Mathlib.AlgebraicGeometry.Restrict
 import Mathlib.LinearAlgebra.Dimension.Torsion.Finite
 import Mathlib.RingTheory.Etale.Basic
