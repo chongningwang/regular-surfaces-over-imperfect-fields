@@ -104,9 +104,59 @@ example (H : ConicHypotheses k X p (SeparableClosure k))
     GeometricallyIntegral (X ↘ Spec (.of k)) :=
   regularCase_of_generic_conic H hp h ω can nef
 
-example (hp : 1 < p) (dim : DegreeLE (frobenius k p) p) (h : RegularSurface k X) :
+-- Red 1.2 through the anti-nef argument, with no numerical branch assumptions.
+omit [ExpChar k p] in
+open Surfaces.Eff in
+example (resolve : ∀ (F : Type u) [Field F] [CharP F p] [IsSepClosed F], SurfaceResolution F)
+    (hp : 7 ≤ p) (h : RegularSurface k X) (ω : InvertibleSheaf X)
+    (can : IsCanonical k X ω) (nef : TestDegrees k X ω (· ≤ 0)) :
     GeometricallyIntegral (X ↘ Spec (.of k)) :=
-  integral_small_rank hp dim h
+  regularCase_of_resolution resolve hp h ω can nef
+
+omit [ExpChar k p] in
+open Surfaces.Eff in
+example (resolve : RationalSurfaceResolution.{u} p)
+    (hp : 7 ≤ p) (h : RegularSurface k X) (ω : InvertibleSheaf X)
+    (can : IsCanonical k X ω) (nef : TestDegrees k X ω (· ≤ 0)) :
+    GeometricallyIntegral (X ↘ Spec (.of k)) :=
+  regularCase_of_rational_resolution resolve hp h ω can nef
+
+omit [ExpChar k p] in
+open Surfaces.Eff in
+example (resolve : DegreePResolution.{u} p)
+    (hp : 7 ≤ p) (h : RegularSurface k X) (ω : InvertibleSheaf X)
+    (can : IsCanonical k X ω) (nef : TestDegrees k X ω (· ≤ 0)) :
+    GeometricallyIntegral (X ↘ Spec (.of k)) :=
+  regularCase_of_degreeP resolve hp h ω can nef
+
+#print axioms Surfaces.Eff.DegreePResolution.heightOne
+#print axioms Surfaces.Eff.regularCase_of_heightOne
+#print axioms Surfaces.Eff.HeightCover.vanishing_model
+#print axioms Surfaces.Eff.HeightCover.rational_model
+#print axioms Surfaces.Eff.rational_closed_chart
+#print axioms Surfaces.Eff.rational_persistence
+#print axioms Surfaces.Eff.CanonicalExistence.surface_dualizing
+#print axioms Surfaces.Eff.CanonicalExistence.ideal_atlas
+#print axioms Surfaces.Eff.simultaneous_cartier
+#print axioms Surfaces.Eff.principal_dualizing_model
+#print axioms Surfaces.Eff.free_on_principal_chart
+#print axioms Surfaces.Eff.rational_pullback_bijective
+#print axioms Surfaces.Eff.rational_dualizing_iso
+#print axioms Surfaces.Eff.rational_dualizing_model
+#print axioms Surfaces.Eff.rational_ideal_power_one
+#print axioms Surfaces.Eff.rational_ideal_sections
+#print axioms Surfaces.Eff.rational_cartier_sections
+#print axioms Surfaces.Eff.cartier_relations
+#print axioms Surfaces.Eff.radical_center_map
+#print axioms Surfaces.Eff.center_powers_of_lift
+#print axioms Surfaces.Eff.rational_generated_one
+#print axioms Surfaces.Eff.rational_generated_sections
+#print axioms Surfaces.Eff.RationalSurfaceResolution.heightOne
+#print axioms Surfaces.Eff.regularCase_of_rational_resolution
+#print axioms Surfaces.Eff.regularCase_of_degreeP
+#print axioms Surfaces.Eff.boundedBlowdowns
+#print axioms Surfaces.Eff.regularCase_of_resolution
+#print axioms Surfaces.Eff.CanonicalExistence.canonicalExists
 
 end PublicInterface
 
@@ -282,8 +332,6 @@ end PublicInterface
 #print axioms Surfaces.Red.Model.Endpoints.reduced
 #print axioms Surfaces.Red.small_tensor
 #print axioms Surfaces.Red.obstruction_degree
-#print axioms Surfaces.Red.integral_small_rank
-#print axioms Surfaces.Red.regularCase_small_rank
 #print axioms Surfaces.Red.regularCase_of_models
 
 #print axioms Surfaces.Red.Canonical.evaluate

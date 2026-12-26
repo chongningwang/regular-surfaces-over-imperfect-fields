@@ -9,7 +9,7 @@ public import Surfaces.Red.Canonical.Descent
 public import Surfaces.Red.RegularCase
 public import TauCeti.FieldTheory.Minpoly.IsIntegrallyClosedIn
 
-/-! # Geometric integrality for imperfection degree at most one -/
+/-! # Degree bound for height-one witnesses to nonreducedness -/
 
 public section
 
@@ -82,36 +82,5 @@ theorem obstruction_degree [ExpChar k p] [FiniteDimensional k K] (hp : 1 < p)
   by_contra! hn
   interval_cases n <;> simp at gt
   omega
-
-theorem integral_small_extension [ExpChar k p] [FiniteDimensional k K]
-    (hp : 1 < p) (h : RegularSurface k X) (ht : Frobenius.HeightOne p (algebraMap k K))
-    (roots : ∀ c : k, ∃ z : K, z ^ p = algebraMap k K c) (dim : Module.finrank k K ≤ p) :
-    GeometricallyIntegral (X ↘ Spec (.of k)) := by
-  have := h.integral
-  have := h.regularScheme
-  have := small_tensor hp ht dim (exact_constants h.constants)
-  apply h.integral_iff_reduced.mpr
-  rw [geometricallyReduced_iff_functionField, Algebra.isGeometricallyReduced_field_iff]
-  exact Frobenius.reduced_extension hp roots inferInstance _
-
-/-- Degree of the extension defined by a particular ring homomorphism.
-The module structure here is scalar restriction along the given map. -/
-@[expose] def DegreeLE (f : k →+* K) (n : ℕ) : Prop :=
-  letI := f.toAlgebra
-  FiniteDimensional k K ∧ Module.finrank k K ≤ n
-
-/-- If [k : k^p] ≤ p, even the nefness and characteristic bounds are unnecessary. -/
-theorem integral_small_rank [ExpChar k p] (hp : 1 < p)
-    (dim : DegreeLE (frobenius k p) p) (h : RegularSurface k X) :
-    GeometricallyIntegral (X ↘ Spec (.of k)) := by
-  let _ : Algebra k k := (frobenius k p).toAlgebra
-  have := dim.1
-  exact integral_small_extension hp h (K := k) (fun z ↦ ⟨z, rfl⟩) (fun c ↦ ⟨c, rfl⟩) dim.2
-
-theorem regularCase_small_rank [CharP k p] [ExpChar k p] (dim : DegreeLE (frobenius k p) p) :
-    RegularCase k X p := by
-  apply regularCase_of_branches k X p RegularSurface.irreducible
-  · exact fun hp h _ _ _ ↦ h.integral_iff_reduced.mp (integral_small_rank (by omega) dim h)
-  exact fun hp h _ _ _ _ ↦ h.integral_iff_reduced.mp (integral_small_rank (by omega) dim h)
 
 end Surfaces.Red

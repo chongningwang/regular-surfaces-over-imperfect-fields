@@ -25,10 +25,10 @@ universe u
 variable {k : Type u} [Field k] {X : Scheme.{u}} [X.Over (Spec (.of k))]
   {p : ℕ} [CharP k p] [ExpChar k p]
 
-/-- Conditional proof of Theorem 1.2. For p ≥ 7 a regular projective surface
-with exact constants and nef anticanonical class is geometrically integral,
-assuming the three inputs in `MainHypotheses`. See `integral_small_rank` for
-the unconditional result when the Frobenius degree is at most p. -/
+/-- Conditional proof of Theorem 1.2 under the three inputs in `MainHypotheses`.
+Let X be a regular projective surface over k with exact constants.
+If the characteristic is at least seven and the anticanonical class is nef,
+then X is geometrically integral over k. -/
 theorem regularCase_conditional (H : MainHypotheses k X p) : RegularCase k X p :=
   regularCase_of_geometric_squares
     (geometric_squares_of_separable_classes H.finiteness) H.resolution H.classification
