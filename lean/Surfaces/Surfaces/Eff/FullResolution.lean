@@ -27,7 +27,7 @@ open CategoryTheory.Limits
 variable {k : Type u} [Field k] {X : Scheme.{u}} [X.Over (Spec (.of k))]
   {p : ℕ} [Fact p.Prime] [CharP k p] {ω : InvertibleSheaf X}
 
-theorem full_cover (fin : (frobenius k p).Finite) (test : RootNormality k p)
+theorem full_cover (fin : (frobenius k p).Finite)
     (h : RegularSurface k X) (can : IsCanonical k X ω) (nn : ¬ GeomNormal k X) :
     ∃ (b : HeightCover k X p) (C : SchemeWeilDivisor b.Y),
       CoverFormula h b (mk ω) C ∧ FullRoots b ∧ Nonempty (b.F ≃+* k) := by
@@ -59,17 +59,17 @@ theorem full_cover (fin : (frobenius k p).Finite) (test : RootNormality k p)
   let _ : Algebra k k := (frobenius k p).toAlgebra
   have w : Witness h p k := by
     refine ⟨RingHom.finite_algebraMap.mp fin, fun z ↦ ⟨z, rfl⟩,
-      fun _ n ↦ nn (test hp _ n), fun bad red ↦ bad ?_⟩
+      fun _ n ↦ nn (rootNormality k p hp _ n), fun bad red ↦ bad ?_⟩
     exact (frobenius_test hp _).mpr (extend_reduced_iff.mpr red)
   obtain ⟨C, form, det, mov⟩ := w.formula N can hp
   exact ⟨b, C, ⟨form, det, mov⟩, full, ⟨RingEquiv.refl k⟩⟩
 
-theorem full_resolution (fin : (frobenius k p).Finite) (test : RootNormality k p)
+theorem full_resolution (fin : (frobenius k p).Finite)
     (th : ∀ (F : Type u) [Field F] [CharP F p], ResolutionTheory F)
     (h : RegularSurface k X) (can : IsCanonical k X ω) (num : NumTrivial k X (mk ω))
     (nn : ¬ GeomNormal k X) :
     ∃ m : ResolvedChange h p ω, FullRoots m.b ∧ Nonempty (m.b.F ≃+* k) := by
-  obtain ⟨b, D, formula, full, e⟩ := full_cover fin test h can nn
+  obtain ⟨b, D, formula, full, e⟩ := full_cover fin h can nn
   have := b.characteristic
   obtain ⟨A, Ω, K, E, min, canS, rep, c⟩ := formula.boundary.resolve (th b.F)
     (b.dimension h) (b.ample h) b.constants (b.pull h num)

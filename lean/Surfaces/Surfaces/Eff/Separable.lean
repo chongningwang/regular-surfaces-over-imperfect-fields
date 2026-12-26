@@ -127,9 +127,8 @@ theorem Extend.separable (h : RegularSurface k X) :
 field, assuming the usual surface theory and flat dualizing base change. -/
 theorem large_integral {p : ℕ} [Fact p.Prime] [CharP k p] (hp : 7 ≤ p)
     (geom : ∀ (F : Type u) [Field F] [CharP F p], SurfaceGeometry F)
-    (change : CanonicalBaseChange k (SeparableClosure k))
     (h : RegularSurface k X) {ω : InvertibleSheaf X} (can : IsCanonical k X ω)
     (num : NumTrivial k X (mk ω)) : GeometricallyIntegral (X ↘ Spec (.of k)) :=
-  large_of_extension _ hp geom change h can num (Extend.separable _ h)
+  large_of_extension (SeparableClosure k) hp geom h can num (Extend.separable _ h)
 
 end Surfaces.Eff

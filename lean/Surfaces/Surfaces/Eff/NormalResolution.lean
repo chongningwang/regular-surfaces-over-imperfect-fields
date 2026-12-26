@@ -5,6 +5,7 @@ Authors: The Surfaces contributors
 -/
 module
 
+public import Surfaces.Eff.CanonicalChange
 public import Surfaces.Eff.Dichotomy
 
 /-! # Constructing the comparison on a geometric resolution
@@ -35,7 +36,6 @@ structure ResolutionInputs (k K : Type u) [Field k] [Field K] [Algebra k K]
   resolution : ResolutionExists K
   elimination : Elimination K
   canonical : CanonicalExists K
-  change : CanonicalBaseChange k K
   restrict : CanonicalRestriction K
 
 theorem GeomNormal.exceptional (n : GeomNormal k X) (h : RegularSurface k X)
@@ -80,7 +80,7 @@ theorem normal_resolution (input : ResolutionInputs k K) (h : RegularSurface k X
   obtain ⟨A, -, -, minimal⟩ := B.exists_minimal
   have := A.regular.integral
   obtain ⟨Ω, c⟩ := input.canonical A.regular
-  obtain ⟨F, supp, eq⟩ := input.restrict A _ Ω (input.change h ω can) c
+  obtain ⟨F, supp, eq⟩ := input.restrict A _ Ω (canonicalBaseChange k K h ω can) c
   exact ⟨A, Ω, F, minimal, n.exceptional h input.elimination A.σ, c, supp,
     by rw [pullback_mk (Extend.fst k K X) ω]; exact eq⟩
 

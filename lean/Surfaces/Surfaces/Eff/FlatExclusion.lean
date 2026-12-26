@@ -85,13 +85,13 @@ variable {X : Scheme.{u}} [X.Over (Spec (.of k))] {p : ℕ} [Fact p.Prime] [Char
 theorem ResolvedChange.full_power (m : ResolvedChange h p ω) (roots : FullRoots m.b)
     (geom : SurfaceGeometryIn.{u} p) (can : IsCanonical k X ω)
     (num : NumTrivial k X (LineBundleClass.mk ω)) (line : NumTrivial k X L)
-    (abel : CurveAbel m.b.F) (test : let _ := m.b.characteristic; RootNormality m.b.F p)
+    (abel : p = 2 → HigherGenusAbel m.b.F)
     (tr : TrivialAlbanese m.b.F m.A.Y) : L ^ p = 1 := by
   have := m.A.regular.integral
   have := m.A.regular.proper
   have := isNoetherian_of_finiteType (m.A.Y ↘ Spec (.of m.b.F))
   by_contra bad
-  obtain ⟨r, a, j, ⟨w⟩⟩ := m.flat_only roots geom can num line bad abel test tr
+  obtain ⟨r, a, j, ⟨w⟩⟩ := m.flat_only roots geom can num line bad abel tr
   exact a.no_pole m.cycle.full_effective m.delta_num (m.flat_clear r a) j w
 
 end Surfaces.Eff

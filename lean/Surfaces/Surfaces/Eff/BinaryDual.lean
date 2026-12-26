@@ -53,15 +53,15 @@ theorem Parameters.curve (h : D.Parameters) : D.curve.IsCurveOver k := by
   have := regular_integral D.constants
   exact ⟨D.dimension⟩
 
-theorem Parameters.dual (h : D.Parameters) (dual : CurveDuality k) :
+theorem Parameters.dual (h : D.Parameters) :
     DualizingAt k D.curve 1 (𝟙_ D.curve.Modules) := by
   have := h.regular
   have := h.curve
-  exact genus_one_dual dual D.constants D.genus_one
+  exact genus_one_dual D.ample D.constants D.genus_one
 
-theorem Parameters.top (h : D.Parameters) (dual : CurveDuality k) :
+theorem Parameters.top (h : D.Parameters) :
     TopLine 1 D.obj (InvertibleSheaf.trivial D.curve) :=
-  ⟨D.proper, D.dimension, (h.dual dual).iso (InvertibleSheaf.trivialObjIsoUnit _)⟩
+  ⟨D.proper, D.dimension, h.dual.iso (InvertibleSheaf.trivialObjIsoUnit _)⟩
 
 end Binary
 

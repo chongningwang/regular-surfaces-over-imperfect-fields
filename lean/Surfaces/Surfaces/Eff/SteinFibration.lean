@@ -6,6 +6,7 @@ Authors: The Surfaces contributors
 module
 
 public import Surfaces.Eff.SteinEuler
+public import Surfaces.Eff.GenusOneAbel
 
 /-! # The Albanese fibration after splitting by an elliptic isogeny
 
@@ -35,6 +36,9 @@ under its Jacobian. Only a group law after algebraic closure is needed. -/
     Function.Bijective (baseRingToGlobalSections k B) → Scheme.genus k B = 1 →
     Smooth (B ↘ Spec (.of k)) → ParaAbelian k (B ↘ Spec (.of k))
 
+theorem genusOneTorsors (k : Type u) [Field k] : GenusOneTorsors k :=
+  fun c gen sm ↦ genus_one_para c gen sm
+
 theorem Albanese.factor_iso (A : Albanese k X π a)
     {β : B ⟶ Spec (.of k)} (h : ParaAbelian k β)
     (f : X ⟶ B) [Epi f] (g : B ⟶ E)
@@ -57,7 +61,7 @@ theorem Albanese.factor_contraction (A : Albanese k X π a)
 variable [E.Over (Spec (.of k))] [E.IsCurveOver k] [Smooth (E ↘ Spec (.of k))]
 
 theorem Albanese.split_fibration (A : Albanese k X (E ↘ Spec (.of k)) a)
-    (stein : SteinCurve k) (torsors : GenusOneTorsors k) (h : RegularSurface k X)
+    (stein : SteinCurve k) (h : RegularSurface k X)
     (gen : Scheme.genus k E = 1) (v : E ⟶ E) [v.IsOver (Spec (.of k))] [IsFinite v] [Flat v]
     [C.Over (Spec (.of k))] [IsProper (C ↘ Spec (.of k))]
     [Module.Finite k (Cohomology (unit C) 0)] {q : W ⟶ X} {b : W ⟶ E} {r : W ⟶ C}
@@ -85,6 +89,6 @@ theorem Albanese.split_fibration (A : Albanese k X (E ↘ Spec (.of k)) a)
     exact sub.anti (Set.range_comp_subset_range (⇑f) (⇑g)))
   have sm := A.target.genus_one_smooth (𝟙 _) (a := g)
     (over.trans (Category.comp_id _).symm) n gb c
-  exact A.factor_contraction (torsors c gb sm) f g base fac
+  exact A.factor_contraction (genus_one_para c gb sm) f g base fac
 
 end Surfaces.Eff

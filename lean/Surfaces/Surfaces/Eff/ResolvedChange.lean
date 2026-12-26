@@ -54,11 +54,11 @@ theorem Witness.resolve [Fact p.Prime] [CharP k p] {K : Type u} [Field K] [Algeb
     (b.dimension h) (b.ample h) b.constants (b.pull h num)
   exact ⟨b, D, formula, A, min, Ω, canS, K, rep, E, c⟩
 
-theorem resolved_change [Fact p.Prime] [CharP k p] (test : RootNormality k p)
+theorem resolved_change [Fact p.Prime] [CharP k p]
     (th : ∀ (F : Type u) [Field F] [CharP F p], ResolutionTheory F)
     (h : RegularSurface k X) (can : IsCanonical k X ω) (num : NumTrivial k X (mk ω))
     (nn : ¬ GeomNormal k X) : Nonempty (ResolvedChange h p ω) := by
-  obtain ⟨K, field, alg, w⟩ := exists_witness test (Fact.out (p := p.Prime)).one_lt h nn
+  obtain ⟨K, field, alg, w⟩ := exists_witness (Fact.out (p := p.Prime)).one_lt h nn
   exact w.resolve th can num
 
 theorem resolved_nonreduced [Fact p.Prime] [CharP k p]

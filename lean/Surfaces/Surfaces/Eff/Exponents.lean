@@ -86,7 +86,7 @@ characteristic and the smooth inputs in characteristic zero. -/
 structure UniformInputs : Prop where
   pos : ∀ p : ℕ, ∀ [Fact p.Prime], MainInputs.{u} p
   zero : ∀ k : Type u, ∀ [Field k] [CharZero k],
-    CanonicalBaseChange k (AlgebraicClosure k) ∧ SmoothClassification (AlgebraicClosure k)
+    SmoothClassification (AlgebraicClosure k)
 
 theorem UniformInputs.canonical (th : UniformInputs.{u}) :
     CanonicalExponent.{u} (fun _ ↦ True) 60 ∧ CanonicalExponent.{u} (· ≠ 5) 12 := by
@@ -96,7 +96,8 @@ theorem UniformInputs.canonical (th : UniformInputs.{u}) :
     intro hp F _ _ _
     have : CharP F 0 := hp ▸ charP_of_injective_ringHom (algebraMap k F).injective p
     have := CharP.charP_to_charZero F
-    exact th.zero F
+    intro S _ h
+    exact th.zero F h
   exact ⟨fun k _ p _ _ _ _ h ω c t ↦ (bound k p h ω c ((numTrivial_mk _).mp t)).1,
     fun k _ p _ hp _ _ h ω c t ↦ (bound k p h ω c ((numTrivial_mk _).mp t)).2 hp⟩
 
@@ -117,12 +118,7 @@ theorem UniformInputs.picard (th : UniformInputs.{u})
     (change : ∀ k : Type u, ∀ [Field k], AlbaneseChange k (AlgebraicClosure k)) :
     PicardExponent.{u} 30 := by
   intro k _ X _ h ω c t a L l
-  have z : ringChar k = 0 → CanonicalBaseChange k (AlgebraicClosure k) := by
-    intro e
-    have : CharP k 0 := e ▸ ringChar.charP k
-    have := CharP.charP_to_charZero k
-    exact @(th.zero k).1
-  exact (picard_bound (p := ringChar k) (fun [_] ↦ th.pos (ringChar k)) z
+  exact (picard_bound (p := ringChar k) (fun [_] ↦ th.pos (ringChar k))
     (formula k) (change k) h ω c
     ((numTrivial_mk ω).mp t) a L l).2
 

@@ -6,11 +6,12 @@ Authors: The Surfaces contributors
 module
 
 public import Surfaces.Eff.SteinRuling
+public import Surfaces.Red.Models.Contractions.Transport
 import all Surfaces.Red.Models.Contractions.Run
 
 /-! # The negative surface program
 
-Finite generation bounds the number of point blowdowns. At each
+Only a bound on the length of point blowdowns is needed. At each
 stage the numerical alternative either gives a rank-one endpoint,
 a square-zero curve defining a ruling, or an exceptional curve of
 the first kind. Rulings lift to the starting surface.
@@ -41,13 +42,59 @@ theorem Blowdowns.reaches (run : Blowdowns A B) : A.Reaches B := by
   | refl => exact .refl
   | head s _ _ ih => exact Relation.ReflTransGen.head ⟨s⟩ ih
 
+/-- Every chain starting at the model has strictly fewer than the given
+number of steps. In particular, a terminal surface has bound one. -/
+@[expose] def ShortChains : ℕ → Model k → Prop
+  | 0, _ => False
+  | n + 1, A => ∀ B : Model k, Model.Step A B → ShortChains n B
+
+/-- The bound may depend on the starting model. -/
+@[expose] def BoundedBlowdowns (k : Type u) [Field k] : Prop :=
+  ∀ A : Model k, ∃ n, ShortChains n A
+
+theorem shortChains_of_no_family (n : ℕ) (bound : ¬ A.Family n) : ShortChains n A := by
+  induction n generalizing A with
+  | zero => exact (bound ⟨Fin.elim0, fun i ↦ i.elim0, fun i ↦ i.elim0⟩).elim
+  | succ n ih =>
+    rw [ShortChains]
+    exact fun _ s ↦ ih (fun v ↦ bound (s.raise v))
+
+theorem shortChains_of_pairing (A : Model k) (fin : Module.Finite ℤ A.regular.pairing.range) :
+    ShortChains (Module.finrank ℤ A.regular.pairing.range + 1) A :=
+  shortChains_of_no_family _ (A.rank_bound fin)
+
+/-- Each step increases the integral canonical square by at least one. -/
+theorem shortChains_of_square (n : ℕ)
+    (bound : ∀ B, A.Reaches B → B.square < A.square + n) : ShortChains n A := by
+  induction n generalizing A with
+  | zero =>
+    have := bound A .refl
+    omega
+  | succ n ih =>
+    rw [ShortChains]
+    intro B s
+    apply ih
+    intro C reach
+    have := bound C (Relation.ReflTransGen.head ⟨s⟩ reach)
+    have := s.increase
+    omega
+
+theorem boundedBlowdowns_of_square
+    (upper : ∀ A : Model k, ∃ m : ℤ, ∀ B, A.Reaches B → B.square ≤ m) :
+    BoundedBlowdowns k := by
+  intro A
+  obtain ⟨m, h⟩ := upper A
+  refine ⟨(m - A.square).toNat + 1, shortChains_of_square (A := A) _ ?_⟩
+  intro B reach
+  have := h B reach
+  omega
+
 /-- Classical inputs for running the program over the chosen field. -/
 structure SurfaceTheory (k : Type u) [Field k] : Prop where
   dual : CanonicalExists k
   restrict : CanonicalRestriction k
   stein : SteinCurve k
-  finite : ∀ {X : Scheme.{u}} [X.Over (Spec (.of k))] (h : RegularSurface k X),
-    Module.Finite ℤ h.pairing.range
+  bounded : BoundedBlowdowns k
 
 /-- A useful endpoint for the non-ruled case of the program. -/
 @[expose] def PositiveEnd (B : Model k) : Prop :=
@@ -63,17 +110,18 @@ theorem PositiveEnd.rank (endpt : PositiveEnd B) (D E F) :
   obtain ⟨-, all, H, t⟩ := endpt
   exact t.rank_one B.serre all D E F
 
-theorem program_of_bound (th : SurfaceTheory k) (n : ℕ) (bound : ¬ A.Family n)
+theorem program_of_bound (th : SurfaceTheory k) (n : ℕ) (bound : ShortChains n A)
     (can : CanonicalModel A) {H} (t : NegativeTest A.regular A.K H) :
     Nonempty (NegativeRuling k A.X A.K) ∨ ∃ Z, Blowdowns A Z ∧ PositiveEnd Z := by
   induction n generalizing A with
-  | zero => exact (bound ⟨Fin.elim0, fun i ↦ i.elim0, fun i ↦ i.elim0⟩).elim
+  | zero => simp [ShortChains] at bound
   | succ n ih =>
+    rw [ShortChains] at bound
     rcases t.alternative A.serre with all | ⟨i, le, neg⟩
     · exact .inr ⟨A, .refl _, can, all, H, t⟩
     rcases le.lt_or_eq with self | zero
     · obtain ⟨B, s, canB, gen, fibers⟩ := contraction_step th.dual th.restrict can self neg
-      rcases ih (fun v ↦ bound (s.raise v)) canB (push_test s t) with ruled | ⟨Z, run, pt⟩
+      rcases ih (bound _ s) canB (push_test s t) with ruled | ⟨Z, run, pt⟩
       · obtain ⟨r⟩ := ruled
         exact .inl (ruling_lift s r gen)
       exact .inr ⟨Z, .head s fibers run, pt⟩
@@ -82,7 +130,7 @@ theorem program_of_bound (th : SurfaceTheory k) (n : ℕ) (bound : ¬ A.Family n
 theorem surface_program (th : SurfaceTheory k) (can : CanonicalModel A)
     {H} (t : NegativeTest A.regular A.K H) :
     Nonempty (NegativeRuling k A.X A.K) ∨ ∃ Z, Blowdowns A Z ∧ PositiveEnd Z :=
-  program_of_bound th _ (A.rank_bound (th.finite _)) can t
+  (th.bounded A).elim fun n bound ↦ program_of_bound th n bound can t
 
 variable {X Y : Scheme.{u}} [X.Over (Spec (.of k))] {h : RegularSurface k X}
   {p : ℕ} {ω : InvertibleSheaf X} {K C E : SchemeWeilDivisor X}

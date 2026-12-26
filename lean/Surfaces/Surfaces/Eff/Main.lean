@@ -44,7 +44,8 @@ theorem SurfaceGeometry.resolutionExists [IsAlgClosed k] (th : SurfaceGeometry k
 theorem NonnormalInputs.normal [Fact p.Prime] [CharP k p] (th : NonnormalInputs.{u} p) :
     ResolutionInputs k (AlgebraicClosure k) := by
   have g := th.geometry (AlgebraicClosure k)
-  exact ⟨g.resolutionExists, th.eliminate k, g.canonical, th.change k _, g.program.restrict⟩
+  exact ⟨g.resolutionExists, PointElimination.geometric th.eliminate _, g.canonical,
+    g.program.restrict⟩
 
 /-- Eff, Theorem `thm:main`. No assumption on the imperfection degree. -/
 theorem main_theorem [Fact p.Prime] [CharP k p] (th : MainInputs.{u} p) :
@@ -61,7 +62,7 @@ The two inputs in characteristic zero are needed only over finite extensions
 of constants of the original surface. -/
 theorem uniform_bound [CharP k p] (pos : ∀ [Fact p.Prime], MainInputs.{u} p)
     (zero : p = 0 → ∀ (F : Type u) [Field F] [Algebra k F] [FiniteDimensional k F],
-      CanonicalBaseChange F (AlgebraicClosure F) ∧ SmoothClassification (AlgebraicClosure F)) :
+      SmoothClassification (AlgebraicClosure F)) :
     UniformBound k X p := by
   apply uniform_of_main
   · intro hp F _ _ _ _ _
@@ -70,7 +71,7 @@ theorem uniform_bound [CharP k p] (pos : ∀ [Fact p.Prime], MainInputs.{u} p)
   intro hp F _ _ _ _ _ h ω can num
   have : CharP F 0 := hp ▸ inferInstanceAs (CharP F p)
   have := CharP.charP_to_charZero F
-  exact casePerfect (zero hp F).1 (zero hp F).2 h can num
+  exact casePerfect (zero hp F) h can num
 
 theorem uniform_positive [Fact p.Prime] [CharP k p] (th : MainInputs.{u} p) :
     UniformBound k X p :=
@@ -78,7 +79,7 @@ theorem uniform_positive [Fact p.Prime] [CharP k p] (th : MainInputs.{u} p) :
 
 theorem uniform_zero [CharZero k]
     (th : ∀ (F : Type u) [Field F] [Algebra k F] [FiniteDimensional k F],
-      CanonicalBaseChange F (AlgebraicClosure F) ∧ SmoothClassification (AlgebraicClosure F)) :
+      SmoothClassification (AlgebraicClosure F)) :
     UniformBound k X 0 :=
   uniform_bound (fun [impossible : Fact (Nat.Prime 0)] ↦ (Nat.not_prime_zero impossible.out).elim)
     (fun _ ↦ th)

@@ -155,10 +155,10 @@ theorem Witness.cover [Fact p.Prime] [CharP k p] {K : Type u} [Field K] [Algebra
   exact ⟨b, C, formula.over eq, det, moves⟩
 
 theorem finite_cover [Fact p.Prime] [CharP k p]
-    (test : RootNormality k p) (h : RegularSurface k X)
+    (h : RegularSurface k X)
     {ω : InvertibleSheaf X} (can : IsCanonical k X ω) (nn : ¬ GeomNormal k X) :
     ∃ (b : HeightCover k X p) (C : SchemeWeilDivisor b.Y), CoverFormula h b (mk ω) C := by
-  obtain ⟨K, field, alg, w⟩ := exists_witness test (Fact.out (p := p.Prime)).one_lt h nn
+  obtain ⟨K, field, alg, w⟩ := exists_witness (Fact.out (p := p.Prime)).one_lt h nn
   exact w.cover can
 
 end Surfaces.Eff

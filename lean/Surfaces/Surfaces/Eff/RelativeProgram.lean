@@ -11,7 +11,7 @@ import all Surfaces.Red.Models.Contractions.Run
 
 /-! # Vertical contractions and the exceptional case of genus one
 
-Termination uses the numerical rank bound. The obstruction to a
+Termination uses the bound on blowdowns. The obstruction to a
 last blowdown puts the entire exceptional case on the original
 resolution, including relative minimality there.
 -/
@@ -41,10 +41,11 @@ theorem SplitBoundary.reduce (b : SplitBoundary A r H V) (th : SurfaceTheory k)
     (∃ Z, A.Reaches Z ∧ CanonicalModel Z ∧ Z.AntiNef ∧
       ∃ t : NegativeRuling k Z.X Z.K, ¬ GenusOneException Z t) ∨
     FlatRuling A r ∧ V = 0 ∧ A.regular.pairing H H = 0 := by
-  obtain ⟨n, bound⟩ : ∃ n, ¬ A.Family n := ⟨_, A.rank_bound (th.finite _)⟩
+  obtain ⟨n, bound⟩ := th.bounded A
   induction n generalizing A with
-  | zero => exact (bound ⟨Fin.elim0, fun i ↦ i.elim0, fun i ↦ i.elim0⟩).elim
+  | zero => simp [ShortChains] at bound
   | succ n ih =>
+    rw [ShortChains] at bound
     by_cases min : RelMinimal A.regular r
     · by_cases exc : GenusOneException A r
       · exact .inr ⟨⟨min, b.anti min, exc⟩, b.flat min exc.2.1⟩
@@ -54,7 +55,7 @@ theorem SplitBoundary.reduce (b : SplitBoundary A r H V) (th : SurfaceTheory k)
     obtain ⟨i, cl, neg, self⟩ := min
     obtain ⟨B, s, canB, -, fibers, eq⟩ := contraction_step_at th.dual th.restrict can self neg
     obtain ⟨t, deg⟩ := ruling_down s r fibers (eq.symm ▸ cl)
-    rcases ih (b.push s deg) canB (fun v ↦ bound (s.raise v)) with
+    rcases ih (b.push s deg) canB (bound _ s) with
       ⟨Z, run, rest⟩ | ⟨-, z, sq⟩
     · exact .inl ⟨Z, Relation.ReflTransGen.head ⟨s⟩ run, rest⟩
     exact (b.obstruction s z sq).elim

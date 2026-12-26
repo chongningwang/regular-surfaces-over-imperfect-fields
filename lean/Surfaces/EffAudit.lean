@@ -45,10 +45,10 @@ example (inputs : ResolutionInputs k K) (ruled : RuledClassification K)
     (test : TestDegrees k X ω (· = 0)) (n : GeomNormal k X) : mk ω ^ 12 = 1 :=
   caseA inputs ruled euler classify h can ((numTrivial_mk ω).mpr test) n
 
-example [PerfectField k] (change : CanonicalBaseChange k K) (classify : SmoothClassification K)
+example [PerfectField k] (classify : SmoothClassification K)
     (h : RegularSurface k X) (ω : InvertibleSheaf X) (can : IsCanonical k X ω)
     (test : TestDegrees k X ω (· = 0)) : mk ω ^ 12 = 1 :=
-  casePerfect change classify h can ((numTrivial_mk ω).mpr test)
+  casePerfect classify h can ((numTrivial_mk ω).mpr test)
 
 example (inputs : ResolutionInputs k K) (ruled : RuledClassification K)
     (euler : RationalEuler K) (formula : NoetherFormula K) (change : AlbaneseChange k K)
@@ -94,12 +94,11 @@ example [Fact p.Prime] [CharP k p] (A : Model k) (pt : PositiveEnd A)
 #print axioms Surfaces.Eff.nef_nontrivial
 
 example [Fact p.Prime] [CharP k p] (geom : SurfaceGeometryIn.{u} p)
-    (test : RootNormality k p) (dual : CurveDuality k) (abel : CurveAbel k)
     (h : RegularSurface k X) (ω : InvertibleSheaf X) (can : IsCanonical k X ω)
     (nef : TestDegrees k X ω (· ≤ 0)) (nonzero : ¬ TestDegrees k X ω (· = 0))
     (alb : TrivialAlbanese k X) (line : NumTrivial k X L) :
     L ^ p = 1 ∧ (5 ≤ p → L = 1) :=
-  nef_nontrivial geom test dual abel h can nef (mt (numTrivial_mk ω).mp nonzero) alb line
+  nef_nontrivial geom h can nef (mt (numTrivial_mk ω).mp nonzero) alb line
 
 #check pole_relation
 #check FixedBisection.impossible
@@ -129,11 +128,11 @@ example [Fact p.Prime] [CharP k p] (th : PowerInputs.{u} p)
 #check ResolvedChange.large_pull
 #print axioms Surfaces.Eff.caseC_large_power
 
-example [Fact p.Prime] [CharP k p] (hp : 5 ≤ p) (th : SurfaceInputs.{u} p)
+example [Fact p.Prime] [CharP k p] (hp : 5 ≤ p) (geom : SurfaceGeometryIn.{u} p)
     (h : RegularSurface k X) (ω : InvertibleSheaf X) (can : IsCanonical k X ω)
     (test : TestDegrees k X ω (· = 0)) (nn : ¬ GeomNormal k X)
     (l : NumTrivial k X L) : L ^ p = 1 :=
-  caseC_large_power hp (th.normality k) th.geometry h can ((numTrivial_mk ω).mpr test) nn l
+  caseC_large_power hp geom h can ((numTrivial_mk ω).mpr test) nn l
 
 #print axioms Surfaces.Eff.caseC_or_ruling
 #print axioms Surfaces.Eff.PositiveEnd.picard
@@ -158,10 +157,9 @@ example [IsSepClosed k] (hp : 7 ≤ p)
   large_integral_sep hp geom h can ((numTrivial_mk ω).mpr test)
 
 example (hp : 7 ≤ p) (geom : ∀ (F : Type u) [Field F] [CharP F p], SurfaceGeometry F)
-    (change : CanonicalBaseChange k (SeparableClosure k))
     (h : RegularSurface k X) (ω : InvertibleSheaf X) (can : IsCanonical k X ω)
     (test : TestDegrees k X ω (· = 0)) : GeometricallyIntegral (X ↘ Spec (.of k)) :=
-  large_integral hp geom change h can ((numTrivial_mk ω).mpr test)
+  large_integral hp geom h can ((numTrivial_mk ω).mpr test)
 
 #check run_descent
 #check square_zero_ruling
@@ -216,13 +214,13 @@ variable {k : Type u} [Field k] {X : Scheme.{u}} [X.Over (Spec (.of k))]
   (h : RegularSurface k X) (can : IsCanonical k X ω)
   (deg : TestDegrees k X ω (· = 0))
 
-include th h can
+include h can
 
 example (nn : ¬ GeomNormal k X) :
     ∃ (b : HeightCover k X p) (C : SchemeWeilDivisor b.Y), CoverFormula h b (mk ω) C :=
-  finite_cover (th.normality k) h can nn
+  finite_cover h can nn
 
-include deg
+include th deg
 
 example (nn : ¬ GeomNormal k X) (nt : ¬ TrivialAlbanese k X) : p = 2 ∨ p = 3 :=
   caseB_characteristic th h can ((numTrivial_mk ω).mpr deg) nn nt
@@ -285,7 +283,7 @@ variable {k : Type u} [Field k] {X : Scheme.{u}} [X.Over (Spec (.of k))]
 
 example [CharZero k]
     (th : ∀ (F : Type u) [Field F] [Algebra k F] [FiniteDimensional k F],
-      CanonicalBaseChange F (AlgebraicClosure F) ∧ SmoothClassification (AlgebraicClosure F)) :
+      SmoothClassification (AlgebraicClosure F)) :
     UniformBound k X 0 := uniform_zero th
 
 variable {p : ℕ} [CharP k p]
@@ -300,18 +298,17 @@ example [Fact p.Prime] (th : MainInputs.{u} p) (h : ProjectiveSurface k X)
 example [Fact p.Prime] (th : NonnormalInputs.{u} p) (h : RegularSurface k X)
     (ω : InvertibleSheaf X) (can : IsCanonical k X ω) (test : TestDegrees k X ω (· = 0))
     (nn : ¬ GeomNormal k X) (L : LineBundleClass X) (line : NumTrivial k X L) (hp : 7 ≤ p) :
-    L = 1 := caseC_large hp th.geometry (th.normality k) th.change h can
+    L = 1 := caseC_large hp th.geometry h can
       ((numTrivial_mk ω).mpr test) nn line
 
-example [Fact p.Prime] (th : NonnormalInputs.{u} p) (dual : CurveDuality k) :
+example [Fact p.Prime] (th : NonnormalInputs.{u} p) :
     NefBound k X p :=
-  nef_bound th dual
+  nef_bound th
 
 example (pos : ∀ [Fact p.Prime], MainInputs.{u} p)
-    (zero : p = 0 → CanonicalBaseChange k (AlgebraicClosure k))
     (formula : NoetherFormula (AlgebraicClosure k))
     (change : AlbaneseChange k (AlgebraicClosure k)) : PicardBound k X p :=
-  picard_bound pos zero formula change
+  picard_bound pos formula change
 
 #check Twist.local_chart
 #check Twist.twisted_cover
@@ -323,6 +320,8 @@ example (pos : ∀ [Fact p.Prime], MainInputs.{u} p)
 #print Surfaces.Eff.MainInputs
 #check main_theorem
 #check uniform_bound
+#print axioms Surfaces.Eff.CurveTrace.exists_trace
+#print axioms Surfaces.Eff.genus_one_dual
 #check genus_one_characteristic
 #print axioms Surfaces.Eff.genus_one_characteristic
 #check nef_bound
@@ -390,12 +389,12 @@ open CategoryTheory
 variable {k : Type u} [Field k] {X : Scheme.{u}} [X.Over (Spec (.of k))]
   {E : CommGrp (Over (Spec (.of k)))} {a : X.asOver (Spec (.of k)) ⟶ E.X}
 
-example (stein : SteinCurve k) (torsors : GenusOneTorsors k)
+example (stein : SteinCurve k)
     (h : RegularSurface k X) (A : Albanese k X E.X.hom a.left)
     (ell : EllipticBase k E) (m : MultiplicationIsogeny E)
     {n : ℕ} (pos : 0 < n) (d : Translation a (multiply E n)) :
     IsContraction a.left ∧ AlbaneseQuotient k E.X.hom a.left :=
-  translation_fibration stein torsors h A ell m pos d
+  translation_fibration stein h A ell m pos d
 
 #check Translation.product
 #check Translation.diagonal_pair
@@ -471,6 +470,31 @@ example [IsFinite H.hom] [IsCommMonObj H] {n : ℕ} (duality : FiniteFrameDualit
   obtain ⟨χ, c, -⟩ := canonical_character_descent duality h (Or.inl inferInstance) hy hx triv
   exact ⟨χ, c.character, c.action, c.positive, c.order, c.powers⟩
 
+-- Lemma 8.1 with the canonical order independent of the dimension.
+example [IsFinite H.hom] [IsCommMonObj H] {dim : ℕ} (duality : FiniteFrameDuality k)
+    (h : FiniteTorsor d q) (hy : TopLine dim Y K) (hx : TopLine dim X L)
+    (finite : IsOfFinOrder (mk K)) :
+    let _ : Y.left.Over (Spec (.of k)) := ⟨Y.hom⟩
+    let n := orderOf (mk K)
+    Module.finrank k Γ((Surfaces.Eff.tensorPower K n).obj, ⊤) = 1 ∧
+      ∃ χ, IsCharacter H χ ∧ (∀ b, TensorEigen (duality.action d hy) n b χ) ∧
+        0 < orderOf (mk L) ∧ orderOf (mk L) = n * orderOf χ ∧
+        (∀ m : ℕ, mk L ^ m = 1 → n ∣ m) ∧ (∀ r : ℕ, mk L ^ (n * r) = 1 ↔ χ ^ r = 1) := by
+  obtain ⟨χ, c, -⟩ :=
+    canonical_character_descent_of_finite_order duality h (Or.inl inferInstance) hy hx finite
+  exact ⟨c.dimension, χ, c.character, c.action, c.downstairs, c.order, c.divides, c.powers⟩
+
+-- The torsor comparison is now constructed, including for nonreduced commutative groups.
+example [IsFinite H.hom] [IsCommMonObj H] {dim : ℕ} (h : FiniteTorsor d q)
+    (hy : TopLine dim Y K) (hx : TopLine dim X L) (finite : IsOfFinOrder (mk K)) :
+    ∃ χ, IsCharacter H χ ∧ orderOf (mk L) = orderOf (mk K) * orderOf χ := by
+  obtain ⟨χ, c, _, eq, _⟩ := canonical_order_of_torsor h (Or.inl inferInstance) hy hx finite
+  exact ⟨χ, c, eq⟩
+
+#check canonical_character_descent_independent
+#print axioms Surfaces.Eff.canonical_character_descent_independent
+#check canonical_character_descent_of_finite_order
+#print axioms Surfaces.Eff.canonical_character_descent_of_finite_order
 #check IsCharacter.finite
 #check HopfModel.integral
 #check FiniteTorsor.action_iff_weight
@@ -502,11 +526,11 @@ example : IsFinite D.projection ∧ Flat D.projection ∧ Surjective D.projectio
 #print axioms Surfaces.Eff.Binary.constants
 #print axioms Surfaces.Eff.Binary.genus_one
 
-example (h : D.Parameters) (dual : CurveDuality k) :
+example (h : D.Parameters) :
     D.curve.IsCurveOver k ∧ IsNormalScheme D.curve ∧
       TopLine 1 D.obj (InvertibleSheaf.trivial D.curve) := by
   have := h.regular
-  exact ⟨h.curve, inferInstance, h.top dual⟩
+  exact ⟨h.curve, inferInstance, h.top⟩
 
 #check Binary.pair
 #check Binary.smooth_product
@@ -529,50 +553,130 @@ example (h : D.Parameters) (dual : CurveDuality k) :
 #print axioms Surfaces.Eff.Parameters.planeModel
 
 example (p : ℕ) [Fact p.Prime] (hp : p = 2 ∨ p = 3)
-    (dual : CurveDuality (Parameters.Three p)) (product : ProductDuality (Parameters.Three p)) :
+    (product : ProductDuality (Parameters.Three p)) :
     PicardExample.{0} p p :=
-  Parameters.picard_example hp dual product
+  Parameters.picard_example hp product
 
 end BinaryCovers
+
+section DiagonalExamples
+
+#print DiagonalInputs
+#print DiagonalDuality
+#print Binary.Realizes
+#check example_8_4
+
+-- The elliptic trace in the product formula requires only the curve over a field.
+example {k : Type u} [Field k] (E : EllipticCurveGeom (Spec (.of k))) :
+    TopLine 1 E.toCommGrp.X (InvertibleSheaf.trivial E.toCommGrp.X.left) :=
+  Elliptic.top E
+
+example {k : Type u} [Field k] (δ : FiniteFrameDuality k) (c : FrameCompatibility δ)
+    (a : Binary.FixedAdjunction δ) (p : ProductDuality k) (can : CanonicalExists k) :
+    DiagonalDuality k :=
+  ⟨δ, c, a, p, can⟩
+
+#print axioms Surfaces.Eff.Elliptic.genus_model
+#print axioms Surfaces.Eff.Elliptic.genus_one
+#print axioms Surfaces.Eff.Elliptic.top
+
+open Parameters in
+example (a : DiagonalDuality (Ground 2 2)) (b : DiagonalDuality (Ground 2 1))
+    (c : DiagonalDuality (Ground 3 1)) (d : DiagonalDuality (Ground 3 2)) :
+    DiagonalInputs :=
+  ⟨a, b, c, d⟩
+
+-- Check the four scheme kernels over arbitrary extensions of the prime fields.
+open Elliptic in
+example (k : Type) [Field k] [CharP k 2] :
+    HasKernel (extend four k) 4 ∧ HasKernel (extend three k) 3 :=
+  ⟨kernel_four k, kernel_three k⟩
+
+open Elliptic in
+example (k : Type) [Field k] [CharP k 3] :
+    HasKernel (extend six k) 2 ∧ HasKernel (extend six k) 3 :=
+  ⟨kernel_two k, kernel_inf k⟩
+
+#print axioms Surfaces.Eff.Elliptic.kernel_four
+#print axioms Surfaces.Eff.Elliptic.kernel_three
+#print axioms Surfaces.Eff.Elliptic.kernel_two
+#print axioms Surfaces.Eff.Elliptic.kernel_inf
+
+-- Pin the coefficient choices and the scaled coordinate in each row.
+open Parameters in
+example :
+    quarticModel.data = Binary.quartic (var (ZMod 2) _ (0 : Fin 2))
+      (var (ZMod 2) _ (1 : Fin 2)) ∧ quarticModel.weights.wx = 1 ∧
+    cubicTwo.data = Binary.cusp (var (ZMod 2) _ (0 : Fin 1)) ∧ cubicTwo.weights.wx = 1 ∧
+    cubicThree.data = Binary.cusp (var (ZMod 3) _ (0 : Fin 1)) ∧ cubicThree.weights.wy = 1 ∧
+    planeModel.data = Binary.plane
+      (-var (ZMod 3) _ (0 : Fin 2) / var (ZMod 3) _ (1 : Fin 2))
+      (-1 / var (ZMod 3) _ (1 : Fin 2)) ∧ planeModel.weights.wx = 1 :=
+  ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+
+open Elliptic in
+example : four = (⟨1, 0, 0, 0, 1⟩ : WeierstrassCurve (ZMod 2)) ∧
+    three = (⟨0, 0, 1, 0, 0⟩ : WeierstrassCurve (ZMod 2)) ∧
+    six = (⟨0, 1, 0, 0, 1⟩ : WeierstrassCurve (ZMod 3)) ∧
+    pointCount four = 4 ∧ pointCount three = 3 ∧ pointCount six = 6 :=
+  ⟨rfl, rfl, rfl, count_four, count_three, count_six⟩
+
+example :
+    ExampleB.{0} 2 4 ∧ ExampleB.{0} 2 3 ∧ ExampleB.{0} 3 2 ∧ ExampleB.{0} 3 3 :=
+  diagonal_witnesses_unconditional
+
+example (two : SurfaceInputs.{0} 2) (three : SurfaceInputs.{0} 3) :
+    IsLeast {n : ℕ | 0 < n ∧ CaseBExponent.{0} 2 n} 12 ∧
+    IsLeast {n : ℕ | 0 < n ∧ CaseBExponent.{0} 3 n} 6 :=
+  ⟨least_positive (by decide) fun n ↦ (diagonal_exponents_of_surface_inputs two three n).1,
+    least_positive (by decide) fun n ↦ (diagonal_exponents_of_surface_inputs two three n).2⟩
+
+#print axioms Surfaces.Eff.Binary.Model.reduced
+#print axioms Surfaces.Eff.Binary.Model.nonnormal
+#print axioms Surfaces.Eff.Binary.Model.canonical_order
+#print axioms Surfaces.Eff.example_8_4
+#print axioms Surfaces.Eff.diagonal_witnesses
+#print axioms Surfaces.Eff.diagonal_exponents
+#print axioms Surfaces.Eff.diagonal_canonical_away
+
+end DiagonalExamples
+
 section StrictAssumptions
 
--- Use positional constructors so that adding a new field requires review.
+-- Construct surface geometry from the three remaining inputs.
 example (F : Type u) [Field F] (res : SurfaceResolution F) (canonical : CanonicalExists F)
-    (restrict : WeilRestriction F) (stein : SteinCurve F)
-    (finite : ∀ {S : Scheme.{u}} [S.Over (Spec (.of F))] (h : RegularSurface F S),
-      Module.Finite ℤ h.pairing.range) : SurfaceGeometry F :=
-  ⟨⟨res, canonical, restrict⟩, stein, finite⟩
+    (ns : ∀ {S : Scheme.{u}} [S.Over (Spec (.of F))], RegularSurface F S →
+      Module.Finite ℤ (Family.NeronSeveri (Extend.base F (AlgebraicClosure F) S))) :
+    SurfaceGeometry F :=
+  (surfaceGeometry_iff_three F).mpr ⟨res, canonical, NeronSeveriFinite.bounded ns⟩
 
 variable {k : Type u} [Field k] {X : Scheme.{u}} [X.Over (Spec (.of k))]
   {p : ℕ} [Fact p.Prime] [CharP k p]
 
 example (geom : SurfaceGeometryIn.{u} p)
-    (test : ∀ (F : Type u) [Field F] [CharP F p], RootNormality F p)
-    (bc : ∀ (F K : Type u) [Field F] [Field K] [CharP F p] [Algebra F K],
-      CanonicalBaseChange F K)
     (rat : ∀ (F : Type u) [Field F] [CharP F p] [IsAlgClosed F], SmoothRationalCurve F)
-    (abel : ∀ (F : Type u) [Field F] [CharP F p], CurveAbel F)
-    (elim : ∀ (F : Type u) [Field F] [CharP F p], Elimination (AlgebraicClosure F))
+    (abel : p = 2 → ∀ (F : Type u) [Field F] [CharP F p], HigherGenusAbel F)
+    (elim : PointElimination.{u})
     (cls : ∀ (F : Type u) [Field F] [CharP F p], SmoothClassification (AlgebraicClosure F))
     (rule : ∀ (F : Type u) [Field F] [CharP F p], RuledClassification (AlgebraicClosure F))
     (eul : ∀ (F : Type u) [Field F] [CharP F p], RationalEuler (AlgebraicClosure F)) :
     MainTheorem k X p :=
-  main_theorem ⟨⟨⟨geom, test, bc, rat⟩, abel, elim⟩, cls, rule, eul⟩
+  main_theorem ⟨⟨⟨geom, rat⟩, abel, elim⟩, cls, rule, eul⟩
 
 example (s : MainInputs.{u} p) : MainTheorem k X p :=
-  Strict.main s.toSurfaceInputs (s.eliminate k) (s.ruling k) (s.euler k)
-    (s.classification k) (fun _ ↦ ⟨s.normality, s.abel, s.eliminate⟩)
+  Strict.main_of_points s.toSurfaceInputs s.eliminate (s.ruling k) (s.euler k)
+    (s.classification k) s.abel
 
-example (s : NonnormalInputs.{u} p) (dual : CurveDuality k) : NefBound k X p :=
-  Strict.nef s.geometry (s.normality k) (fun _ ↦ dual) (s.abel k)
-    (fun _ ↦ ⟨s.normality, s.abel, s.eliminate⟩) (fun _ ↦ s.change)
+example (s : NonnormalInputs.{u} p) : NefBound k X p :=
+  Strict.nef s.geometry
+    (fun _ ↦ ⟨s.abel, s.eliminate⟩)
 
 -- Test the individual conclusions without using Cases as the expected type.
-example (s : SurfaceInputs.{u} p) (elim : Elimination (AlgebraicClosure k))
+example (s : SurfaceInputs.{u} p) (elim : PointElimination.{u})
     (ruled : RuledClassification (AlgebraicClosure k))
     (euler : RationalEuler (AlgebraicClosure k))
     (cls : SmoothClassification (AlgebraicClosure k))
-    (small : p = 2 ∨ p = 3 → Strict.SmallInputs.{u} p)
+    (abel : p = 2 → ∀ (F : Type u) [Field F] [CharP F p], HigherGenusAbel F)
     (h : RegularSurface k X) (ω : InvertibleSheaf X) (can : IsCanonical k X ω)
     (num : NumTrivial k X (mk ω)) :
     (GeomNormal k X → mk ω ^ 12 = 1) ∧
@@ -580,45 +684,171 @@ example (s : SurfaceInputs.{u} p) (elim : Elimination (AlgebraicClosure k))
       (p = 2 ∧ mk ω ^ 12 = 1) ∨ (p = 3 ∧ mk ω ^ 6 = 1)) ∧
     (¬ GeomNormal k X → TrivialAlbanese k X →
       (7 ≤ p → mk ω = 1) ∧ (p = 2 ∨ p = 3 ∨ p = 5 → mk ω ^ p = 1)) := by
-  have r := Strict.main s elim ruled euler cls small (Fact.out : p.Prime).pos
+  have r := Strict.main_of_points s elim ruled euler cls abel (Fact.out : p.Prime).pos
     h ω can ((numTrivial_mk ω).mp num)
   exact ⟨r.normal, r.positive, r.trivial⟩
 
 -- Use an actual dimension-zero Albanese map as in the paper.
-example (geom : SurfaceGeometryIn.{u} p) (test : RootNormality k p)
-    (dual : 7 ≤ p → CurveDuality k) (abel : CurveAbel k)
+example (geom : SurfaceGeometryIn.{u} p)
     (small : p = 2 ∨ p = 3 → Strict.SmallInputs.{u} p)
-    (change : 7 ≤ p → ∀ (F K : Type u) [Field F] [Field K] [CharP F p] [Algebra F K],
-      CanonicalBaseChange F K)
     (h : RegularSurface k X) (ω : InvertibleSheaf X) (can : IsCanonical k X ω)
     (anti : TestDegrees k X ω (· ≤ 0)) {P : Scheme.{u}} {π : P ⟶ Spec (.of k)} {a : X ⟶ P}
     (alb : Albanese k X π a) (dim : topologicalKrullDim P = 0) (nn : ¬ GeomNormal k X)
     (L : LineBundleClass X) (line : NumTrivial k X L) :
     (7 ≤ p → L = 1) ∧ (p = 2 ∨ p = 3 ∨ p = 5 → L ^ p = 1) := by
   have := h.integral
-  exact Strict.nef geom test dual abel small change (Fact.out : p.Prime).pos h ω can anti
+  exact Strict.nef geom small (Fact.out : p.Prime).pos h ω can anti
     ((alb.dim_zero_iff h.constants).mp dim) nn L line
 
+local instance : Fact (Nat.Prime 3) := ⟨by decide⟩
 local instance : Fact (Nat.Prime 5) := ⟨by decide⟩
 
--- In characteristic five neither of the two extra branches can be needed.
-example [CharP k 5] (geom : SurfaceGeometryIn.{u} 5) (test : RootNormality k 5)
-    (abel : CurveAbel k) : NefBound k X 5 :=
-  Strict.nef geom test (fun h ↦ by omega) abel (fun h ↦ by omega) (fun h ↦ by omega)
+-- Surface geometry alone suffices uniformly in all characteristics at least five.
+example (hp : 5 ≤ p) (geom : SurfaceGeometryIn.{u} p) : NefBound k X p :=
+  Strict.nef geom (fun h ↦ by omega)
+
+-- Keep the specialization at five as a separate regression test.
+example [CharP k 5] (geom : SurfaceGeometryIn.{u} 5) : NefBound k X 5 :=
+  Strict.nef geom (fun h ↦ by omega)
+
+-- At three, only elimination is needed in addition to surface geometry.
+example [CharP k 3] (geom : SurfaceGeometryIn.{u} 3)
+    (elim : PointElimination.{u}) :
+    NefBound k X 3 :=
+  Strict.nef geom (fun _ ↦ ⟨fun h ↦ by omega, elim⟩)
+
+-- The geometric torsor condition is proved over any field without a chosen origin.
+example (F : Type u) [Field F] : GenusOneTorsors F := genusOneTorsors F
+
+#check genus_one_abel
+#print axioms Surfaces.Eff.genus_one_weierstrass
+#print axioms Surfaces.Eff.genus_one_abel
+#print axioms Surfaces.Eff.genusOneTorsors
+#print axioms Surfaces.Eff.NegativeRuling.nonsmooth_genus_one
 
 #check Strict.main
 #check Strict.nef
 #print axioms Surfaces.Eff.Strict.main
 #print axioms Surfaces.Eff.Strict.nef
 
+-- The power bound at five needs only the five fields of surface geometry.
+example [CharP k 5] (geom : SurfaceGeometryIn.{u} 5) (h : RegularSurface k X)
+    (ω : InvertibleSheaf X) (can : IsCanonical k X ω) (num : NumTrivial k X (mk ω))
+    (nn : ¬ GeomNormal k X) (L : LineBundleClass X) (line : NumTrivial k X L) : L ^ 5 = 1 :=
+  caseC_large_power (p := 5) (by decide) geom h can num nn line
+
+example (F : Type u) [Field F] : OpenDuality F :=
+  resolutionOpenDuality F
+
+-- Recover the entire former input, including the simultaneous coefficient condition.
+example (F : Type u) [Field F] : WeilRestriction F :=
+  OpenDuality.weil (resolutionOpenDuality F)
+
+-- The Cartier comparison used in case A follows from the same proof.
+example (F : Type u) [Field F] : CanonicalRestriction F :=
+  WeilRestriction.cartier (OpenDuality.weil (resolutionOpenDuality F))
+
+#print ProperExcision
+#print axioms Surfaces.Eff.WeilCoherence.coherent
+#print axioms Surfaces.Eff.WeilCoherence.mono_of_nonzero
+#print axioms Surfaces.Eff.coherent_surface_image
+#print axioms Surfaces.Eff.ProperExcision.trace_epi
+#print axioms Surfaces.Eff.ProperExcision.openDuality
+#print OpenDuality
+#print ResolutionTheory
+#print axioms Surfaces.Eff.OpenComparison.coefficients
+#print axioms Surfaces.Eff.OpenDuality.weil
+#print axioms Surfaces.Eff.ResolutionTheory.restrict
+
+-- Recover every geometric tower, including inseparable field extensions.
+example (K : Type u) [Field K] [IsAlgClosed K] (h : PointElimination.{u}) : Elimination K :=
+  PointElimination.geometric h K
+
+#print PointElimination
+#print BlowupTower
+#print axioms Surfaces.Eff.PointBlowup.rational
+#print axioms Surfaces.Eff.BlowupTower.geometric
+#print axioms Surfaces.Eff.PointElimination.geometric
+#print axioms Surfaces.Eff.Strict.main_of_points
+
+-- Recover the old pairing input from geometric Néron–Severi finiteness alone.
+example (ns : NeronSeveriFinite k) (h : RegularSurface k X) :
+    Module.Finite ℤ h.pairing.range := NeronSeveriFinite.pairing ns h
+
+#print Family.difference
+#print Family.algebraic
+#print NeronSeveriFinite
+#print SurfaceGeometry
+#print axioms Surfaces.Eff.Family.constant
+#print axioms Surfaces.Eff.Family.ker_le
+#print axioms Surfaces.Eff.Family.evaluate_surjective
+#print axioms Surfaces.Eff.NeronSeveriFinite.pairing
+#print Surfaces.Eff.BoundedBlowdowns
+#print axioms Surfaces.Eff.NeronSeveriFinite.bounded
+#print axioms Surfaces.Eff.boundedBlowdowns_of_square
+#print axioms Surfaces.Eff.shortChains_of_pairing
+
+-- The classical factorization alone supplies the entire former ruling input.
+example : SteinCurve k := steinCurve k
+
+#print SteinFactorization
+#print axioms Surfaces.Eff.SteinFactorization.normal
+#print axioms Surfaces.Eff.SteinFactorization.dimension
+#print axioms Surfaces.Eff.SteinFactorization.ample
+#print axioms Surfaces.Eff.SteinFactorization.curve
+#print axioms Surfaces.Eff.SurfaceGeometry.stein
+
+-- Arbitrary field extensions, with no assumption on the geometric fiber.
+example (F K : Type u) [Field F] [Field K] [Algebra F K] : CanonicalBaseChange F K :=
+  canonicalBaseChange F K
+
+#print axioms Surfaces.Eff.trace_iso_unique
+#print axioms Surfaces.Eff.canonical_unique
+#print axioms Surfaces.Eff.TraceExtension.perfect
+#print axioms Surfaces.Eff.canonicalBaseChange
+#print SurfaceInputs
+#print UniformInputs
+
+-- Theorem 1.5 with just a model-dependent upper bound on reachable squares.
+example (hp : 5 ≤ p)
+    (res : ∀ (F : Type u) [Field F] [CharP F p], SurfaceResolution F)
+    (can : ∀ (F : Type u) [Field F] [CharP F p], CanonicalExists F)
+    (upper : ∀ (F : Type u) [Field F] [CharP F p] (A : Model F),
+      ∃ m : ℤ, ∀ B, A.Reaches B → B.square ≤ m) : NefBound k X p := by
+  refine Strict.nef ?_ (fun h ↦ by omega)
+  intro F _ _
+  exact (surfaceGeometry_iff_three F).mpr
+    ⟨res F, can F, boundedBlowdowns_of_square (upper F)⟩
+
+example (res : SurfaceResolution k) (can : CanonicalExists k)
+    (tests : ∀ A : Model k, ∃ (r : ℕ) (t : SchemeWeilDivisor A.X →ₗ[ℤ] (Fin r → ℤ)),
+      ∀ D, t D = 0 → 0 ≤ A.regular.pairing D D) :
+    SurfaceGeometry k :=
+  (surfaceGeometry_iff_three k).mpr ⟨res, can, boundedBlowdowns_of_tests tests⟩
+
+#print axioms Surfaces.Eff.boundedBlowdowns_of_tests
+#print axioms Surfaces.Eff.boundedBlowdowns_of_pairing
+#print axioms Surfaces.Eff.shortChains_of_ground_chart
+#print axioms Surfaces.Eff.shortChains_of_factorial_chart
+#print axioms Surfaces.Eff.boundedBlowdowns_of_modTwo
+
 end StrictAssumptions
+
+-- Check the old input type, including the field and the scheme quantifiers.
+example (k : Type u) [Field k] (p : ℕ) [ExpChar k p] : RootNormality k p :=
+  Surfaces.Eff.rootNormality k p
+
+#print axioms Surfaces.Normality.rootNormality
+#print axioms Surfaces.Eff.rootNormality
 
 -- Check both directions so that stale build products cannot hide a missing source.
 open Lean Elab Command in
 run_elab do
   let env ← getEnv
   let mut sources : NameSet := ({} : NameSet).insert `Surfaces.Eff
-  for file in ← System.FilePath.walkDir "Surfaces/Eff" do
+  let files ← System.FilePath.walkDir "Surfaces/Eff"
+  let normality ← System.FilePath.walkDir "Surfaces/Normality"
+  for file in files ++ normality do
     if file.extension != some "lean" then continue
     let mod ← moduleNameOfFileName file none
     unless (env.getModuleIdx? mod).isSome do
@@ -627,15 +857,31 @@ run_elab do
   let label := fun n : Name ↦ reprStr (n.replacePrefix `Surfaces.Eff .anonymous).toString
   let mut graph := "digraph Eff {\n  rankdir=LR;\n  node [shape=box];\n"
   for mod in env.header.moduleNames, data in env.header.moduleData do
-    unless (`Surfaces.Eff).isPrefixOf mod do continue
+    unless (`Surfaces.Eff).isPrefixOf mod || (`Surfaces.Normality).isPrefixOf mod do continue
     unless sources.contains mod do
-      throwError "Imported {mod} has no source under Surfaces/Eff"
+      throwError "Imported {mod} has no source under Surfaces/Eff or Surfaces/Normality"
     graph := graph ++ s!"  {label mod};\n"
     for dep in data.imports do
-      if (`Surfaces.Eff).isPrefixOf dep.module then
+      if sources.contains dep.module then
         graph := graph ++ s!"  {label mod} -> {label dep.module};\n"
   IO.FS.writeFile ".lake/build/eff-imports.dot" (graph ++ "}\n")
-  logInfo m!"Checked coverage of {sources.size} Eff modules."
+  logInfo m!"Checked coverage of {sources.size} Eff and normality modules."
+
+-- Excision via first cohomology on the resolution.
+example (k : Type u) [Field k] (a : ResolutionApproximation k) : OpenDuality k :=
+  ProperExcision.openDuality (properExcision a)
+
+example (k : Type u) [Field k] (s : RelativeSerreVanishing k) : OpenDuality k :=
+  ProperExcision.openDuality (properExcision_of_relativeSerre s)
+
+#print axioms Surfaces.Eff.ProperExcision.edge_of_vanishing
+#print axioms Surfaces.Eff.ProperExcision.unit_injective
+#print axioms Surfaces.Eff.ProperExcision.square
+#print axioms Surfaces.Eff.properExcision
+#print axioms Surfaces.Eff.resolutionApproximation
+#print axioms Surfaces.Eff.resolution_vanishing
+#print axioms Surfaces.Eff.resolutionDimensionOne
+#print axioms Surfaces.Eff.properExcision_of_relativeSerre
 
 -- Include generated declarations, as in the separate Red61 audit.
 open Lean Elab Command in
@@ -645,10 +891,184 @@ run_elab do
   for (name, _) in env.constants.toList do
     let some idx := env.getModuleIdxFor? name | continue
     let some mod := env.header.moduleNames[idx.toNat]? | continue
-    unless (`Surfaces.Eff).isPrefixOf mod do continue
+    unless (`Surfaces.Eff).isPrefixOf mod || (`Surfaces.Normality).isPrefixOf mod do continue
     for ax in ← collectAxioms name do
       unless #[`propext, `Classical.choice, `Quot.sound].contains ax do
         throwError "{name} depends on unexpected axiom {ax}"
     count := count + 1
   if count == 0 then throwError "No eff declarations found"
-  logInfo m!"Checked {count} declarations in Surfaces.Eff."
+  logInfo m!"Checked {count} declarations in Surfaces.Eff and Surfaces.Normality."
+
+#print axioms Surfaces.Eff.relativeSerreVanishing
+#print axioms Surfaces.Eff.resolutionExcision
+#print axioms Surfaces.Eff.resolutionOpenDuality
+#print axioms Surfaces.Eff.surfaceGeometry_iff
+#print axioms Surfaces.Eff.Stein.connected
+#print axioms Surfaces.Eff.steinFactorization
+#print axioms Surfaces.Eff.steinCurve
+#print axioms Surfaces.Eff.surfaceGeometry_iff_three
+
+-- CE5–CE7. The finite algebra dual is invertible on every standard chart.
+section CanonicalProjection
+
+open Surfaces.Eff.CanonicalExistence
+
+example (F : Type u) [Field F] {Y : Scheme.{u}} [Y.Over (Spec (.of F))]
+    (h : RegularSurface F Y) : ∃ ω : InvertibleSheaf Y, IsCanonical F Y ω :=
+  canonicalExists F h
+
+example (F : Type u) [Field F] (r : SurfaceResolution F) :
+    SurfaceGeometry F :=
+  (geometry_iff_resolution F).mpr r
+
+#print axioms Surfaces.Eff.CanonicalExistence.source_reflexive
+#print axioms Surfaces.Eff.CanonicalExistence.source_dualLine
+#print axioms Surfaces.Eff.CanonicalExistence.projectionDuals
+#print axioms Surfaces.Eff.CanonicalExistence.canonicalExists
+#print axioms Surfaces.Eff.CanonicalExistence.resolutionTheory_iff_resolution
+#print axioms Surfaces.Eff.CanonicalExistence.geometry_iff_resolution
+#print axioms Surfaces.Eff.shortChains_hodge
+#print axioms Surfaces.Eff.boundedBlowdowns
+#print axioms Surfaces.Eff.regularCase_of_resolution
+#print axioms Surfaces.Eff.HeightCover.frobenius_graph
+#print axioms Surfaces.Eff.absolute_D_eq_zero_iff
+#print axioms Surfaces.Eff.finite_absolute_relations
+#print axioms Surfaces.Eff.bounded_constant_coordinates
+#print axioms Surfaces.Eff.PointBlowup.regular_local_h1
+#print axioms Surfaces.Eff.PointBlowup.affine_preimage_h1
+#print axioms Surfaces.Eff.BlowupTower.h1
+#print axioms Surfaces.Eff.rationalModifications_of_domination
+#print axioms Surfaces.Eff.ProjectiveElimination.rational
+#print axioms Surfaces.Eff.StalkElimination.rational
+#print axioms Surfaces.Eff.QuadraticTransform.length_drop
+#print axioms Surfaces.Eff.QuadraticTransform.step
+#print axioms Surfaces.Eff.QuadraticTransform.finite_colength_factor
+#print axioms Surfaces.Eff.QuadraticTransform.Bound.chart
+#print axioms Surfaces.Eff.QuadraticTransform.principal_tree
+#print axioms Surfaces.Eff.QuadraticTransform.LocalChart.compare
+#print axioms Surfaces.Eff.QuadraticTransform.point_drop
+#print axioms Surfaces.Eff.QuadraticTransform.exceptional_line
+#print axioms Surfaces.Eff.QuadraticTransform.fibre_regular
+#print axioms Surfaces.Eff.QuadraticTransform.normal_blowup
+#print axioms Surfaces.Eff.QuadraticTransform.Stage.advance
+#print axioms Surfaces.Eff.QuadraticTransform.principalize
+#print axioms Surfaces.Eff.QuadraticTransform.cartier_of_principal
+#print axioms Surfaces.Eff.QuadraticTransform.dominate_blowup
+#print axioms Surfaces.Eff.QuadraticTransform.h1_of_blowup_domination
+#print axioms Surfaces.Eff.ProjectiveCoordinates.represent
+#print axioms Surfaces.Eff.ProjectiveCoordinates.point_eq
+#print axioms Surfaces.Eff.extend_coordinates
+#print axioms Surfaces.Eff.regular_stalk_elimination
+#print axioms Surfaces.Eff.regular_rational_modifications
+#print axioms Surfaces.Eff.regular_affine_h1
+#print axioms Surfaces.Eff.uniform_regular_h1
+#print axioms Surfaces.Eff.Parts.dominant_pullback
+#print axioms Surfaces.Eff.Parts.frobenius_zero
+#print axioms Surfaces.Eff.HeightCover.uniform_vanishing
+#print axioms Surfaces.Eff.ProperExcision.leray_injection
+#print axioms Surfaces.Eff.HeightCover.twisted_bound
+#print axioms Surfaces.Eff.defect_untwist
+#print axioms Surfaces.Eff.HeightCover.global_bound
+#print axioms Surfaces.Eff.ResolutionDimensionOne.modification_vanishing
+#print axioms Surfaces.Eff.HeightCover.maximal_model
+#print axioms Surfaces.Eff.ProperExcision.defect_zero_of_rank
+#print axioms Surfaces.Eff.HeightCover.zero_above_maximum
+#print axioms Surfaces.Eff.HeightCover.projective_vanishing_model
+#print axioms Surfaces.Eff.RationalModifications.affine_chart
+#print axioms Surfaces.Eff.HeightCover.resolve_of_regular
+#print axioms Surfaces.Eff.QuadraticTransform.normalized_coordinates
+#print axioms Surfaces.Eff.RationalModifications.chart
+#print axioms Surfaces.Eff.uniform_derivatives
+#print axioms Surfaces.Eff.uniform_no_alpha
+#print axioms Surfaces.Eff.Parts.uniform_injective
+#print axioms Surfaces.Eff.Parts.uniform_cartier
+#print axioms Surfaces.Eff.RationalModifications.closed_h1
+#print axioms Surfaces.Eff.HeightResolution.tower
+#print axioms Surfaces.Eff.DegreePResolution.heightOne
+#print axioms Surfaces.Eff.HeightCover.vanishing_model
+#print axioms Surfaces.Eff.HeightCover.rational_model
+#print axioms Surfaces.Eff.rational_closed_chart
+#print axioms Surfaces.Eff.rational_persistence
+#print axioms Surfaces.Eff.CanonicalExistence.surface_dualizing
+#print axioms Surfaces.Eff.CanonicalExistence.ideal_atlas
+#print axioms Surfaces.Eff.simultaneous_cartier
+#print axioms Surfaces.Eff.principal_dualizing_model
+#print axioms Surfaces.Eff.free_on_principal_chart
+#print axioms Surfaces.Eff.rational_pullback_bijective
+#print axioms Surfaces.Eff.rational_dualizing_iso
+#print axioms Surfaces.Eff.rational_dualizing_model
+#print axioms Surfaces.Eff.rational_ideal_power_one
+#print axioms Surfaces.Eff.rational_ideal_sections
+#print axioms Surfaces.Eff.rational_cartier_sections
+#print axioms Surfaces.Eff.cartier_relations
+#print axioms Surfaces.Eff.radical_center_map
+#print axioms Surfaces.Eff.center_powers_of_lift
+#print axioms Surfaces.Eff.rational_generated_one
+#print axioms Surfaces.Eff.rational_generated_sections
+#print axioms Surfaces.Eff.rank_one_ideal
+#print axioms Surfaces.Eff.principal_transform_free
+#print axioms Surfaces.Eff.rational_trace_lift
+#print axioms Surfaces.Eff.ProperExcision.edge_two_surjective
+#print axioms Surfaces.Eff.dualizing_pushforward_of_bijective
+#print axioms Surfaces.Eff.RationalSurfaceResolution.heightOne
+#print axioms Surfaces.Eff.regularCase_of_rational_resolution
+#print axioms Surfaces.Eff.regularCase_of_degreeP
+#print DualLine
+#print ProjectionDuals
+#check projection_iff
+#check three_forms
+#check three_sections
+#check plane_perfect
+#check plane_dualizing
+#print axioms Surfaces.Eff.CanonicalExistence.plane_dualizing
+#print axioms Surfaces.Eff.CanonicalExistence.canonical_iff_projectionDuals
+#print axioms Surfaces.Eff.CanonicalExistence.geometry_iff_projectionDuals
+#print axioms Surfaces.Eff.CanonicalExistence.projections
+#print axioms Surfaces.Eff.CanonicalExistence.canonical_iff_duals
+#print axioms Surfaces.Eff.CanonicalExistence.geometry_iff_duals
+#print axioms Surfaces.Eff.CanonicalExistence.plane_top
+#print axioms Surfaces.Eff.CanonicalExistence.plane_twists
+#print axioms Surfaces.Eff.CanonicalExistence.canonicalExists_iff
+#print axioms Surfaces.Eff.CanonicalExistence.geometry_iff
+
+end CanonicalProjection
+
+-- The local adjunction computation is independent of the frame comparison.
+#print axioms Surfaces.Eff.Binary.Hypersurface.conormal
+#print axioms Surfaces.Eff.Binary.relation_regular
+#print axioms Surfaces.Eff.Binary.Plane.expand
+#print axioms Surfaces.Eff.Binary.Plane.diagonal_volume
+#print axioms Surfaces.Eff.Binary.conormal_fixed
+#print axioms Surfaces.Eff.Binary.Scaling.eval_move
+#print axioms Surfaces.Eff.Binary.Scaling.symbol_character
+#print axioms Surfaces.Eff.Binary.Scaling.chart_symbol
+
+-- Equivariance is the precise remaining fixed-point comparison.
+example {k : Type u} [Field k] (δ : FiniteFrameDuality k) :
+    Binary.FixedAdjunction δ ↔ Binary.SymbolCompatibility δ :=
+  Binary.fixedAdjunction_iff δ
+
+example {k : Type u} [Field k] (δ : FiniteFrameDuality k) (c : FrameCompatibility δ)
+    (a : Binary.SymbolCompatibility δ) (p : ProductDuality k) (can : CanonicalExists k) :
+    DiagonalDuality k :=
+  ⟨δ, c, (Binary.fixedAdjunction_iff δ).mpr a, p, can⟩
+
+#print axioms Surfaces.Eff.Binary.identify_res
+#print axioms Surfaces.Eff.Binary.intertwines_iff
+#print axioms Surfaces.Eff.Binary.fixedAdjunction_iff
+#print axioms Surfaces.Eff.Binary.Model.eigen_of_test
+#print axioms Surfaces.Eff.Binary.Model.eigen_of_compatibility
+
+-- Alternative proof via the monogenic fiber of the first projection.
+example {k : Type u} [Field k] (δ : FiniteFrameDuality k) (c : FrameCompatibility δ)
+    (h : Binary.MonogenicDuality δ) (p : ProductDuality k) (can : CanonicalExists k) :
+    DiagonalDuality k :=
+  DiagonalDuality.ofMonogenic δ c h p can
+
+#print axioms Surfaces.Eff.RootAlgebra.residue_perfect
+#print axioms Surfaces.Eff.RootAlgebra.residue_preserved_iff
+#print axioms Surfaces.Eff.RootAlgebra.residue_transport
+#print axioms Surfaces.Eff.Binary.FiberComparison.determinant
+#print axioms Surfaces.Eff.Binary.MonogenicDuality.fixed
+#print axioms Surfaces.Eff.Binary.MonogenicDuality.equivariant
+#print axioms Surfaces.Eff.Binary.Model.eigen_of_fiber

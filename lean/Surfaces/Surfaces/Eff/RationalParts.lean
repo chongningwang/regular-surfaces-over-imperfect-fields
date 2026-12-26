@@ -39,7 +39,7 @@ variable {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X]
 section
 variable [∀ i : CodimensionOnePoint X, IsDiscreteValuationRing (X.presheaf.stalk (i : X))]
 
-noncomputable def principalPart (D : SchemeWeilDivisor X) (U : X.Opens) [Nonempty U]
+@[expose] noncomputable def principalPart (D : SchemeWeilDivisor X) (U : X.Opens) [Nonempty U]
     (a : X.functionField) : Γ(cokernel D.sheafι, U) :=
   (cokernel.π D.sheafι).app U ((Scheme.rationalFunctionsEquiv U).symm a)
 

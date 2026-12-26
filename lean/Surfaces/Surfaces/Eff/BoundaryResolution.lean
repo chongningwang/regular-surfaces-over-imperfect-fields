@@ -8,7 +8,7 @@ module
 public import Surfaces.Eff.CanonicalCycle
 public import Surfaces.Eff.NormalInputs
 public import Surfaces.Red.Canonical.Model
-public import Surfaces.Red.Models.Resolution.Cartier
+public import Surfaces.Eff.TraceExcision
 
 /-! # From the Weil divisor formula to the resolved canonical cycle
 
@@ -37,24 +37,15 @@ field. The source of a desingularization has the given exact constants. -/
     Function.Bijective (Scheme.Modules.baseRingToGlobalSections F Y) →
       Nonempty (Desingularization (Y ↘ Spec (.of F)))
 
-/-- Restriction of a canonical divisor on a resolution to the codimension-one
-points of the target. A rational trivialization on the isomorphism locus
-yields the same coefficients on the two surfaces. -/
-@[expose] def WeilRestriction (F : Type u) [Field F] : Prop :=
-  ∀ {Y : Scheme.{u}} [Y.Over (Spec (.of F))] [IsNormalScheme Y] [IsIntegral Y]
-    [IsNoetherian Y] [IsProper (Y ↘ Spec (.of F))]
-    (A : Desingularization (Y ↘ Spec (.of F))) (D : SchemeWeilDivisor Y)
-    (Ω : InvertibleSheaf A.Y),
-    let _ := A.regular.integral
-    let _ : ∀ t : CodimensionOnePoint Y, IsDiscreteValuationRing (Y.presheaf.stalk (t : Y)) :=
-      fun t ↦ IsNormalScheme.isDiscreteValuationRing_stalk _ t.property
-    Canonical.TopDual F Y D.sheaf → IsCanonical F A.Y Ω →
-      ∃ K, A.regular.line K = mk Ω ∧ ∀ j, K (strictPrime A.σ j) = D j
-
 structure ResolutionTheory (F : Type u) [Field F] : Prop where
   resolve : SurfaceResolution F
   canonical : CanonicalExists F
-  restrict : WeilRestriction F
+  excision : ProperExcision F
+
+/-- The comparison of divisors is a consequence of the sheaf comparison. -/
+theorem ResolutionTheory.restrict {F : Type u} [Field F] (th : ResolutionTheory F) :
+    WeilRestriction F :=
+  OpenDuality.weil (ProperExcision.openDuality th.excision)
 
 variable {F : Type u} [Field F] {Y : Scheme.{u}} [Y.Over (Spec (.of F))]
   [IsNormalScheme Y] [IsIntegral Y] [IsNoetherian Y]

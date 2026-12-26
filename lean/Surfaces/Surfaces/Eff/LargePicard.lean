@@ -40,11 +40,11 @@ theorem ResolvedChange.large_pull (m : ResolvedChange h p ω) (hp : 5 ≤ p)
   obtain ⟨g, M, _, -, n, eq, -⟩ := discrepancy_descent run.reaches (m.pull num)
   rw [eq, pt.large_trivial hp geom n, pullback_one]
 
-theorem caseC_large_power (hp : 5 ≤ p) (test : RootNormality k p)
+theorem caseC_large_power (hp : 5 ≤ p)
     (geom : SurfaceGeometryIn.{u} p) (h : RegularSurface k X) (can : IsCanonical k X ω)
     (num : NumTrivial k X (mk ω)) (nn : ¬ GeomNormal k X)
     (line : NumTrivial k X L) : L ^ p = 1 := by
-  obtain ⟨m⟩ := resolved_change test (fun F _ _ ↦ (geom F).toResolutionTheory) h can num nn
+  obtain ⟨m⟩ := resolved_change (p := p) (fun F _ _ ↦ (geom F).toResolutionTheory) h can num nn
   exact m.b.descend h (m.large_pull hp geom line)
 
 end Surfaces.Eff

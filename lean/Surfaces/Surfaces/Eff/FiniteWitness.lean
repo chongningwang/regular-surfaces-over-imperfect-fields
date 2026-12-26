@@ -5,6 +5,7 @@ Authors: The Surfaces contributors
 -/
 module
 
+public import Surfaces.Normality.Scheme
 public import Surfaces.Eff.WitnessFormula
 public import Surfaces.Eff.FiniteNonnormal
 
@@ -35,7 +36,11 @@ field of positive characteristic. See Tanaka, Invariants, Proposition 2.10(3). -
     [LocallyOfFiniteType x] [QuasiCompact x],
     IsNormalScheme (pullback x (frobeniusBase k p)) → geometrically IsNormalScheme x
 
-theorem exists_witness [ExpChar k p] (test : RootNormality k p) (hp : 1 < p)
+/-- The general criterion specializes to the original finite-type statement. -/
+theorem rootNormality (k : Type u) [Field k] (p : ℕ) [ExpChar k p] : RootNormality k p :=
+  fun hp _ f _ _ ↦ Normality.rootNormality hp f
+
+theorem exists_witness [ExpChar k p] (hp : 1 < p)
     (h : RegularSurface k X) (nn : ¬ GeomNormal k X) :
     ∃ (K : Type u) (_ : Field K) (_ : Algebra k K), Witness h p K := by
   have := h.integral
@@ -44,7 +49,7 @@ theorem exists_witness [ExpChar k p] (test : RootNormality k p) (hp : 1 < p)
     let _ : Algebra k k := (frobenius k p).toAlgebra
     have := Extend.irreducible k h
     have := pullback_of_geometrically red.geometrically_isReduced k (Spec.algebraMap k k)
-    have bad : ¬ IsNormalScheme (Extend k k X) := fun n ↦ nn (test hp _ n)
+    have bad : ¬ IsNormalScheme (Extend k k X) := fun n ↦ nn (rootNormality k p hp _ n)
     have ht : Frobenius.HeightOne p (algebraMap k k) := fun z ↦ ⟨z, rfl⟩
     obtain ⟨F, field, alg, fin, base, -, bad⟩ := finite_nonnormal_change (by omega : 0 < p)
       ht (isIntegral_of_irreducibleSpace_of_isReduced _) bad

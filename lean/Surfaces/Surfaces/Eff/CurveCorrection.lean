@@ -73,10 +73,10 @@ variable {k : Type u} [Field k] {X : Scheme.{u}} [X.Over (Spec (.of k))]
 
 /-- The characteristic restriction on a nonsmooth curve of genus one.
 No geometric reducedness is assumed. -/
-theorem genus_one_characteristic (test : RootNormality k p) (dual : CurveDuality k)
+theorem genus_one_characteristic (ample : ∃ L : LineBundleClass X, L.IsAmple)
     (const : Function.Bijective (baseRingToGlobalSections k X))
     (gen : Scheme.genus k X = 1) (bad : ¬ Smooth (X ↘ Spec (.of k))) : p = 2 ∨ p = 3 := by
-  obtain ⟨E, _, _, he, int, fail⟩ := curve_witness test const bad
+  obtain ⟨E, _, _, he, int, fail⟩ := curve_witness (p := p) const bad
   obtain ⟨K, _, _, fin, ht, _, nn⟩ :=
     finite_nonnormal_change (Fact.out : p.Prime).pos he int fail
   let W := Extend k K X
@@ -120,7 +120,7 @@ theorem genus_one_characteristic (test : RootNormality k p) (dual : CurveDuality
       (X := N) (Scheme.IsCurveOver.topologicalKrullDim_eq_one K).le 1
     have := Module.finrank_zero_iff.mp vanish
     exact Module.finrank_zero_of_subsingleton
-  refine GenusDrop.of_height f (genus_one_dual dual const gen) zero (height_stalk f ht')
+  refine GenusDrop.of_height f (genus_one_dual ample const gen) zero (height_stalk f ht')
     (Set.range_nonempty (algebraMap K N.functionField)) ?_ ?_
   · have : IsIso ν.functionFieldMap :=
       (ConcreteCategory.isIso_iff_bijective _).mpr (Modification.bijective ν)

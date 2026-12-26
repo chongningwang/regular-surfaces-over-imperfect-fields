@@ -8,6 +8,7 @@ module
 public import Surfaces.Eff.RuledTwist
 public import Surfaces.Eff.CurveCorrection
 public import Surfaces.Eff.NefTest
+public import Surfaces.Eff.RulingAbel
 
 /-! # The nef case with numerically nontrivial canonical class
 
@@ -29,21 +30,21 @@ variable {k : Type u} [Field k] {X : Scheme.{u}} [X.Over (Spec (.of k))]
   {K : SchemeWeilDivisor X} {p : ℕ} [Fact p.Prime] [CharP k p]
 
 theorem NegativeRuling.nef_picard {A : Model k} (r : NegativeRuling k A.X A.K)
-    (can : CanonicalModel A) (geom : SurfaceGeometryIn.{u} p) (test : RootNormality k p)
-    (dual : CurveDuality k) (abel : CurveAbel k) (nef : A.AntiNef)
+    (can : CanonicalModel A) (geom : SurfaceGeometryIn.{u} p)
+    (nef : A.AntiNef)
     (alb : TrivialAlbanese k A.X) {L : LineBundleClass A.X} (num : NumTrivial k A.X L)
     (ne : L ≠ 1) : (p = 2 ∨ p = 3) ∧ L ^ p = 1 := by
   rcases r.nef_bound can geom nef num ne with flat | ⟨two, triv⟩
-  · have bad := r.nonsmooth A.regular abel alb (by rw [flat.1]; decide)
+  · have bad := r.nonsmooth_genus_one A.regular alb flat.1
     have const := r.base_constants A.regular
     obtain ⟨M, e⟩ := r.descent A.serre num
-    have t := curve_power test const flat.1 bad (r.base_degree A.serre num e)
-    exact ⟨genus_one_characteristic test dual const flat.1 bad,
+    have t := curve_power (p := p) const flat.1 bad (r.base_degree A.serre num e)
+    exact ⟨genus_one_characteristic r.ample const flat.1 bad,
       by rw [e, ← pullback_pow, t, pullback_one]⟩
   exact ⟨.inl two, triv⟩
 
-theorem nef_nontrivial (geom : SurfaceGeometryIn.{u} p) (test : RootNormality k p)
-    (dual : CurveDuality k) (abel : CurveAbel k) (h : RegularSurface k X)
+theorem nef_nontrivial (geom : SurfaceGeometryIn.{u} p)
+    (h : RegularSurface k X)
     {ω : InvertibleSheaf X} (can : IsCanonical k X ω)
     (nef : TestDegrees k X ω (· ≤ 0)) (nonzero : ¬ NumTrivial k X (mk ω))
     (alb : TrivialAlbanese k X) {L : LineBundleClass X} (num : NumTrivial k X L) :
@@ -57,7 +58,7 @@ theorem nef_nontrivial (geom : SurfaceGeometryIn.{u} p) (test : RootNormality k 
   · by_cases e : L = 1
     · exact ⟨by rw [e, one_pow], fun _ ↦ e⟩
     obtain ⟨r⟩ := ruled
-    obtain ⟨small, pow⟩ := r.nef_picard canonical geom test dual abel anti alb num e
+    obtain ⟨small, pow⟩ := r.nef_picard canonical geom anti alb num e
     exact ⟨pow, by omega⟩
   obtain ⟨f, P, _, _, n, eq⟩ := run_descent run.reaches num
   rw [show L = pullback f P from eq, ← pullback_pow, pt.picard geom n, pullback_one]

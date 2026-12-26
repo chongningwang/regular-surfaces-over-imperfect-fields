@@ -36,7 +36,7 @@ structure AlbaneseInputs (p : ℕ) : Prop extends TranslationInputs.{u} p where
   quotients : ∀ (F : Type u) [Field F] [CharP F p] [IsSepClosed F], AbelianImageQuotients F
 
 theorem AlbaneseInputs.images (ab : AlbaneseInputs.{u} p) : EllipticImages.{u} p :=
-  ⟨fun F _ _ _ ↦ WeierstrassModels.torsors (ab.models F), ab.quotients⟩
+  ⟨ab.quotients⟩
 
 theorem pencil_quotient [Fact p.Prime] [CharP k p] (ab : AlbaneseInputs.{u} p)
     (th : SurfaceInputs.{u} p) (h : RegularSurface k X) (can : IsCanonical k X ω)
@@ -51,6 +51,6 @@ theorem pencil_quotient [Fact p.Prime] [CharP k p] (ab : AlbaneseInputs.{u} p)
   have : GeometricallyIntegral E.toCommGrp.X.hom := E.geometricallyIntegral_structureMap
   have ell : EllipticBase k E.toCommGrp := ⟨curve, A.target.smooth, gen⟩
   exact pencil_fibration (E := E.toCommGrp) (a := u) (r := r) ab.toTranslationInputs th
-    (WeierstrassModels.torsors (ab.models k)) h can pos tor A ell (elliptic_multiplication E) fib
+    h can pos tor A ell (elliptic_multiplication E) fib
 
 end Surfaces.Eff

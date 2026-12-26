@@ -37,12 +37,11 @@ variable {k : Type u} [Field k] {A : Model k} {p : ℕ}
 
 theorem PositiveEnd.normal [Fact p.Prime] [CharP k p]
     (pt : PositiveEnd A) (nt : ¬ TrivialAlbanese k A.X)
-    (test : RootNormality k p)
     (th : ∀ (F : Type u) [Field F] [CharP F p], ResolutionTheory F) :
     GeomNormal k A.X := by
   by_contra nn
   obtain ⟨ω, can, rep⟩ := pt.1
-  obtain ⟨b, C, form⟩ := finite_cover test A.regular can nn
+  obtain ⟨b, C, form⟩ := finite_cover (p := p) A.regular can nn
   have := b.characteristic
   have : IsProper (b.Y ↘ Spec (.of b.F)) := b.proper
   have amp := b.ample A.regular
@@ -63,7 +62,6 @@ theorem PositiveEnd.normal [Fact p.Prime] [CharP k p]
 
 theorem PositiveEnd.trivial_of_normal (pt : PositiveEnd A) (n : GeomNormal k A.X)
     (th : ResolutionTheory (AlgebraicClosure k))
-    (change : CanonicalBaseChange k (AlgebraicClosure k))
     (ruled : SmoothRationalCurve (AlgebraicClosure k)) : TrivialAlbanese k A.X := by
   by_contra nt
   let F := AlgebraicClosure k
@@ -79,7 +77,8 @@ theorem PositiveEnd.trivial_of_normal (pt : PositiveEnd A) (n : GeomNormal k A.X
   obtain ⟨R₀⟩ := th.resolve (Extend.dimension F A.regular) amp (Extend.constants F A.regular)
   obtain ⟨R, -, -, min⟩ := R₀.exists_minimal
   obtain ⟨Ω, dual⟩ := th.canonical R.regular
-  obtain ⟨D, supp, lift⟩ := WeilRestriction.cartier th.restrict R _ Ω (change A.regular ω can) dual
+  obtain ⟨D, supp, lift⟩ := WeilRestriction.cartier th.restrict R _ Ω
+    (canonicalBaseChange k (AlgebraicClosure k) A.regular ω can) dual
   have eff := correction_effective amp min dual supp lift
   obtain ⟨K, eq⟩ := R.regular.line_surjective (mk Ω)
   rw [← pullback_mk, ← rep, ← eq, ← R.regular.line_add] at lift
@@ -93,9 +92,6 @@ theorem PositiveEnd.trivial_of_normal (pt : PositiveEnd A) (n : GeomNormal k A.X
 /-- Common inputs over fields of a given positive characteristic. -/
 structure SurfaceInputs (p : ℕ) [Fact p.Prime] : Prop where
   geometry : ∀ (F : Type u) [Field F] [CharP F p], SurfaceGeometry F
-  normality : ∀ (F : Type u) [Field F] [CharP F p], RootNormality F p
-  change : ∀ (F K : Type u) [Field F] [Field K] [CharP F p] [Algebra F K],
-    CanonicalBaseChange F K
   ruled : ∀ (F : Type u) [Field F] [CharP F p] [IsAlgClosed F], SmoothRationalCurve F
 
 theorem SurfaceInputs.resolution [Fact p.Prime] (th : SurfaceInputs.{u} p)
@@ -105,9 +101,9 @@ theorem SurfaceInputs.resolution [Fact p.Prime] (th : SurfaceInputs.{u} p)
 theorem PositiveEnd.trivial [Fact p.Prime] [CharP k p]
     (pt : PositiveEnd A) (th : SurfaceInputs.{u} p) : TrivialAlbanese k A.X := by
   by_contra nt
-  have n := pt.normal nt (th.normality k) th.resolution
+  have n := pt.normal nt th.resolution
   have : CharP (AlgebraicClosure k) p :=
     charP_of_injective_ringHom (algebraMap k (AlgebraicClosure k)).injective p
-  exact nt (pt.trivial_of_normal n (th.resolution _) (th.change _ _) (th.ruled _))
+  exact nt (pt.trivial_of_normal n (th.resolution _) (th.ruled _))
 
 end Surfaces.Eff

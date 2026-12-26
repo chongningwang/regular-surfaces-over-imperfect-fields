@@ -5,7 +5,7 @@ Authors: The Surfaces contributors
 -/
 module
 
-public import Surfaces.Eff.DualizingAt
+public import Surfaces.Eff.CurveTraceExistence
 public import Surfaces.Eff.CurvePower
 public import TauCeti.AlgebraicGeometry.Curves.Cohomology.Basic
 
@@ -27,19 +27,13 @@ universe u
 
 open Scheme.Modules MonoidalCategory Trace
 
-/-- The usual existence of an invertible dualizing sheaf for a
-regular projective integral curve. The trace uses the given base field. -/
-@[expose] def CurveDuality (k : Type u) [Field k] : Prop :=
-  ∀ {X : Scheme.{u}} [X.Over (Spec (.of k))] [X.IsCurveOver k] [IsNormalScheme X],
-    ∃ ω : InvertibleSheaf X, DualizingAt k X 1 ω.obj
-
 variable {k : Type u} [Field k] {X : Scheme.{u}} [X.Over (Spec (.of k))]
   {ω : InvertibleSheaf X}
 
-theorem DualizingAt.ranks {n : ℕ} (can : DualizingAt k X n ω.obj)
-    (L M : InvertibleSheaf X) [FiniteDimensional k (Cohomology L.obj n)]
+theorem DualizingAt.dualSections {n : ℕ} (can : DualizingAt k X n ω.obj)
+    (L M : InvertibleSheaf X)
     (eq : mk L * mk M = mk ω) :
-    Module.finrank k (Cohomology L.obj n) = Module.finrank k (Cohomology M.obj 0) := by
+    Nonempty (Γ(M.obj, ⊤) ≃ₗ[k] Module.Dual k (Cohomology L.obj n)) := by
   obtain ⟨tr, perfect⟩ := can
   obtain ⟨e⟩ := mk_eq_mk_iff.mp ((mk_tensorProduct L M).trans eq)
   let i := (InvertibleSheaf.tensorProductObjIso L M).symm ≪≫ e
@@ -56,8 +50,15 @@ theorem DualizingAt.ranks {n : ℕ} (can : DualizingAt k X n ω.obj)
   have bij : Function.Bijective F :=
     (perfect L.obj inferInstance).comp
       ((Iso.homCongr (Iso.refl L.obj) i).bijective.comp (multiply_bijective L M))
+  exact ⟨LinearEquiv.ofBijective F bij⟩
+
+theorem DualizingAt.ranks {n : ℕ} (can : DualizingAt k X n ω.obj)
+    (L M : InvertibleSheaf X) [FiniteDimensional k (Cohomology L.obj n)]
+    (eq : mk L * mk M = mk ω) :
+    Module.finrank k (Cohomology L.obj n) = Module.finrank k (Cohomology M.obj 0) := by
+  obtain ⟨e⟩ := can.dualSections L M eq
   rw [finrank_cohomology_zero_eq_finrank_globalSections,
-    (LinearEquiv.ofBijective F bij).finrank_eq, Subspace.dual_finrank_eq]
+    e.finrank_eq, Subspace.dual_finrank_eq]
 
 variable [X.IsCurveOver k]
 
@@ -76,10 +77,10 @@ theorem DualizingAt.degree [IsNormalScheme X] (can : DualizingAt k X 1 ω.obj) :
   unfold O at a b
   omega
 
-theorem genus_one_dual [IsNormalScheme X] (dual : CurveDuality k)
+theorem genus_one_dual [IsNormalScheme X] (ample : ∃ L : LineBundleClass X, L.IsAmple)
     (const : Function.Bijective (baseRingToGlobalSections k X)) (gen : Scheme.genus k X = 1) :
     DualizingAt k X 1 (𝟙_ X.Modules) := by
-  obtain ⟨Ω, can⟩ := dual (X := X)
+  obtain ⟨Ω, can⟩ := CurveTrace.exists_trace const ample
   have := Scheme.IsCurveOver.isNoetherian k X
   have (x : CodimensionOnePoint X) : IsDiscreteValuationRing (X.presheaf.stalk (x : X)) :=
     IsNormalScheme.isDiscreteValuationRing_stalk _ x.property

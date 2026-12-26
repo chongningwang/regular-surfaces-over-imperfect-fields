@@ -30,7 +30,7 @@ include th h can num
 
 theorem caseB_characteristic (nn : ¬ GeomNormal k X) (nt : ¬ TrivialAlbanese k X) :
     p = 2 ∨ p = 3 := by
-  obtain ⟨m⟩ := resolved_change (th.normality k) th.resolution h can num nn
+  obtain ⟨m⟩ := resolved_change th.resolution h can num nn
   have := m.b.characteristic
   have := m.A.regular.integral
   have hp := (Fact.out (p := p.Prime)).one_lt
@@ -46,7 +46,7 @@ theorem caseB_exclusion (nn : ¬ GeomNormal k X) (large : 5 ≤ p) :
 theorem caseB_image (nn : ¬ GeomNormal k X) {π : P ⟶ Spec (.of k)} {a : X ⟶ P}
     (pa : ParaAbelian k π) (over : a ≫ π = X ↘ Spec (.of k))
     (nc : ¬ (Set.range a).Subsingleton) : topologicalKrullDim (Set.range a) = 1 := by
-  obtain ⟨m⟩ := resolved_change (th.normality k) th.resolution h can num nn
+  obtain ⟨m⟩ := resolved_change th.resolution h can num nn
   have := m.b.characteristic
   have := m.A.regular.integral
   have hp := (Fact.out (p := p.Prime)).one_lt

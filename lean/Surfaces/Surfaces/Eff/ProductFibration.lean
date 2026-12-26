@@ -52,7 +52,7 @@ theorem origin_square :
     exact IsPullback.of_hasPullback _ _
   exact IsPullback.map (Over.forget _) t
 
-theorem product_fibration (stein : SteinCurve k) (torsors : GenusOneTorsors k)
+theorem product_fibration (stein : SteinCurve k)
     (h : RegularSurface k X) (A : Albanese k X E.X.hom a.left)
     (ell : EllipticBase k E) (m : MultiplicationIsogeny E)
     (quot : DiagonalQuotient E a) : IsContraction a.left := by
@@ -81,15 +81,15 @@ theorem product_fibration (stein : SteinCurve k) (torsors : GenusOneTorsors k)
   have t : IsPullback (snd E.X C).left (fst E.X C).left
       (C.left ↘ Spec (.of k)) (E.X.left ↘ Spec (.of k)) :=
     (IsPullback.of_hasPullback E.X.hom C.hom).flip
-  exact A.split_fibration stein torsors h gen v s t
+  exact A.split_fibration stein h gen v s t
 
-theorem translation_fibration (stein : SteinCurve k) (torsors : GenusOneTorsors k)
+theorem translation_fibration (stein : SteinCurve k)
     (h : RegularSurface k X) (A : Albanese k X E.X.hom a.left)
     (ell : EllipticBase k E) (m : MultiplicationIsogeny E)
     {n : ℕ} (pos : 0 < n) (d : Translation a (multiply E n)) :
     IsContraction a.left ∧ AlbaneseQuotient k E.X.hom a.left := by
   have q := d.presentation m pos
-  exact ⟨product_fibration stein torsors h A ell m q,
+  exact ⟨product_fibration stein h A ell m q,
     E.grp, E.comm, A.overBase, q⟩
 
 end Surfaces.Eff

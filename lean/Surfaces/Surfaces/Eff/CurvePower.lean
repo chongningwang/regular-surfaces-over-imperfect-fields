@@ -68,11 +68,11 @@ theorem curve_power_of_change
   apply trivial_of_genus_zero vanish
   rw [← pullback_comp, curve_degree_formula ν (k := K) rfl, eulerDegree_pullback sq, deg, mul_zero]
 
-theorem curve_power (test : RootNormality k p)
+theorem curve_power
     (const : Function.Bijective (baseRingToGlobalSections k X))
     (gen : Scheme.genus k X = 1) (bad : ¬ Smooth (X ↘ Spec (.of k)))
     {M : LineBundleClass X} (deg : eulerDegree k M = 0) : M ^ p = 1 := by
-  obtain ⟨K, field, alg, ht, int, fail⟩ := curve_witness test const bad
+  obtain ⟨K, field, alg, ht, int, fail⟩ := curve_witness (p := p) const bad
   exact curve_power_of_change const gen ht fail deg
 
 end Surfaces.Eff

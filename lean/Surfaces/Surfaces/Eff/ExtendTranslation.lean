@@ -36,7 +36,7 @@ variable {k K : Type u} [Field k] [Field K] {X : Scheme.{u}} [X.Over (Spec (.of 
 
 include h can pos tor
 
-theorem extend_parameter [Algebra k K] (min : MinimalMaps K) (bc : CanonicalBaseChange k K)
+theorem extend_parameter [Algebra k K] (min : MinimalMaps K)
     (b : Over.mk (Spec.algebraMap k K) ⟶ E) [IsPreimmersion b.left] [Flat b.left]
     (d : PointAction E C) :
     ∃ f : Over.mk (Spec.algebraMap k K) ⊗ X.asOver (Spec (.of k)) ⟶ X.asOver (Spec (.of k)),
@@ -57,7 +57,7 @@ theorem extend_parameter [Algebra k K] (min : MinimalMaps K) (bc : CanonicalBase
     refine congrArg Over.Hom.left (show (d.shiftIso b).hom ≫ i ▷ T ≫ snd U T =
       i ▷ T ≫ snd U T from ?_)
     rw [whiskerRight_snd, d.shift_over]
-  obtain ⟨q, e, overK⟩ := Extend.extend_map b min bc h can pos tor j σ w
+  obtain ⟨q, e, overK⟩ := Extend.extend_map b min h can pos tor j σ w
   have base : q ≫ (U ⊗ T).hom = (U ⊗ T).hom := by
     rw [← (snd U T).w]
     change q ≫ Extend.base k K X ≫ T.hom = Extend.base k K X ≫ T.hom
@@ -67,7 +67,6 @@ theorem extend_parameter [Algebra k K] (min : MinimalMaps K) (bc : CanonicalBase
 
 theorem extend_translation [IsProper E.hom] [GeometricallyIrreducible E.hom]
     [IsIntegral E.left] (min : ∀ (F : Type u) [Field F] [Algebra k F], MinimalMaps F)
-    (bc : ∀ (F : Type u) [Field F] [Algebra k F], CanonicalBaseChange k F)
     {a : X.asOver (Spec (.of k)) ⟶ E} {v : E ⟶ E} (d : Translation (i ≫ a) v) :
     Nonempty (Translation a v) := by
   let _ : E.left.Over (Spec (.of k)) := ⟨E.hom⟩
@@ -81,7 +80,7 @@ theorem extend_translation [IsProper E.hom] [GeometricallyIrreducible E.hom]
   have : IsIntegral (Over.mk (Spec.algebraMap k F)).left := inferInstanceAs (IsIntegral (Spec F))
   have : IsDominant b.left := isDominant_iff_genericPoint_eq.mpr
     (Scheme.fromSpecResidueField_apply pt _)
-  obtain ⟨f, w⟩ := extend_parameter h can pos tor i (min F) (bc F) b d.toPointAction
+  obtain ⟨f, w⟩ := extend_parameter h can pos tor i (min F) b d.toPointAction
   have : IsIntegral (X.asOver (Spec (.of k))).left := h.integral
   have : IsProper (X.asOver (Spec (.of k))).hom := h.proper
   exact translate b i d w

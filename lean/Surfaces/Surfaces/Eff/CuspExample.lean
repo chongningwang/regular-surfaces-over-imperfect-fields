@@ -47,8 +47,23 @@ theorem PicardWitness.example_of {Z : Over (Spec (.of k))} (e : PicardWitness Z 
 
 open Binary
 
+theorem cusp_example_of_top [Fact p.Prime] (hp : p = 2 ∨ p = 3)
+    {a b : k}
+    (ha : (cusp a).Parameters)
+    (top : TopLine 2 ((cusp a).obj ⊗ (cusp b).obj)
+      (exterior (cusp a).obj (cusp b).obj
+        (InvertibleSheaf.trivial (cusp a).curve) (InvertibleSheaf.trivial (cusp b).curve)))
+    (r : SurfaceOver ((cusp a).obj ⊗ (cusp b).obj))
+    (s t : k) (e : t ^ 2 = s ^ 3 + a) :
+    PicardWitness ((cusp a).obj ⊗ (cusp b).obj) p := by
+  let A := (cusp a).obj
+  let B := (cusp b).obj
+  obtain ⟨iso⟩ := mk_eq_one_iff.mp (exterior_trivial A B)
+  refine ⟨r, ?_, cusp_albanese hp a b r, product_order b hp ha s t e⟩
+  exact top.2.2.iso (InvertibleSheaf.trivialObjIsoUnit _ ≪≫ iso.symm)
+
 theorem cusp_example [Fact p.Prime] (hp : p = 2 ∨ p = 3)
-    (dual : CurveDuality k) (prod : ProductDuality k) {a b : k}
+    (prod : ProductDuality k) {a b : k}
     (ha : (cusp a).Parameters) (hb : (cusp b).Parameters)
     (r : SurfaceOver ((cusp a).obj ⊗ (cusp b).obj))
     (s t : k) (e : t ^ 2 = s ^ 3 + a) :
@@ -57,10 +72,8 @@ theorem cusp_example [Fact p.Prime] (hp : p = 2 ∨ p = 3)
   let B := (cusp b).obj
   have : IsIntegral A.left := ha.curve.toIsIntegral
   have : IsIntegral B.left := hb.curve.toIsIntegral
-  have top := prod (ha.top dual) (hb.top dual)
-  obtain ⟨iso⟩ := mk_eq_one_iff.mp (exterior_trivial A B)
-  refine ⟨r, ?_, cusp_albanese hp a b r, product_order b hp ha s t e⟩
-  exact top.2.2.iso (InvertibleSheaf.trivialObjIsoUnit _ ≪≫ iso.symm)
+  have top := prod ha.top hb.top
+  exact cusp_example_of_top hp ha top r s t e
 
 end
 
@@ -72,19 +85,19 @@ open Binary MonoidalCategory
 theorem picard {F K : Type u} [Field F] [Field K] {σ : Type u}
     [Algebra (MvPolynomial σ F) K] [IsFractionRing (MvPolynomial σ F) K]
     {p : ℕ} [Fact p.Prime] [CharP K p] (hp : p = 2 ∨ p = 3)
-    (dual : CurveDuality K) (prod : ProductDuality K)
+    (prod : ProductDuality K)
     {i j l : σ} (h : i ≠ j) (hi : l ≠ i) (hj : l ≠ j) :
     PicardWitness ((marked F K i j).obj ⊗ (cusp (var F K l)).obj) p := by
-  exact cusp_example hp dual prod (marked_regular F K h) (cusp_regular F K l)
+  exact cusp_example hp prod (marked_regular F K h) (cusp_regular F K l)
     (surface F K h hi hj) (var F K i) (var F K j) (by ring)
 
 abbrev Three (p : ℕ) [Fact p.Prime] := FieldOf (ZMod p) (Fin 3)
 
 /-- The two factors 2 and 3 needed for the uniform Picard exponent. -/
 theorem picard_example {p : ℕ} [Fact p.Prime] (hp : p = 2 ∨ p = 3)
-    (dual : CurveDuality (Three p)) (prod : ProductDuality (Three p)) :
+    (prod : ProductDuality (Three p)) :
     PicardExample.{0} p p := by
-  exact (picard (F := ZMod p) (σ := Fin 3) hp dual prod (i := 0) (j := 1) (l := 2)
+  exact (picard (F := ZMod p) (σ := Fin 3) hp prod (i := 0) (j := 1) (l := 2)
     (by decide) (by decide) (by decide)).example_of
 
 end Parameters

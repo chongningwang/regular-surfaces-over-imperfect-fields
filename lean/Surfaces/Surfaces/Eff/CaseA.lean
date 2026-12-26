@@ -56,7 +56,7 @@ theorem caseA (input : ResolutionInputs k K) (ruled : RuledClassification K)
   rw [rational_trivial euler A.regular rat c eff ne (eq.symm ▸ u) u, one_pow]
 
 /-- The characteristic-zero branch only uses the smooth case. -/
-theorem casePerfect [PerfectField k] (change : CanonicalBaseChange k K)
+theorem casePerfect [PerfectField k]
     (classify : SmoothClassification K) (h : RegularSurface k X)
     {ω : InvertibleSheaf X} (can : IsCanonical k X ω) (num : NumTrivial k X (mk ω)) :
     mk ω ^ 12 = 1 := by
@@ -68,7 +68,7 @@ theorem casePerfect [PerfectField k] (change : CanonicalBaseChange k K)
   apply descend_power _ (field_injective (Extend.square k K X))
   have u := num.over (Extend.fst k K X) (Extend.square k K X).w
   rw [pullback_mk] at u ⊢
-  exact classify r _ (change h ω can) u
+  exact classify r _ (canonicalBaseChange k K h ω can) u
 
 /-- The trivial-target instance of Albanese base change for geometrically
 integral proper schemes with exact constants (eff, Lemma Alb-eq-dim (1)). -/

@@ -24,15 +24,17 @@ universe u
 variable {k : Type u} [Field k] {X : Scheme.{u}} [X.Over (Spec (.of k))]
     (h : RegularSurface k X)
 
-include h
-
-/-- Two affine opens suffice to cover the complement of any nonempty open. -/
-theorem two_more (U : X.Opens) [Nonempty U] :
+theorem two_more_of_finite [IsIntegral X] [IsProper (X ↘ Spec (.of k))]
+    (dim : topologicalKrullDim X = 2) {J : Type u} [Finite J]
+    (f : X ⟶ Coordinates.space k J) [IsFinite f]
+    (U : X.Opens) [Nonempty U] :
     ∃ V W : X.Opens, IsAffineOpen V ∧ IsAffineOpen W ∧ U ⊔ V ⊔ W = ⊤ := by
-  have := h.integral
-  have := h.proper
   have := isNoetherian_of_finiteType (X ↘ Spec (.of k))
-  obtain ⟨_, _, f, _, hf⟩ := Coordinates.finite_map h
+  let : Fintype J := Fintype.ofFinite J
+  have bound (x : X) : Order.coheight x ≤ 2 := by
+    have hx := TauCeti.coheight_le_topologicalKrullDim x
+    rw [dim] at hx
+    exact WithBot.coe_le_coe.mp hx
   have fin := (CodimensionOnePoint.finite_setOfPred_notMem U).image Subtype.val
   obtain ⟨V, hv, mem, _⟩ := f.exists_isAffineOpen_superset_of_isAffineHom_isProjectiveOver k
     (W := ⊤) fin (Set.subset_univ _)
@@ -52,7 +54,7 @@ theorem two_more (U : X.Opens) [Nonempty U] :
       bad (Specializes.antisymm (Scheme.le_iff_specializes.mp hxy)
         (Scheme.le_iff_specializes.mp le)).eq
     have small : Order.coheight x + 1 ≤ 1 + 1 :=
-      (Order.coheight_add_one_le strict).trans ((h.bound y).trans (by norm_num))
+      (Order.coheight_add_one_le strict).trans ((bound y).trans (by norm_num))
     exact ne (le_antisymm ((ENat.add_le_add_iff_right ENat.one_ne_top).mp small)
       (Order.one_le_iff_pos.mpr pos))
   have finite : ((↑(U ⊔ V) : Set X)ᶜ).Finite := by
@@ -73,6 +75,17 @@ theorem two_more (U : X.Opens) [Nonempty U] :
   obtain ⟨W, hw, rest, _⟩ := f.exists_isAffineOpen_superset_of_isAffineHom_isProjectiveOver k
     (W := ⊤) finite (Set.subset_univ _)
   exact ⟨V, W, hv, hw, top_unique fun x _ ↦ or_iff_not_imp_left.mpr fun hx ↦ rest hx⟩
+
+include h
+
+/-- Two affine opens suffice to cover the complement of any nonempty open. -/
+theorem two_more (U : X.Opens) [Nonempty U] :
+    ∃ V W : X.Opens, IsAffineOpen V ∧ IsAffineOpen W ∧ U ⊔ V ⊔ W = ⊤ := by
+  have := h.integral
+  have := h.proper
+  have := isNoetherian_of_finiteType (X ↘ Spec (.of k))
+  obtain ⟨_, _, f, _, hf⟩ := Coordinates.finite_map h
+  exact two_more_of_finite h.dimension f U
 
 theorem vanish_three (M : X.Modules) [M.IsQuasicoherent] :
     Subsingleton (Cohomology M 3) := by

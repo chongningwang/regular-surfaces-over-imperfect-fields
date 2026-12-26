@@ -5,6 +5,7 @@ Authors: The Surfaces contributors
 -/
 module
 
+public import Surfaces.Eff.CanonicalChange
 public import Surfaces.Eff.ActionBase
 public import Surfaces.Eff.GenericFiber
 public import Surfaces.Eff.NormalInputs
@@ -75,7 +76,7 @@ theorem regular_parameter (h : RegularSurface k X) :
   exact ⟨isIntegral_of_irreducibleSpace_of_isReduced _, dimension K h, r, proper K h,
     ⟨_, LinearSystem.ample_inverse (fst k K X) ha⟩, constants K h⟩
 
-theorem extend_map (th : MinimalMaps K) (bc : CanonicalBaseChange k K)
+theorem extend_map (th : MinimalMaps K)
     (h : RegularSurface k X) {ω : InvertibleSheaf X} (can : IsCanonical k X ω)
     {n : ℕ} (pos : 0 < n) (tor : mk ω ^ n = 1)
     {V : Scheme.{u}} [IsIntegral V] (i : V ⟶ Extend k K X) [Flat i]
@@ -85,7 +86,7 @@ theorem extend_map (th : MinimalMaps K) (bc : CanonicalBaseChange k K)
   let _ := over k K X
   have reg := regular_parameter b h
   have := reg.proper
-  refine th reg _ (bc h ω can) (torsion_numTrivial pos ?_) i σ overK
+  refine th reg _ (canonicalBaseChange k K h ω can) (torsion_numTrivial pos ?_) i σ overK
   rw [← pullback_mk, ← pullback_pow, tor, pullback_one]
 
 end Extend

@@ -28,7 +28,6 @@ variable {k : Type u} [Field k] {X : Scheme.{u}} [X.Over (Spec (.of k))]
 
 /-- Over a perfect field one can use the geometric fiber itself. -/
 theorem perfect_alternatives [PerfectField k]
-    (base : CanonicalBaseChange k (AlgebraicClosure k))
     (formula : NoetherFormula (AlgebraicClosure k))
     (change : AlbaneseChange k (AlgebraicClosure k))
     (h : RegularSurface k X) (can : IsCanonical k X ω) (num : NumTrivial k X (mk ω))
@@ -42,7 +41,7 @@ theorem perfect_alternatives [PerfectField k]
   have := r.proper
   have u := num.over (Extend.fst k K X) (Extend.square k K X).w
   rw [pullback_mk] at u
-  have c := base h ω can
+  have c := canonicalBaseChange k K h ω can
   have pos := noether_positive formula r c (change h.constants alb) u
   have eff : ∀ i, 0 ≤ (0 : SchemeWeilDivisor (Extend k K X)) i := fun _ ↦ le_rfl
   have inj := field_injective (Extend.square k K X)
@@ -52,11 +51,10 @@ theorem perfect_alternatives [PerfectField k]
   · exact Or.inr (inj (same.trans (pullback_mk ..).symm))
 
 variable [CharP k p] (pos : ∀ [Fact p.Prime], MainInputs.{u} p)
-  (zero : p = 0 → CanonicalBaseChange k (AlgebraicClosure k))
   (formula : NoetherFormula (AlgebraicClosure k))
   (change : AlbaneseChange k (AlgebraicClosure k))
 
-include pos zero formula change
+include pos formula change
 
 theorem normal_order (h : RegularSurface k X) (can : IsCanonical k X ω)
     (num : NumTrivial k X (mk ω)) (alb : TrivialAlbanese k X) (n : GeomNormal k X)
@@ -67,7 +65,7 @@ theorem normal_order (h : RegularSurface k X) (can : IsCanonical k X ω)
       formula change h can num n alb line
   have : CharP k 0 := hp ▸ inferInstanceAs (CharP k p)
   have := CharP.charP_to_charZero k
-  exact perfect_alternatives (zero hp) formula change h can num alb line
+  exact perfect_alternatives formula change h can num alb line
 
 theorem normal_card (h : RegularSurface k X) (can : IsCanonical k X ω)
     (num : NumTrivial k X (mk ω)) (alb : TrivialAlbanese k X) (n : GeomNormal k X) :
@@ -76,7 +74,7 @@ theorem normal_card (h : RegularSurface k X) (can : IsCanonical k X ω)
   intro _
   have sub : (picNum k X : Set (LineBundleClass X)) ⊆ {1, mk ω} := by
     intro M m
-    exact normal_order pos zero formula change h can num alb n (mem_picNum.mp m)
+    exact normal_order pos formula change h can num alb n (mem_picNum.mp m)
   apply (Set.encard_le_encard sub).trans
   exact (Set.encard_insert_le {mk ω} 1).trans (by rw [Set.encard_singleton]; exact le_rfl)
 
@@ -88,7 +86,7 @@ theorem picard_bound : PicardBound k X p := by
   suffices a : AllowedOrder p (orderOf L) from ⟨a, a.pow_thirty⟩
   by_cases n : GeomNormal k X
   · have alt := fun {M} (m : NumTrivial k X M) ↦
-      normal_order pos zero formula change h can num alb n m
+      normal_order pos formula change h can num alb n m
     exact allowed_of_square (square_of_two (alt line) (alt (line.pow 2)))
   rcases CharP.char_is_prime_or_zero k p with hp | hp
   · have : Fact p.Prime := ⟨hp⟩

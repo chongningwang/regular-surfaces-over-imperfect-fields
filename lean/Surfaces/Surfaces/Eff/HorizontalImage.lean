@@ -131,7 +131,7 @@ theorem caseB_transverse [Fact p.Prime] [CharP k p] (th : SurfaceInputs.{u} p)
     ∃ j, h.entry j j = 0 ∧ (curveGenus k j : ℤ) = weight k j ∧
       normalLine h j ^ 12 = 1 ∧ Set.range (onPrime a j) = Set.range a := by
   have nt : ¬ TrivialAlbanese k X := fun t ↦ nc (t.constant pa ha)
-  obtain ⟨m⟩ := resolved_change (th.normality k) th.resolution h can num nn
+  obtain ⟨m⟩ := resolved_change th.resolution h can num nn
   have := m.b.characteristic
   obtain ⟨r⟩ := m.ruling (th.alternative _) (Fact.out (p := p.Prime)).one_lt nt
   obtain ⟨j, sq, nj⟩ := m.transverse r can num pa ha nc

@@ -5,6 +5,7 @@ Authors: The Surfaces contributors
 -/
 module
 
+public import Surfaces.Eff.BlowupTower
 public import Surfaces.Eff.FlatExclusion
 
 /-! # The power bound with finite Frobenius
@@ -29,18 +30,17 @@ variable {k : Type u} [Field k] {X : Scheme.{u}} [X.Over (Spec (.of k))]
 /-- Geometry and the classical curve and resolution inputs for the power bound. -/
 structure PowerInputs (p : ℕ) [Fact p.Prime] : Prop where
   geometry : SurfaceGeometryIn.{u} p
-  normality : ∀ (F : Type u) [Field F] [CharP F p], RootNormality F p
-  abel : ∀ (F : Type u) [Field F] [CharP F p], CurveAbel F
-  eliminate : ∀ (F : Type u) [Field F] [CharP F p], Elimination (AlgebraicClosure F)
+  abel : p = 2 → ∀ (F : Type u) [Field F] [CharP F p], HigherGenusAbel F
+  eliminate : PointElimination.{u}
 
 theorem caseC_finite_power (th : PowerInputs.{u} p) (fin : (frobenius k p).Finite)
     (h : RegularSurface k X) (can : IsCanonical k X ω) (num : NumTrivial k X (mk ω))
     (nn : ¬ GeomNormal k X) (tr : TrivialAlbanese k X) (line : NumTrivial k X L) :
     L ^ p = 1 := by
-  obtain ⟨m, roots, -⟩ := full_resolution fin (th.normality k)
+  obtain ⟨m, roots, -⟩ := full_resolution fin
     (fun F _ _ ↦ (th.geometry F).toResolutionTheory) h can num nn
   have := m.b.characteristic
-  exact m.full_power roots th.geometry can num line (th.abel m.b.F) (th.normality m.b.F)
-    (m.albanese fin (th.eliminate m.b.F) tr)
+  exact m.full_power roots th.geometry can num line (fun two ↦ th.abel two m.b.F)
+    (m.albanese fin (PointElimination.geometric th.eliminate _) tr)
 
 end Surfaces.Eff

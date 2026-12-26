@@ -66,11 +66,11 @@ theorem positive_case (geom : SurfaceGeometryIn.{u} p)
 
 end ResolvedChange
 
-theorem caseC_or_ruling (test : RootNormality k p) (geom : SurfaceGeometryIn.{u} p)
+theorem caseC_or_ruling (geom : SurfaceGeometryIn.{u} p)
     (h : RegularSurface k X) (can : IsCanonical k X ω) (num : NumTrivial k X (mk ω))
     (nn : ¬ GeomNormal k X) (line : NumTrivial k X L) :
     L ^ p = 1 ∨ ∃ m : ResolvedChange h p ω, Nonempty (NegativeRuling m.b.F m.A.Y m.K) := by
-  obtain ⟨m⟩ := resolved_change test (fun F _ _ ↦ (geom F).toResolutionTheory) h can num nn
+  obtain ⟨m⟩ := resolved_change (p := p) (fun F _ _ ↦ (geom F).toResolutionTheory) h can num nn
   have := m.b.characteristic
   rcases m.program (geom m.b.F).program (Fact.out : p.Prime).one_lt with ruled | ⟨Z, run, pt⟩
   · exact .inr ⟨m, ruled⟩

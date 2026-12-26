@@ -72,10 +72,10 @@ structure PoleRelation (k : Type u) [Field k] {X : Scheme.{u}} [X.Over (Spec (.o
   regular : let _ := fintype; powerSum p z a ∈ ringAt b
   pole : ∃ i, z i ∉ ringAt b
 
-theorem pole_relation [Fact p.Prime] [CharP k p] (test : RootNormality k p)
+theorem pole_relation [Fact p.Prime] [CharP k p]
     (const : Function.Bijective (baseRingToGlobalSections k X))
     (bad : ¬ Smooth (X ↘ Spec (.of k))) : ∃ b : X, Nonempty (PoleRelation k p b) := by
-  obtain ⟨K, field, alg, ht, int, fail⟩ := curve_witness test const bad
+  obtain ⟨K, field, alg, ht, int, fail⟩ := curve_witness (p := p) const bad
   have hp := (Fact.out : p.Prime).pos
   have := ht.integral hp
   let W := Extend k K X

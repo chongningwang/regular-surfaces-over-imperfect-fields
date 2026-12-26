@@ -41,13 +41,16 @@ theorem affine_lift {A B C D : Scheme.{u}} {p : A ⟶ B} {q : A ⟶ C}
   have : IsAffineHom (sq.lift i j w ≫ p) := by rw [sq.lift_fst]; infer_instance
   exact IsAffineHom.of_comp _ p
 
-theorem finite_over_affine [IsNoetherianRing R] [Algebra k R]
-    (h : RegularSurface k X) [IsProper (Y ↘ Spec (.of R))]
+theorem finite_over_affine_of_projection [IsNoetherianRing R] [Algebra k R]
+    {J : Type u} [Finite J]
+    (proj : X ⟶ Coordinates.space k J) [proj.IsOver (Spec (.of k))] [IsFinite proj]
+    [IsProper (Y ↘ Spec (.of R))]
     (i : Y ⟶ X) [IsAffineHom i]
     (w : i ≫ X ↘ Spec (.of k) = (Y ↘ Spec (.of R)) ≫ Spec.algebraMap k R)
     (M : Y.Modules) [M.IsFinitePresentation] (n : ℕ) :
     Module.Finite R (Cohomology M n) := by
-  obtain ⟨J, fin, f, over, hf⟩ := Coordinates.finite_map h
+  let := Fintype.ofFinite J
+  let f := proj
   let V := J → k
   let P := Proj (homogeneousSubmodule R (R ⊗[k] V))
   have sq := Proj.isPullback_symmetricAlgebra_baseChange k R V
@@ -67,6 +70,15 @@ theorem finite_over_affine [IsNoetherianRing R] [Algebra k R]
   have : IsNoetherian P := isNoetherian_of_finiteType (P ↘ Spec (.of R))
   apply (j.moduleFinite_cohomology_pushforward_iff_of_isAffineHom R M n).mp
   exact finite_cohomology_of_isProjectiveOver R _ _
+
+theorem finite_over_affine [IsNoetherianRing R] [Algebra k R]
+    (h : RegularSurface k X) [IsProper (Y ↘ Spec (.of R))]
+    (i : Y ⟶ X) [IsAffineHom i]
+    (w : i ≫ X ↘ Spec (.of k) = (Y ↘ Spec (.of R)) ≫ Spec.algebraMap k R)
+    (M : Y.Modules) [M.IsFinitePresentation] (n : ℕ) :
+    Module.Finite R (Cohomology M n) := by
+  obtain ⟨J, fin, proj, over, hf⟩ := Coordinates.finite_map h
+  exact finite_over_affine_of_projection proj i w M n
 
 attribute [local instance] Scheme.Modules.sectionsBaseModule in
 theorem structure_stalk_flat (R : Type u) [CommRing R] {Z : Scheme.{u}}

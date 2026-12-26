@@ -123,9 +123,9 @@ theorem NegativeRuling.nonsmooth {D : SchemeWeilDivisor X} (r : NegativeRuling k
 
 theorem NegativeRuling.pole {D : SchemeWeilDivisor X} (r : NegativeRuling k X D)
     (h : RegularSurface k X) (th : h.SerreTheory D)
-    (abel : CurveAbel k) (test : RootNormality k p) (tr : TrivialAlbanese k X)
+    (abel : CurveAbel k) (tr : TrivialAlbanese k X)
     {L : LineBundleClass X} (num : NumTrivial k X L) (ne : L ≠ 1) :
     ∃ b : r.B, Nonempty (PoleRelation k p b) := by
-  exact pole_relation test (r.base_constants h) (r.nonsmooth h abel tr (r.positive_genus th num ne))
+  exact pole_relation (r.base_constants h) (r.nonsmooth h abel tr (r.positive_genus th num ne))
 
 end Surfaces.Eff

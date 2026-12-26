@@ -6,6 +6,7 @@ Authors: The Surfaces contributors
 module
 
 public import Surfaces.Eff.NoFixedBisection
+public import Surfaces.Eff.RulingAbel
 
 /-! # Reduction to the relatively minimal genus-one ruling
 
@@ -29,7 +30,7 @@ variable {k : Type u} [Field k] {X : Scheme.{u}} [X.Over (Spec (.of k))]
 theorem ResolvedChange.flat_only (m : ResolvedChange h p ω) (roots : FullRoots m.b)
     (geom : SurfaceGeometryIn.{u} p) (can : IsCanonical k X ω)
     (num : NumTrivial k X (LineBundleClass.mk ω)) (line : NumTrivial k X L) (bad : L ^ p ≠ 1)
-    (abel : CurveAbel m.b.F) (test : let _ := m.b.characteristic; RootNormality m.b.F p)
+    (abel : p = 2 → HigherGenusAbel m.b.F)
     (tr : TrivialAlbanese m.b.F m.A.Y) :
     let _ := m.A.regular.integral
     let _ := m.A.regular.proper
@@ -41,7 +42,12 @@ theorem ResolvedChange.flat_only (m : ResolvedChange h p ω) (roots : FullRoots 
   obtain ⟨-, r, alt⟩ := m.reduction geom can num line bad
   have nt := mt (m.descend (L := L)) bad
   have n := m.pull line
-  obtain ⟨b, ⟨rel⟩⟩ := r.pole m.A.regular m.cycle.theory abel test tr n nt
+  have pole : ∃ b : r.B, Nonempty (PoleRelation m.b.F p b) := by
+    rcases alt with ⟨two, -⟩ | flat
+    · exact r.pole m.A.regular m.cycle.theory (HigherGenusAbel.curveAbel (abel two)) tr n nt
+    exact pole_relation (r.base_constants m.A.regular)
+      (r.nonsmooth_genus_one m.A.regular tr flat.exception.1)
+  obtain ⟨b, ⟨rel⟩⟩ := pole
   obtain ⟨w⟩ := m.pole_data roots r rel
   rcases alt with ⟨rfl, i, fix⟩ | flat
   · refine (fix.impossible (m.b.ample h) m.cycle.min

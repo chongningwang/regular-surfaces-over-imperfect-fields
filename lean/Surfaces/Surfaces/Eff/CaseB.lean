@@ -86,13 +86,13 @@ theorem ResolvedChange.section_powers {h : RegularSurface k X} (m : ResolvedChan
   obtain ⟨_, J, order⟩ := m.jacobian
   exact r.jacobian_powers J order (fun _ ↦ r.smooth_section h m.b.v m.square nt m.cycle.theory)
 
-theorem caseB_of_alternative (test : RootNormality k p)
+theorem caseB_of_alternative
     (th : ∀ (F : Type u) [Field F] [CharP F p], ResolutionTheory F)
     (alt : ∀ (F : Type u) [Field F] [CharP F p], NegativeAlternative F)
     (h : RegularSurface k X) (can : IsCanonical k X ω) (num : NumTrivial k X (mk ω))
     (nn : ¬ GeomNormal k X) (nt : ¬ TrivialAlbanese k X) :
     (p = 2 ∧ mk ω ^ 12 = 1) ∨ (p = 3 ∧ mk ω ^ 6 = 1) := by
-  obtain ⟨m⟩ := resolved_change test th h can num nn
+  obtain ⟨m⟩ := resolved_change (p := p) th h can num nn
   have := m.b.characteristic
   have := m.A.regular.integral
   have := h.integral
@@ -106,6 +106,6 @@ theorem caseB (th : SurfaceInputs.{u} p)
     (h : RegularSurface k X) (can : IsCanonical k X ω) (num : NumTrivial k X (mk ω))
     (nn : ¬ GeomNormal k X) (nt : ¬ TrivialAlbanese k X) :
     (p = 2 ∧ mk ω ^ 12 = 1) ∨ (p = 3 ∧ mk ω ^ 6 = 1) :=
-  caseB_of_alternative (th.normality k) th.resolution th.alternative h can num nn nt
+  caseB_of_alternative th.resolution th.alternative h can num nn nt
 
 end Surfaces.Eff

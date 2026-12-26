@@ -55,7 +55,6 @@ theorem genus_of_prime (h : RegularSurface k X) {i : CodimensionOnePoint X}
 
 /-- Two facts about abelian varieties, used over the exact constants of a curve. -/
 structure EllipticImages (p : ℕ) : Prop where
-  torsors : ∀ (F : Type u) [Field F] [CharP F p] [IsSepClosed F], GenusOneTorsors F
   quotients : ∀ (F : Type u) [Field F] [CharP F p] [IsSepClosed F], AbelianImageQuotients F
 
 variable [Fact p.Prime] [CharP k p] [IsSepClosed k]
@@ -77,7 +76,7 @@ theorem Albanese.prime_surjective (A : Albanese k X π a) (th : EllipticImages.{
     rw [onPrime, Category.assoc, A.overBase, comp]
     rfl
   have sm := A.target.genus_one_smooth _ base (by rw [eq]; exact nc) one ex
-  have pa := th.torsors F ex one sm
+  have pa := genus_one_para ex one sm
   have sq := IsPullback.of_hasPullback π (Spec.algebraMap k F)
   exact A.covers (p := p) h.constants (th.quotients F) sq pa (sq.lift_snd _ _ base)
     (by rw [sq.lift_fst, eq])

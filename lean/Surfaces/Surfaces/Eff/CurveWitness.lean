@@ -118,7 +118,7 @@ theorem normal_finite_tower (const : Function.Bijective (baseRingToGlobalSection
     exact IsNormalScheme.of_isOpenImmersion (Extend.trans (F := k) (K := B) (C := X) K).inv
 
 
-theorem curve_witness [Fact p.Prime] [CharP k p] (test : RootNormality k p)
+theorem curve_witness [Fact p.Prime] [CharP k p]
     (const : Function.Bijective (baseRingToGlobalSections k X))
     (bad : ¬ Smooth (X ↘ Spec (.of k))) :
     ∃ (K : Type u) (_ : Field K) (_ : Algebra k K),
@@ -131,7 +131,7 @@ theorem curve_witness [Fact p.Prime] [CharP k p] (test : RootNormality k p)
     have := pullback_of_geometrically red.geometrically_isReduced k (Spec.algebraMap k k)
     exact ⟨k, inferInstance, inferInstance, fun z ↦ ⟨z, rfl⟩,
       isIntegral_of_irreducibleSpace_of_isReduced _, fun n ↦
-        bad (smooth_of_normal_curve const (test hp _ n))⟩
+        bad (smooth_of_normal_curve const (rootNormality k p hp _ n))⟩
   obtain ⟨K, field, alg, fin, height, fail⟩ := Canonical.finite_obstruction hp red
   by_contra! all
   have : IsNormalScheme (Extend k K X) := by

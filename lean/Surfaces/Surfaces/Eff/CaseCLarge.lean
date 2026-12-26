@@ -33,8 +33,6 @@ variable {k : Type u} [Field k] {X : Scheme.{u}} [X.Over (Spec (.of k))]
   {p : ℕ} [Fact p.Prime] [CharP k p] {ω : InvertibleSheaf X} {L : LineBundleClass X}
 
 theorem Twist.surface_integral (hp : 7 ≤ p) (geom : SurfaceGeometryIn.{u} p)
-    (change : CanonicalBaseChange k (RatFunc k))
-    (sep : CanonicalBaseChange (RatFunc k) (SeparableClosure (RatFunc k)))
     (h : RegularSurface k X) (can : IsCanonical k X ω) (pow : mk ω ^ p = 1)
     (ord : orderOf L = p) :
     let _ := h.integral
@@ -59,8 +57,8 @@ theorem Twist.surface_integral (hp : 7 ≤ p) (geom : SurfaceGeometryIn.{u} p)
   let η := (InvertibleSheaf.pullback g).obj ω
   let Ω := (InvertibleSheaf.pullback c.f).obj η
   have dual : IsCanonical K c.Y Ω :=
-    Twist.canonical q c v (n := 2) (ω := η) (change h ω can)
-  apply large_integral hp geom sep r dual
+    Twist.canonical q c v (n := 2) (ω := η) (canonicalBaseChange k (RatFunc k) h ω can)
+  apply large_integral hp geom r dual
   apply torsion_numTrivial (n := p) (by omega)
   change mk ((InvertibleSheaf.pullback c.f).obj ((InvertibleSheaf.pullback g).obj ω)) ^ p = 1
   rw [← pullback_mk, ← pullback_mk, ← pullback_pow, ← pullback_pow, pow,
@@ -68,18 +66,16 @@ theorem Twist.surface_integral (hp : 7 ≤ p) (geom : SurfaceGeometryIn.{u} p)
 
 /-- Every numerically trivial line is trivial in large characteristic
 on a geometrically nonnormal surface with numerically trivial canonical class. -/
-theorem caseC_large (hp : 7 ≤ p) (geom : SurfaceGeometryIn.{u} p) (test : RootNormality k p)
-    (change : ∀ (F K : Type u) [Field F] [Field K] [CharP F p] [Algebra F K],
-      CanonicalBaseChange F K)
+theorem caseC_large (hp : 7 ≤ p) (geom : SurfaceGeometryIn.{u} p)
     (h : RegularSurface k X) (can : IsCanonical k X ω) (num : NumTrivial k X (mk ω))
     (nn : ¬ GeomNormal k X) (line : NumTrivial k X L) : L = 1 := by
   by_contra ne
   have := h.integral
   have pos := (Fact.out : p.Prime).one_lt
-  have int := large_integral hp geom (change _ _) h can num
-  have pow := caseC_large_power (by omega) test geom h can num nn line
+  have int := large_integral hp geom h can num
+  have pow := caseC_large_power (by omega) geom h can num nn line
   have ord := orderOf_eq_prime pow ne
-  obtain ⟨F, field, alg, w⟩ := exists_witness test pos h nn
+  obtain ⟨F, field, alg, w⟩ := exists_witness pos h nn
   have := w.finite
   let N := h.normalizedChange F (Spec.algebraMap k F)
   have := N.integral
@@ -98,9 +94,9 @@ theorem caseC_large (hp : 7 ≤ p) (geom : SurfaceGeometryIn.{u} p) (test : Root
   obtain ⟨c⟩ := exists_cover (regular_variety h) d ne q
   let _ := c.over K
   have bad := Twist.nonreduced q c (regular_variety h) int N.π rfl (Canonical.generic_mono N) triv
-  have powK := caseC_large_power (by omega) test geom h can num nn num
+  have powK := caseC_large_power (by omega) geom h can num nn num
   have : GeometricallyIntegral (c.Y ↘ Spec (.of K)) :=
-    surface_integral hp geom (change _ _) (change _ _) h can powK ord c
+    surface_integral hp geom h can powK ord c
   exact bad inferInstance
 
 end Surfaces.Eff

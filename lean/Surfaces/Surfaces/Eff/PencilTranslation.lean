@@ -78,15 +78,15 @@ theorem pencil_translation (t : TranslationInputs.{u} p) (th : SurfaceInputs.{u}
   obtain ⟨_, sm, -⟩ := ell
   have : IsProper E.X.hom := inferInstanceAs (IsProper (E.X.left ↘ Spec (.of k)))
   exact ⟨n, npos, Family.extend_translation (E := E.X) (a := a) h can pos tor i
-    (t.minimal (k := k) th) (fun F _ _ ↦ th.change k F) w⟩
+    (t.minimal (k := k) th) w⟩
 
 theorem pencil_fibration (t : TranslationInputs.{u} p) (th : SurfaceInputs.{u} p)
-    (torsors : GenusOneTorsors k) (h : RegularSurface k X) (can : IsCanonical k X ω)
+    (h : RegularSurface k X) (can : IsCanonical k X ω)
     {m : ℕ} (pos : 0 < m) (tor : mk ω ^ m = 1) (A : Albanese k X E.X.hom a.left)
     (ell : EllipticBase k E) [GeometricallyIntegral E.X.hom] (mul : MultiplicationIsogeny E)
     {r : TransversePencil k a.left} (fib : EllipticPencil r) :
     IsContraction a.left ∧ AlbaneseQuotient k E.X.hom a.left := by
   obtain ⟨n, npos, ⟨d⟩⟩ := pencil_translation t th h can pos tor ell fib
-  exact translation_fibration (th.geometry k).stein torsors h A ell mul npos d
+  exact translation_fibration (th.geometry k).stein h A ell mul npos d
 
 end Surfaces.Eff
